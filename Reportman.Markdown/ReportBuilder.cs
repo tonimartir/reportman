@@ -214,9 +214,11 @@ namespace Reportman.Markdown
             return sec;
         }
 
-        /// <summary>A text item whose text is HTML (the engine's subset), split across pages when it does not fit.</summary>
-        /// <param name="multiPage">True for blocks that may continue on the next page (paragraphs, code); false for
-        /// what must stay whole (headings, table cells: their borders are not repeated on a continuation page).</param>
+        /// <summary>
+        /// A text item whose text is HTML (the engine's subset). With multiPage it continues on the next page when
+        /// it does not fit (paragraphs, code); without it, it stays whole (headings, table cells: their borders are
+        /// not repeated on a continuation page).
+        /// </summary>
         public ExpressionItem AddHtml(Section sec, string html, TextStyle style, int x, int y, int width, bool multiPage)
         {
             return AddExpression(sec, Literal(html), style, x, y, width, isHtml: true, multiPage: multiPage);

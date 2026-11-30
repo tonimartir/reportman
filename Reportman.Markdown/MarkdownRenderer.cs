@@ -619,8 +619,8 @@ namespace Reportman.Markdown
         /// <summary>
         /// The box of an image: its natural size at 96 dpi, or the width attribute ({width=50%}, 300px, 5cm), never
         /// wider than the column nor taller than the page (with its caption); the aspect of the image is kept.
+        /// Warnings go to block; a null block stays silent (when only measuring).
         /// </summary>
-        /// <param name="block">The block to warn about, null to stay silent (when only measuring).</param>
         (int Width, int Height, int CaptionHeight) ImageBox(LinkInline img, int pw, int ph, Context ctx, Block block)
         {
             int maxW = Width - ctx.Indent;

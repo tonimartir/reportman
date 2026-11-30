@@ -2,7 +2,7 @@
 
 > **Owner:** Toni Martir
 > **Date written:** 2026-11-30
-> **Status:** planned, waiting for the go-ahead. Resume from here.
+> **Status:** built and tested (2026-11-30), on branch `feature/markdown-to-pdf`, not pushed. See "Status" at the end.
 
 ## Goal
 
@@ -152,4 +152,26 @@ engine, NuGet packages.
 
 ## Status
 
-Not started.
+Built on 2026-11-30, phases 0-6, on branch `feature/markdown-to-pdf` (not pushed):
+
+- `Reportman.Markdown`, `Reportman.Drawing.Json` and `MdToPDF`, in `reportman.sln`; usage in
+  `Reportman.Markdown/README.md`; sample in `samples/markdown/sample.md`.
+- `tests/MdToPDFTest`: 78 checks, all passing (`dotnet run --project tests/MdToPDFTest`).
+- Markdig is 0.37.0, the version the Reportman AI suite uses, so a host referencing both gets no downgrade.
+
+Changes from the plan, found while building:
+
+- **Keep-with-next reserves the first part of the next block**, not three lines: a paragraph splits (two lines are
+  enough), but a table header with its first row or a whole image does not. The test proves it with a control that
+  removes the rule: with a table or an image after the heading, some layouts leave the heading alone.
+- **Bottom padding of boxes** (code, table cells) is a last line of 3 points: the engine has no padding and an item
+  aligned to the bottom does not make its section grow.
+- **The space before the page count** in "Page X of N" is a gap: a right-aligned text loses its trailing space.
+- **Table cells and headings are not MultiPage**: a row never splits (its borders would not repeat on the next page).
+
+Engine change, in its own commit, for review:
+
+- `EvalParser`: string literals are built with a `StringBuilder`. Appending char by char was quadratic; a code block
+  of 1500 lines took 12 s, now 3 s. EvalSumTest, ParamsTest, HtmlMultiPageExtentTest and HtmlBlankLineTest pass.
+
+Next: the Reportman AI chat tool that uses this (in the ReportmanAI repo).
