@@ -2,7 +2,7 @@
 
 > **Owner:** Toni Martir
 > **Date written:** 2026-11-30
-> **Status:** built and tested (2026-11-30), on branch `feature/markdown-to-pdf`, not pushed. See "Status" at the end.
+> **Status:** built and tested (2026-11-30), on branch `feature/markdown-to-pdf`, not merged into `main` yet. See "Status" at the end.
 
 ## Goal
 
@@ -152,11 +152,11 @@ engine, NuGet packages.
 
 ## Status
 
-Built on 2026-11-30, phases 0-6, on branch `feature/markdown-to-pdf` (not pushed):
+Built on 2026-11-30, phases 0-6, on branch `feature/markdown-to-pdf` (not merged into `main` yet):
 
 - `Reportman.Reporting.Markdown`, `Reportman.Drawing.Json` and `MdToPDF`, in `reportman.sln`; usage in
   `Reportman.Reporting.Markdown/README.md`; sample in `samples/markdown/sample.md`.
-- `tests/MdToPDFTest`: 78 checks, all passing (`dotnet run --project tests/MdToPDFTest`).
+- `tests/MdToPDFTest`: 83 checks, all passing (`dotnet run --project tests/MdToPDFTest`).
 - Markdig is 0.37.0, the version the Reportman AI suite uses, so a host referencing both gets no downgrade.
 
 Changes from the plan, found while building:
@@ -168,10 +168,20 @@ Changes from the plan, found while building:
   aligned to the bottom does not make its section grow.
 - **The space before the page count** in "Page X of N" is a gap: a right-aligned text loses its trailing space.
 - **Table cells and headings are not MultiPage**: a row never splits (its borders would not repeat on the next page).
+- **The library is `Reportman.Reporting.Markdown`**, not `Reportman.Markdown`: that namespace hid Markdig's `Markdown`
+  class from every caller whose namespace starts with `Reportman`.
+- **`ReadFiles = false`**: a server reads images only through its resolver (no file of the machine outside its rules).
+- **Image file names with spaces** (`![Chart](Sales of May.png)`, as a language model wrote it in an end-to-end test)
+  are read as images: the destination is wrapped in `<…>` before parsing, outside fenced code; image syntax that is still
+  not recognized is a warning.
+- **Windows needs the ICU native library** (`Icu4c.Win.Min`) for icu.net, which the engine uses for bidirectional text:
+  hosts must reference it (MdToPDF does; the Reportman AI chat does through its tools library).
 
 Engine change, in its own commit, for review:
 
 - `EvalParser`: string literals are built with a `StringBuilder`. Appending char by char was quadratic; a code block
   of 1500 lines took 12 s, now 3 s. EvalSumTest, ParamsTest, HtmlMultiPageExtentTest and HtmlBlankLineTest pass.
 
-Next: the Reportman AI chat tool that uses this (in the ReportmanAI repo).
+Used by the Reportman AI chat (desktop and web) as the `markdown_a_pdf` tool, built and tested end to end on
+2026-11-30 (ReportmanAI repo, `docs/markdown-a-pdf-en-el-chat.md`). The ReportmanAI tools library references this project:
+merge this branch into `main` before anything that builds ReportmanAI with this repo's `main` (the macOS desktop build).
