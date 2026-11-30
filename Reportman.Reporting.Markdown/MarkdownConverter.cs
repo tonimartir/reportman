@@ -56,7 +56,7 @@ namespace Reportman.Reporting.Markdown
             var warnings = new List<MarkdownWarning>();
             DocumentSettings settings = FrontMatter.Parse(markdown, warnings, out string body);
             var builder = new ReportBuilder(settings);
-            var document = Markdig.Markdown.Parse(body, Pipeline);
+            var document = Markdig.Markdown.Parse(Lenient.ImageDestinations(body), Pipeline);
             new MarkdownRenderer(builder, settings, options, warnings).Render(document);
             return new MarkdownConversion(builder.Report, settings, warnings);
         }

@@ -330,8 +330,11 @@ namespace Reportman.Reporting.Markdown
             foreach (Inline inline in segment)
                 writer.Write(inline);
             segment.Clear();
-            if (writer.Plain.ToString().Trim().Length == 0)
+            string plain = writer.Plain.ToString();
+            if (plain.Trim().Length == 0)
                 return;
+            if (System.Text.RegularExpressions.Regex.IsMatch(plain, @"!\[[^\]]*\]\("))
+                Warn(p, "this looks like an image that Markdown did not recognize, it is printed as text: " + plain.Trim());
             TextBlock(writer.Html, b.Body.With(s.FontSize, 0, ctx.Color, b.Body.Align), ctx, writer.Links, ParagraphGap, multiPage: true);
         }
 

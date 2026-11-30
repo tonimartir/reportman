@@ -349,6 +349,22 @@ namespace MdToPDFTest
                 hasImage |= page0.Objects[i] is MetaObjectImage;
             Check(hasImage && resolved.Warnings.Count == 0, "the resource resolver supplies images", string.Join("; ", resolved.Warnings));
 
+            // A file name with spaces, as people and models write it, with and without a title; untouched inside code.
+            File.WriteAllBytes(Path.Combine(dir, "Sales of May.png"), Png(40, 20, SKColors.Gold));
+            var spaced = Convert("![Chart](Sales of May.png)\n\n![Chart](Sales of May.png \"May\")\n\n```\n![Chart](Sales of May.png)\n```\n",
+                new MarkdownConversionOptions { BaseDirectory = dir });
+            int spacedImages = 0;
+            var sp = spaced.Conversion.MetaFile.Pages[0];
+            for (int i = 0; i < sp.Objects.Count; i++)
+                if (sp.Objects[i] is MetaObjectImage)
+                    spacedImages++;
+            Check(spacedImages == 2 && spaced.All.Contains("May") && spaced.Warnings.Count == 0,
+                "an image file name with spaces is still an image (with and without a title)", "images=" + spacedImages + " " + string.Join("; ", spaced.Warnings));
+            Check(spaced.All.Contains("![Chart](Sales of May.png)"), "inside a code block the image syntax stays as written");
+            var broken = Convert("![Chart](unclosed.png\n\nText");
+            Check(broken.Warnings.Any(w => w.Message.Contains("did not recognize")), "an image Markdown did not recognize is a warning",
+                string.Join("; ", broken.Warnings));
+
             // A server: images only from the resolver, never from the file system (not even an absolute path).
             string secret = Path.Combine(dir, "wide.png");
             var closed = Convert("![a](" + secret.Replace('\\', '/') + ")\n\n![b](wide.png)", new MarkdownConversionOptions
