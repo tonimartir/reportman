@@ -13,7 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Reportman.Drawing.CrossPlatform\Reportman.Drawing.CrossPlatform.csproj" />
     <ProjectReference Include="..\..\Reportman.Drawing.Json\Reportman.Drawing.Json.csproj" />
-    <ProjectReference Include="..\..\Reportman.Markdown\Reportman.Markdown.csproj" />
+    <ProjectReference Include="..\..\Reportman.Reporting.Markdown\Reportman.Reporting.Markdown.csproj" />
     <ProjectReference Include="..\..\MdToPDF\MdToPDF.csproj" />
   </ItemGroup>
 </Project>

@@ -1,6 +1,6 @@
 using System;
 
-namespace Reportman.Markdown
+namespace Reportman.Reporting.Markdown
 {
     /// <summary>
     /// Something in the Markdown that the conversion could not render as written (an unsupported construct,

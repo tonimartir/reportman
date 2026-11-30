@@ -39,7 +39,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestDesignerApp", "tests\Te
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Reportman.Drawing.Json", "Reportman.Drawing.Json\Reportman.Drawing.Json.csproj", "{5B46BF2F-E00F-4B90-A67B-39DBE883DD71}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Reportman.Markdown", "Reportman.Markdown\Reportman.Markdown.csproj", "{512A0BDF-9BE3-43FC-BB11-9616FF748594}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Reportman.Reporting.Markdown", "Reportman.Reporting.Markdown\Reportman.Reporting.Markdown.csproj", "{512A0BDF-9BE3-43FC-BB11-9616FF748594}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MdToPDF", "MdToPDF\MdToPDF.csproj", "{D72172E5-657B-4D11-AD99-9CFCA7BF1E79}"
 EndProject

@@ -1,11 +1,11 @@
-# Reportman.Markdown
+# Reportman.Reporting.Markdown
 
 Deterministic conversion of Markdown documents into Reportman reports, and from there to PDF, a Reportman
 metafile (`.rpmf`) or JSON. The engine does the pagination: every Markdown block becomes a detail section that
 grows and shrinks with its content.
 
 ```
-input.md ──(Reportman.Markdown)──► Report built in code ──(engine)──► MetaFile ──► PDF / .rpmf / .json
+input.md ──(Reportman.Reporting.Markdown)──► Report built in code ──(engine)──► MetaFile ──► PDF / .rpmf / .json
 ```
 
 The same Markdown, images and fonts always give the same PDF bytes.
@@ -25,7 +25,7 @@ MdToPDF <input.md> [-o|--output <file>] [-f|--format pdf|metafile|json] [--fonts
 ## Library
 
 ```csharp
-using Reportman.Markdown;
+using Reportman.Reporting.Markdown;
 
 using var conversion = MarkdownConverter.ConvertFile("report.md");   // images relative to the .md folder
 File.WriteAllBytes("report.pdf", conversion.RenderPdf());

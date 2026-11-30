@@ -6,7 +6,7 @@ using Reportman.Drawing;
 using Reportman.Drawing.CrossPlatform;
 using Reportman.Reporting;
 
-namespace Reportman.Markdown
+namespace Reportman.Reporting.Markdown
 {
     /// <summary>Where the conversion reads the images the Markdown refers to.</summary>
     public sealed class MarkdownConversionOptions

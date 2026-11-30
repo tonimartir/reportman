@@ -4,7 +4,7 @@ using System.Text;
 using Reportman.Drawing;
 using Reportman.Reporting;
 
-namespace Reportman.Markdown
+namespace Reportman.Reporting.Markdown
 {
     /// <summary>The font, size, style, color and alignment of a text item.</summary>
     internal struct TextStyle

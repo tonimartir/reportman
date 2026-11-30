@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Reportman.Markdown
+namespace Reportman.Reporting.Markdown
 {
     /// <summary>
     /// The look of the document, read from the front matter of the Markdown (the only place it comes from).

@@ -4,7 +4,7 @@ using System.IO;
 using System.Text;
 using Reportman.Drawing;
 using Reportman.Drawing.Json;
-using Reportman.Markdown;
+using Reportman.Reporting.Markdown;
 
 namespace MdToPDF
 {
@@ -26,7 +26,7 @@ Usage:
   -h, --help     This help.
 
 The look of the document comes from the front matter of the Markdown (page, margins, font,
-header, footer, logo...): see Reportman.Markdown/README.md.
+header, footer, logo...): see Reportman.Reporting.Markdown/README.md.
 
 Exit codes: 0 done, 1 usage, 2 input error, 3 render error.";
 

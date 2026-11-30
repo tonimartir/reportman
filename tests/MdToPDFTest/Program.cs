@@ -4,13 +4,13 @@ using MdToPDF;
 using Newtonsoft.Json.Linq;
 using Reportman.Drawing;
 using Reportman.Drawing.Json;
-using Reportman.Markdown;
+using Reportman.Reporting.Markdown;
 using SkiaSharp;
 using UglyToad.PdfPig;
 
 // MARKDOWN TO PDF (30-11-2026).
 //
-// Reportman.Markdown turns a Markdown document into a report built in code (one section per block, sections that
+// Reportman.Reporting.Markdown turns a Markdown document into a report built in code (one section per block, sections that
 // grow and shrink with their content), the engine paginates it and the FreeType driver writes the PDF. Checked
 // here, on the PDF text (PdfPig) and on the metafile:
 //  - the front matter (page size, orientation, errors with their line, unknown keys as warnings);

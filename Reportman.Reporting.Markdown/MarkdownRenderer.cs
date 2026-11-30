@@ -12,7 +12,7 @@ using Markdig.Syntax.Inlines;
 using Reportman.Drawing;
 using Reportman.Reporting;
 
-namespace Reportman.Markdown
+namespace Reportman.Reporting.Markdown
 {
     /// <summary>
     /// Walks the Markdig syntax tree and asks the <see cref="ReportBuilder"/> for the sections and items of
@@ -750,7 +750,7 @@ namespace Reportman.Markdown
             public StringBuilder Plain { get; } = new StringBuilder();
 
             /// <summary>The HTML, trimmed, with "{{" broken up (the engine evaluates {{expression}} in HTML items).</summary>
-            public string Html => Reportman.Markdown.Html.BreakBraces(html.ToString().Trim(' '));
+            public string Html => Reportman.Reporting.Markdown.Html.BreakBraces(html.ToString().Trim(' '));
 
             public void Raw(string text)
             {
@@ -796,8 +796,8 @@ namespace Reportman.Markdown
                         }
                         break;
                     case CodeInline code:
-                        html.Append("<font face=\"").Append(Reportman.Markdown.Html.Escape(b.MonoFace, false)).Append("\">")
-                            .Append(Reportman.Markdown.Html.Escape(code.Content, keepSpaces: true)).Append("</font>");
+                        html.Append("<font face=\"").Append(Reportman.Reporting.Markdown.Html.Escape(b.MonoFace, false)).Append("\">")
+                            .Append(Reportman.Reporting.Markdown.Html.Escape(code.Content, keepSpaces: true)).Append("</font>");
                         Plain.Append(code.Content);
                         break;
                     case LinkInline link when link.IsImage:
@@ -856,8 +856,8 @@ namespace Reportman.Markdown
 
             void Text(string text)
             {
-                string collapsed = Reportman.Markdown.Html.CollapseWhitespace(text);
-                html.Append(Reportman.Markdown.Html.Escape(collapsed, keepSpaces: true));
+                string collapsed = Reportman.Reporting.Markdown.Html.CollapseWhitespace(text);
+                html.Append(Reportman.Reporting.Markdown.Html.Escape(collapsed, keepSpaces: true));
                 Plain.Append(collapsed);
             }
 

@@ -10,7 +10,7 @@ A deterministic conversion from a Markdown file to a Reportman report built in c
 engine paginates into a `MetaFile` and exports to PDF. Same input + same fonts = same output, byte for byte.
 
 ```
-input.md ──(Reportman.Markdown: Markdig + fixed rules)──► Report (in memory, never edited by hand)
+input.md ──(Reportman.Reporting.Markdown: Markdig + fixed rules)──► Report (in memory, never edited by hand)
    ──(existing engine, TwoPass)──► MetaFile ──► PDF        (PrintOutPDFFreeType, already done)
                                            ├──► .rpmf      (MetaFile.SaveToStream)
                                            └──► .json      (Reportman.Drawing.Json, new)
@@ -28,7 +28,7 @@ Decisions already taken (Toni, 2026-11-30):
 
 | Project | Kind | Depends on | Purpose |
 |---|---|---|---|
-| `Reportman.Markdown` | library, net8.0;net9.0;net10.0 | Reportman.Reporting, Reportman.Drawing, Markdig 1.3.1 | Markdown + front matter → `Report` |
+| `Reportman.Reporting.Markdown` | library, net8.0;net9.0;net10.0 | Reportman.Reporting, Reportman.Drawing, Markdig 1.3.1 | Markdown + front matter → `Report` |
 | `Reportman.Drawing.Json` | library, net8.0;net9.0;net10.0 | Reportman.Drawing, Newtonsoft.Json 13.0.4 | `MetaFile` → JSON, same schema as `typescript/tools/golden-cs` (`MetaFileJson`) |
 | `MdToPDF` | console, net9.0;net10.0 | the two above, Reportman.Drawing.CrossPlatform | the command line |
 | `tests/MdToPDFTest` | console test ([PASS]/[FAIL], like the other `tests/*`) | the above, PdfPig 0.1.15 | the checks |
@@ -122,7 +122,7 @@ them; `{{` is evaluated in HTML items, so it is broken up; code blocks build the
 5. **Hardening.** A paragraph and a table longer than a page (nothing lost, header repeated), Unicode (ñ, €,
    CJK, emoji fallback), escaping (`'`, `{{`, `<`), empty document, bad front matter, missing image, and
    determinism (two runs → identical PDF and JSON bytes).
-6. **Docs and sample.** `README.md` in `Reportman.Markdown` (syntax, front matter, API, CLI), a sample in
+6. **Docs and sample.** `README.md` in `Reportman.Reporting.Markdown` (syntax, front matter, API, CLI), a sample in
    `samples/markdown/`, this plan's status updated.
 
 Each phase: build, run `tests/MdToPDFTest`, look at the produced PDF pages, then commit.
@@ -154,8 +154,8 @@ engine, NuGet packages.
 
 Built on 2026-11-30, phases 0-6, on branch `feature/markdown-to-pdf` (not pushed):
 
-- `Reportman.Markdown`, `Reportman.Drawing.Json` and `MdToPDF`, in `reportman.sln`; usage in
-  `Reportman.Markdown/README.md`; sample in `samples/markdown/sample.md`.
+- `Reportman.Reporting.Markdown`, `Reportman.Drawing.Json` and `MdToPDF`, in `reportman.sln`; usage in
+  `Reportman.Reporting.Markdown/README.md`; sample in `samples/markdown/sample.md`.
 - `tests/MdToPDFTest`: 78 checks, all passing (`dotnet run --project tests/MdToPDFTest`).
 - Markdig is 0.37.0, the version the Reportman AI suite uses, so a host referencing both gets no downgrade.
 

@@ -1,6 +1,6 @@
 using System;
 
-namespace Reportman.Markdown
+namespace Reportman.Reporting.Markdown
 {
     /// <summary>
     /// The pixel size of an image read from its header (PNG, JPEG, GIF, BMP), without decoding it. The box of an
