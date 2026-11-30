@@ -19,6 +19,13 @@ namespace Reportman.Markdown
         /// <see cref="BaseDirectory"/>. Hosts that keep their files elsewhere (a database, a conversation) use it.
         /// </summary>
         public Func<string, byte[]> ResourceResolver { get; set; }
+
+        /// <summary>
+        /// True (the default) to read images from the file system when the resolver has none. A server sets it to
+        /// false so that images come only from <see cref="ResourceResolver"/>, which applies its own rules: a Markdown
+        /// written by someone else must not read any file of the machine.
+        /// </summary>
+        public bool ReadFiles { get; set; } = true;
     }
 
     /// <summary>

@@ -348,6 +348,22 @@ namespace MdToPDFTest
             for (int i = 0; i < page0.Objects.Count; i++)
                 hasImage |= page0.Objects[i] is MetaObjectImage;
             Check(hasImage && resolved.Warnings.Count == 0, "the resource resolver supplies images", string.Join("; ", resolved.Warnings));
+
+            // A server: images only from the resolver, never from the file system (not even an absolute path).
+            string secret = Path.Combine(dir, "wide.png");
+            var closed = Convert("![a](" + secret.Replace('\\', '/') + ")\n\n![b](wide.png)", new MarkdownConversionOptions
+            {
+                BaseDirectory = dir,
+                ReadFiles = false,
+                ResourceResolver = name => throw new ArgumentException("outside the conversation"),
+            });
+            bool anyImage = false;
+            var closedPage = closed.Conversion.MetaFile.Pages[0];
+            for (int i = 0; i < closedPage.Objects.Count; i++)
+                anyImage |= closedPage.Objects[i] is MetaObjectImage;
+            Check(!anyImage, "with ReadFiles false no file is read outside the resolver");
+            Check(closed.Warnings.Count(w => w.Message.Contains("outside the conversation")) == 2, "the resolver's refusal is the warning",
+                string.Join("; ", closed.Warnings));
         }
 
         static void LinkTests()

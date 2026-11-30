@@ -692,9 +692,23 @@ namespace Reportman.Markdown
             string path = Uri.UnescapeDataString(url);
             if (options.ResourceResolver != null)
             {
-                byte[] resolved = options.ResourceResolver(path);
+                byte[] resolved;
+                try
+                {
+                    resolved = options.ResourceResolver(path);
+                }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException)
+                {
+                    why = "could not be read (" + ex.Message + ")";
+                    return null;
+                }
                 if (resolved != null)
                     return resolved;
+            }
+            if (!options.ReadFiles)
+            {
+                why = "was not found";
+                return null;
             }
             try
             {
