@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <OutputType>Library</OutputType>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>Reportman.Reporting.Markdown</PackageId>
+    <Version>3.9.15</Version>
+    <Description>Deterministic conversion of Markdown documents into Reportman reports (and from there to PDF).</Description>
+    <PackageReleaseNotes>Initial release</PackageReleaseNotes>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The version the Reportman AI suite already uses (Reportman.Core): a host referencing both gets no downgrade. -->
+    <PackageReference Include="Markdig" Version="0.37.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Reportman.Drawing\Reportman.Drawing.csproj" />
+    <ProjectReference Include="..\Reportman.Drawing.CrossPlatform\Reportman.Drawing.CrossPlatform.csproj" />
+    <ProjectReference Include="..\Reportman.Reporting\Reportman.Reporting.csproj" />
+  </ItemGroup>
+</Project>

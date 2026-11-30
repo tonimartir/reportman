@@ -243,7 +243,9 @@ namespace Reportman.Reporting
                             if ((FExpression[P] == '#') || (FExpression[P] == '\''))
             {
                 int J = 0, I = 0;
-                FString = "";
+                // A StringBuilder: appending to a string char by char was quadratic, and long literals (a whole
+                // document in an HTML text item) took seconds to parse.
+                var text = new System.Text.StringBuilder();
                 while (P < FExpression.Length)
                 {
                     if (FExpression[P] == '#')
@@ -262,7 +264,7 @@ namespace Reportman.Reporting
                             else
                                 break;
                         }
-                        FString = FString + (char)I;
+                        text.Append((char)I);
                     }
                     else
                         if (FExpression[P] == '\'')
@@ -281,7 +283,7 @@ namespace Reportman.Reporting
                                         break;
                                     }
                                     else
-                                        FString = FString + FExpression[P];
+                                        text.Append(FExpression[P]);
                                 }
                                 else
                                 {
@@ -290,7 +292,7 @@ namespace Reportman.Reporting
                                 }
                             }
                             else
-                                FString = FString + FExpression[P];
+                                text.Append(FExpression[P]);
                             J++;
                             P++;
                         }
@@ -298,6 +300,7 @@ namespace Reportman.Reporting
                     else
                         break;
                 }
+                FString = text.ToString();
                 if (P >= FExpression.Length)
                     if (J == 0)
                         throw new EvalException(String.Format(Translator.TranslateStr(448), "'"),
