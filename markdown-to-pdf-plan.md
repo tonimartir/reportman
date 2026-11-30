@@ -2,7 +2,7 @@
 
 > **Owner:** Toni Martir
 > **Date written:** 2026-11-30
-> **Status:** built and tested (2026-11-30), on branch `feature/markdown-to-pdf`, not merged into `main` yet. See "Status" at the end.
+> **Status:** built and tested (2026-11-30), merged into `main` the same day. See "Status" at the end.
 
 ## Goal
 
@@ -152,7 +152,7 @@ engine, NuGet packages.
 
 ## Status
 
-Built on 2026-11-30, phases 0-6, on branch `feature/markdown-to-pdf` (not merged into `main` yet):
+Built on 2026-11-30, phases 0-6, on branch `feature/markdown-to-pdf`, merged into `main` the same day:
 
 - `Reportman.Reporting.Markdown`, `Reportman.Drawing.Json` and `MdToPDF`, in `reportman.sln`; usage in
   `Reportman.Reporting.Markdown/README.md`; sample in `samples/markdown/sample.md`.
@@ -183,5 +183,4 @@ Engine change, in its own commit, for review:
   of 1500 lines took 12 s, now 3 s. EvalSumTest, ParamsTest, HtmlMultiPageExtentTest and HtmlBlankLineTest pass.
 
 Used by the Reportman AI chat (desktop and web) as the `markdown_a_pdf` tool, built and tested end to end on
-2026-11-30 (ReportmanAI repo, `docs/markdown-a-pdf-en-el-chat.md`). The ReportmanAI tools library references this project:
-merge this branch into `main` before anything that builds ReportmanAI with this repo's `main` (the macOS desktop build).
+2026-11-30 (ReportmanAI repo, `docs/markdown-a-pdf-en-el-chat.md`). The ReportmanAI tools library references this project.
