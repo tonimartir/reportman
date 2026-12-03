@@ -419,6 +419,9 @@ namespace Reportman.Reporting
             {
                 FViewFilter = value;
                 UpdateViewRows();
+                // The current row is another one: the datasets that have this one as their master
+                if (OnDataChange != null)
+                    OnDataChange(this);
             }
         }
         /// <summary>
@@ -470,6 +473,8 @@ namespace Reportman.Reporting
                 FEof = CurrentView.Count == 0;
                 FInternalEof = FEof;
             }
+            if (OnDataChange != null)
+                OnDataChange(this);
         }
         /// <summary>
         /// Moves to the next record in the internal DataReader, storing the contents in the DataTable.

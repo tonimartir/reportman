@@ -294,24 +294,21 @@ namespace Reportman.Reporting
 #else
                     if (DataViewOverride != null)
                     {
-                        Data.CurrentView = DataViewOverride;
-
-                        if (mastersource != null)
+                        ReadMasterFields();
+                        if (mastersource == null)
+                            Data.CurrentView = DataViewOverride;
+                        else
                         {
-                            UpdateParams(mastersource.Data, Command);
-                            Data.ViewFilter = mastervalues;
-
-                            mastersource.Data.OnDataChange += new DataChange(OnDataChange);
+                            if (masterfieldslist.Count == 0)
+                                throw new NamedException("The dataset " + Alias + " has a DataViewOverride and the master dataset "
+                                    + DataSource + ": it needs the master fields (MyBaseMasterFields) and its own ones (MyBaseIndexFields)", Alias);
+                            Data.CurrentView = ViewByMasterFields(DataViewOverride);
+                            LinkMaster(mastersource);
                         }
                     }
                     else
                     {
-                        masterfieldslist = Strings.FromSemiColon(MyBaseMasterFields.ToUpper());
-                        masterfieldslist.RemoveBlanks();
-                        mastervalues = new object[masterfieldslist.Count];
-
-                        for (int ixvalue = 0; ixvalue < masterfieldslist.Count; ixvalue++)
-                            mastervalues[ixvalue] = DBNull.Value;
+                        ReadMasterFields();
                         DataSet intdataset = dbitem.Report.DatabaseInfo.MemoryDataSet;
                         DataTable inttable = null;
                         int indextable = intdataset.Tables.IndexOf(Alias);
@@ -322,18 +319,17 @@ namespace Reportman.Reporting
                             inttable.Dispose();
                             inttable = null;
                         }
-                        if (this.DataUnions.Count > 0)
+                        if ((this.DataUnions.Count > 0) || (MyBaseFilename.Length > 0))
                         {
-                            inttable = BuildUnion();
+                            DataTable filetable = null;
+                            if (MyBaseFilename.Length > 0)
+                                filetable = MyBaseFile.Load(Alias, dbitem.MyBasePath(), MyBaseFilename, MyBaseFields,
+                                    Report.ReportFolder);
+                            inttable = BuildUnion(filetable);
                             if (inttable != null)
                             {
                                 inttable.TableName = Alias;
-                                Strings lsorting = Strings.FromSemiColon(this.MyBaseIndexFields);
-                                Strings lnew = new Strings();
-                                Strings nmaster = Strings.FromSemiColon(this.MyBaseMasterFields);
-                                for (int ix = 0; ix < nmaster.Count; ix++)
-                                    lnew.Add(lsorting[ix]);
-                                string sortingstring = lnew.ToCharSeparated(',');
+                                string sortingstring = MasterFieldsSort();
                                 DataView intview = null;
 
                                 // The order of the index fields (IndexFieldNames of the Delphi engine), also
@@ -349,19 +345,13 @@ namespace Reportman.Reporting
                                     oldtable.Dispose();
                                 }
                                 intview = new DataView(inttable, "", sortingstring, DataViewRowState.CurrentRows);
-
+                                ApplyAliasFilter(intview);
 
                                 intdataset.Tables.Add(inttable);
                                 Data.CurrentView = intview;
 
                                 if (mastersource != null)
-                                {
-                                    UpdateParams(mastersource.Data, Command);
-                                    Data.ViewFilter = mastervalues;
-
-                                    mastersource.Data.OnDataChange += new DataChange(OnDataChange);
-                                }
-
+                                    LinkMaster(mastersource);
                             }
                         }
                     }
@@ -369,6 +359,8 @@ namespace Reportman.Reporting
                 }
                 else
                 {
+                    // Not filtered in memory, as it was if a previous run had a DataViewOverride
+                    masterfieldslist = null;
                     IDataReader areader;
                     if (dbitem.SqlExecuter == null)
                         Command = dbitem.Connection.CreateCommand();
@@ -491,6 +483,99 @@ namespace Reportman.Reporting
             return found ?? alias;
         }
 
+        // The fields of the master dataset of an in-memory one, and no values of them yet
+        private void ReadMasterFields()
+        {
+            masterfieldslist = Strings.FromSemiColon(MyBaseMasterFields.ToUpper());
+            masterfieldslist.RemoveBlanks();
+            mastervalues = new object[masterfieldslist.Count];
+            for (int ixvalue = 0; ixvalue < masterfieldslist.Count; ixvalue++)
+                mastervalues[ixvalue] = DBNull.Value;
+        }
+
+        // The sort of a view that FindRows needs to look for the master values: the first index fields, as
+        // many as master fields
+        private string MasterFieldsSort()
+        {
+            Strings indexFields = Strings.FromSemiColon(MyBaseIndexFields);
+            Strings sort = new Strings();
+            // Without master fields, the first index field
+            for (int ix = 0; ix < Math.Max(1, masterfieldslist.Count); ix++)
+                sort.Add(indexFields[ix].Length == 0 ? "" : "[" + indexFields[ix].Replace("]", "\\]") + "]");
+            return sort.ToCharSeparated(',');
+        }
+
+        // The view of the host sorted by the fields of its master. The rows with the same values keep the
+        // order the host gave them
+        private DataView ViewByMasterFields(DataView view)
+        {
+            string sort = MasterFieldsSort();
+            string current = (view.Sort ?? "").Replace("[", "").Replace("]", "").Replace(" ", "");
+            if (string.Equals(current, sort.Replace("[", "").Replace("]", "").Replace(" ", ""), StringComparison.OrdinalIgnoreCase))
+                return view;
+            return new DataView(view.ToTable(), "", sort, DataViewRowState.CurrentRows);
+        }
+
+        // Filters the in-memory rows by the values of the master, now and when it changes
+        private void LinkMaster(DataInfo mastersource)
+        {
+            if (masterfieldslist.Count > 0)
+            {
+                UpdateParams(mastersource.Data, Command);
+                Data.ViewFilter = mastervalues;
+            }
+            // Once: a dataset that is opened again is linked already
+            mastersource.Data.OnDataChange -= new DataChange(OnDataChange);
+            mastersource.Data.OnDataChange += new DataChange(OnDataChange);
+        }
+
+        // The filter of the report parameter ALIAS_FILTER, as the Delphi engine
+        private void ApplyAliasFilter(DataView view)
+        {
+            int index = Report.Params.IndexOf(Alias + "_FILTER");
+            if (index < 0)
+                return;
+            Variant value = Report.Params[index].Value;
+            string filter = value.IsNull ? "" : value.ToString().Trim();
+            if (filter.Length == 0)
+                return;
+            try
+            {
+                view.RowFilter = filter;
+            }
+            catch (Exception e)
+            {
+                throw new NamedException(Alias + ":Error on filter-" + filter + "-" + e.Message, Alias);
+            }
+        }
+
+        /// <summary>
+        /// True for a detail made of a union of datasets that were all read to the end: opening it again
+        /// would leave it without rows, the ones it has are filtered by its master.
+        /// </summary>
+        internal bool IsDetailOfReadUnion()
+        {
+            if ((DataUnions.Count == 0) || (DataSource.Length == 0) || (MyBaseMasterFields.Length == 0)
+                || (MyBaseFilename.Length > 0) || (DataViewOverride != null) || (Data.CurrentView == null))
+                return false;
+            DatabaseInfo dbitem = GetDbItem();
+            if ((dbitem == null) || (dbitem.Driver != DriverType.Mybase))
+                return false;
+            for (int i = 0; i < DataUnions.Count; i++)
+            {
+                Strings commonFields;
+                int index = Report.DataInfo.IndexOf(ExtractUnionFields(DataUnions[i], out commonFields));
+                if (index < 0)
+                    return false;
+                ReportDataset source = Report.DataInfo[index].Data;
+                if ((source.CurrentReader == null) && (source.CurrentView == null))
+                    return false;
+                if (!source.Eof)
+                    return false;
+            }
+            return true;
+        }
+
         /// <summary>
         /// The rows of a dataset of the MyBase connection made of other datasets of the report
         /// (<see cref="DataUnions"/>), as TRpDataInfoItem.Connect of the Delphi engine builds them:
@@ -501,11 +586,12 @@ namespace Reportman.Reporting
         /// to it. With <see cref="ParallelUnion"/> the columns of each other dataset are added to the
         /// rows of the result, see <see cref="CombineParallel"/>.
         /// </summary>
-        private DataTable BuildUnion()
+        private DataTable BuildUnion(DataTable filetable)
         {
             Strings indexFields = Strings.FromSemiColon(MyBaseIndexFields);
             indexFields.RemoveBlanks();
-            DataTable client = null;
+            // The rows of the file of the dataset (MyBaseFilename) are the first ones
+            DataTable client = filetable;
             Strings originalFields = new Strings();
             for (int i = 0; i < DataUnions.Count; i++)
             {
@@ -863,6 +949,12 @@ namespace Reportman.Reporting
 
         private void OnDataChange(ReportDataset master)
         {
+            if ((Data.CurrentView == null) || (masterfieldslist == null))
+            {
+                // A SQL detail that is closed, or of a master without rows: there is nothing to open
+                if ((Command == null) || master.Eof)
+                    return;
+            }
             if (UpdateParams(master, Command))
             {
                 if ((Data.CurrentView != null) && (masterfieldslist != null))

@@ -393,10 +393,18 @@ namespace Reportman.Reporting
                             {
                                 if (subrep.ReOpenOnPrint)
                                 {
-                                    DataInfo[index].DisConnect();
-                                    UpdateParamsBeforeOpen(index, true);
-                                    DataInfo[index].Connect();
-                                    DataInfo[index].GoFirstMem();
+                                    if (DataInfo[index].IsDetailOfReadUnion())
+                                    {
+                                        UpdateParamsBeforeOpen(index, true);
+                                        DataInfo[index].GoFirstMem();
+                                    }
+                                    else
+                                    {
+                                        DataInfo[index].DisConnect();
+                                        UpdateParamsBeforeOpen(index, true);
+                                        DataInfo[index].Connect();
+                                        DataInfo[index].GoFirstMem();
+                                    }
                                 }
 
                             }

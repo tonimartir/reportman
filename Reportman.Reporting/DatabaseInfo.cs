@@ -484,6 +484,21 @@ namespace Reportman.Reporting
         }
 
         /// <summary>
+        /// The path of a MyBase connection, written before the names of its files: the DATABASE of its
+        /// connection parameters in the report, or else of the connections file.
+        /// </summary>
+        internal string MyBasePath()
+        {
+            string path = ReportDbParam("DATABASE");
+            if (path.Length > 0 || !LoadParams || string.IsNullOrWhiteSpace(Alias))
+                return path;
+            string configFilename = GetDbxConnectionConfigFilename();
+            if (string.IsNullOrWhiteSpace(configFilename) || !File.Exists(configFilename))
+                return "";
+            return DbxIniDocument.Load(configFilename).GetValue(Alias, "DATABASE", "").Trim();
+        }
+
+        /// <summary>
         /// True for a SQLite connection of the Delphi engine (FireDAC, Zeos or dbExpress) whose
         /// parameters live in the report: <c>DBPARAM_DRIVERID=SQLite</c> (or <c>DBPARAM_DRIVERNAME</c>)
         /// and <c>DBPARAM_DATABASE</c>, as the sample reports do. The .Net engine opens it with
