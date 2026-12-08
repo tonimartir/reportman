@@ -2,9 +2,11 @@
 /*
  *  Report Manager:  Database Reporting tool for .Net and Mono
  *
- *     This Source Code Form is subject to the terms of the Mozilla
- *     Public License, v. 2.0. If a copy of the MPL was not distributed
- *     with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *     The contents of this file are subject to the MPL License
+ *     with optional use of GPL or LGPL licenses.
+ *     You may not use this file except in compliance with the
+ *     Licenses. You may obtain copies of the Licenses at:
+ *     http://reportman.sourceforge.net/license
  *
  *     Software is distributed on an "AS IS" basis,
  *     WITHOUT WARRANTY OF ANY KIND, either
@@ -1168,8 +1170,7 @@ namespace Reportman.Drawing.Forms
             metaobj.SharedImage = false;
             metaobj.StreamSize = mstream.Length;
             ametafile.Pages[ametafile.CurrentPage].Objects.Add(metaobj);
-
-            base.DrawChart(nseries, ametafile, posx, posy, achart);
+            // No base.DrawChart: it draws the vector chart, which would be painted over the bitmap
         }
 
     }
