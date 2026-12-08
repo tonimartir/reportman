@@ -1061,7 +1061,9 @@ namespace Reportman.Drawing.Forms
                         }
                         else
                         {
-                            npoint.Color = GraphicUtils.ColorFromInteger(SeriesColors[acolor]);
+                            // The series color, as in the legend: ChartItem adds the first value
+                            // before SerieColorExpression gives the series its color
+                            npoint.Color = chartserie.Color;
                         }
                     }
                 }
