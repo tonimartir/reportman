@@ -1081,7 +1081,9 @@ namespace Reportman.Drawing
                     break;
                 case "EPSON-ESCP":
                     // Init Printer-Line spacing to 1/6 - Draft mode - Bidirectional print
-                    escapecodes[PrinterRawOperation.InitPrinter] = new byte[] { 27, 64, 27, (byte)'x', (byte)'1', 27, (byte)'U', (byte)0 };
+                    // ESC x 0 = draft, as in Delphi (rptextdriver.pas). The port had ESC x '1' (letter
+                    // quality), which only showed once WriteInit started sending the init (r717)
+                    escapecodes[PrinterRawOperation.InitPrinter] = new byte[] { 27, 64, 27, (byte)'x', 0, 27, (byte)'U', (byte)0 };
                     escapecodes[PrinterRawOperation.LineSpace6] = new byte[] { 27, (byte)'2' };
                     escapecodes[PrinterRawOperation.LineSpace7_72] = new byte[] { 27, (byte)'1' };
                     escapecodes[PrinterRawOperation.LineSpace8] = new byte[] { 27, (byte)'0' };
