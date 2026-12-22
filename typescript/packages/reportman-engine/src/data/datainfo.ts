@@ -15,6 +15,7 @@ import {
   combineParallel,
   extractUnionFields,
   fromSemiColon,
+  indexFieldSort,
   orderedRows,
   removeBlanks,
   type UnionContext,
@@ -213,7 +214,7 @@ export class ReportDataInfo {
                 throw argumentOutOfRangeException(
                   "Index was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')",
                 );
-              lnew.push(lsorting[ix]!);
+              lnew.push(indexFieldSort(inttable, lsorting[ix]!));
             }
             const sortingstring = lnew.join(',');
             // The order of the index fields (IndexFieldNames of the Delphi engine), also the order

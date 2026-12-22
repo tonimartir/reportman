@@ -37,6 +37,7 @@
   { "name": "syn-union-filter", "report": "fixtures/run/syn-union-filter.rep" },
   { "name": "syn-union-convert", "report": "fixtures/run/syn-union-convert.rep" },
   { "name": "syn-union-convert-es", "report": "fixtures/run/syn-union-convert.rep", "culture": "es-ES" },
+  { "name": "syn-union-desc", "report": "fixtures/run/syn-union-desc.rep" },
   { "name": "syn-union-parallel", "report": "fixtures/run/syn-union-parallel.rep" },
   { "name": "syn-union-text", "report": "fixtures/run/syn-union-text.rep" },
   { "name": "syn-union-text-es", "report": "fixtures/run/syn-union-text.rep", "culture": "es-ES" },

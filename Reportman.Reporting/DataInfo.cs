@@ -329,7 +329,7 @@ namespace Reportman.Reporting
                             if (inttable != null)
                             {
                                 inttable.TableName = Alias;
-                                string sortingstring = MasterFieldsSort();
+                                string sortingstring = MasterFieldsSort(inttable);
                                 DataView intview = null;
 
                                 // The order of the index fields (IndexFieldNames of the Delphi engine), also
@@ -495,21 +495,42 @@ namespace Reportman.Reporting
 
         // The sort of a view that FindRows needs to look for the master values: the first index fields, as
         // many as master fields
-        private string MasterFieldsSort()
+        private string MasterFieldsSort(DataTable table)
         {
             Strings indexFields = Strings.FromSemiColon(MyBaseIndexFields);
             Strings sort = new Strings();
             // Without master fields, the first index field
             for (int ix = 0; ix < Math.Max(1, masterfieldslist.Count); ix++)
-                sort.Add(indexFields[ix].Length == 0 ? "" : "[" + indexFields[ix].Replace("]", "\\]") + "]");
+            {
+                bool descending;
+                string field = IndexFieldName(table, indexFields[ix], out descending);
+                sort.Add(field.Length == 0 ? "" : "[" + field.Replace("]", "\\]") + "]" + (descending ? " DESC" : ""));
+            }
             return sort.ToCharSeparated(',');
+        }
+
+        // The column name of an index field and its direction. "FIELD DESC" is only of this engine: it is the
+        // sort of a DataView, the IndexFieldNames of the Delphi engine is always ascending. A column that has
+        // the whole text as its name goes first.
+        private static string IndexFieldName(DataTable table, string indexField, out bool descending)
+        {
+            descending = false;
+            string field = indexField.Trim();
+            int space = field.LastIndexOf(' ');
+            if ((space < 0) || (table.Columns.IndexOf(field) >= 0))
+                return field;
+            string direction = field.Substring(space + 1);
+            descending = string.Equals(direction, "DESC", StringComparison.OrdinalIgnoreCase);
+            if (!descending && !string.Equals(direction, "ASC", StringComparison.OrdinalIgnoreCase))
+                return field;
+            return field.Substring(0, space).TrimEnd();
         }
 
         // The view of the host sorted by the fields of its master. The rows with the same values keep the
         // order the host gave them
         private DataView ViewByMasterFields(DataView view)
         {
-            string sort = MasterFieldsSort();
+            string sort = MasterFieldsSort(view.Table);
             string current = (view.Sort ?? "").Replace("[", "").Replace("]", "").Replace(" ", "");
             if (string.Equals(current, sort.Replace("[", "").Replace("]", "").Replace(" ", ""), StringComparison.OrdinalIgnoreCase))
                 return view;
@@ -682,7 +703,8 @@ namespace Reportman.Reporting
                 keyColumns = new int[indexFields.Count];
                 for (int k = 0; k < indexFields.Count; k++)
                 {
-                    keyColumns[k] = client.Columns.IndexOf(indexFields[k]);
+                    bool descending;
+                    keyColumns[k] = client.Columns.IndexOf(IndexFieldName(client, indexFields[k], out descending));
                     if (keyColumns[k] < 0)
                         throw new NamedException("Field '" + indexFields[k] + "' not found in " + alias, alias);
                 }
@@ -832,38 +854,45 @@ namespace Reportman.Reporting
         private static List<DataRow> OrderedRows(DataTable table, Strings indexFields)
         {
             List<int> columns = new List<int>();
-            foreach (string field in indexFields)
+            List<bool> directions = new List<bool>();
+            foreach (string indexField in indexFields)
             {
+                bool descending;
+                string field = IndexFieldName(table, indexField, out descending);
                 int column = table.Columns.IndexOf(field);
                 if (column < 0)
                     throw new NamedException("Field '" + field + "' not found in the union", field);
                 columns.Add(column);
+                directions.Add(descending);
             }
-            return OrderedRows(table, -1, columns.ToArray());
+            return OrderedRows(table, -1, columns.ToArray(), directions.ToArray());
         }
 
-        private static List<DataRow> OrderedRows(DataTable table, int firstColumn, int[] columns)
+        // Ascending, but the columns that "descending" (as many values as columns, or null) says
+        private static List<DataRow> OrderedRows(DataTable table, int firstColumn, int[] columns, bool[] descending = null)
         {
             List<DataRow> rows = new List<DataRow>();
             foreach (DataRow row in table.Rows)
                 rows.Add(row);
             if ((firstColumn < 0) && (columns.Length == 0))
                 return rows;
-            List<int> keys = new List<int>();
-            if (firstColumn >= 0)
-                keys.Add(firstColumn);
-            keys.AddRange(columns);
             // A stable sort: List.Sort is not, so the position breaks the ties
             Dictionary<DataRow, int> positions = new Dictionary<DataRow, int>();
             for (int i = 0; i < rows.Count; i++)
                 positions[rows[i]] = i;
             rows.Sort(delegate (DataRow a, DataRow b)
             {
-                foreach (int key in keys)
+                if (firstColumn >= 0)
                 {
-                    int result = CompareUnionValues(a[key], b[key]);
+                    int first = CompareUnionValues(a[firstColumn], b[firstColumn]);
+                    if (first != 0)
+                        return first;
+                }
+                for (int k = 0; k < columns.Length; k++)
+                {
+                    int result = CompareUnionValues(a[columns[k]], b[columns[k]]);
                     if (result != 0)
-                        return result;
+                        return (descending != null) && descending[k] ? -result : result;
                 }
                 return positions[a].CompareTo(positions[b]);
             });
@@ -925,7 +954,8 @@ namespace Reportman.Reporting
 
         /// <summary>
         /// The sum of two values of a grouped union (the + of two Variants of the Delphi engine): texts
-        /// are joined, a date moves by a number of days, numbers are added.
+        /// are joined, a date moves by a number of days, numbers and times are added. Without a sum with
+        /// a meaning (two dates, images, identifiers) the first value stays.
         /// </summary>
         private static object AddUnionValues(object a, object b)
         {
@@ -936,6 +966,17 @@ namespace Reportman.Reporting
                 return Convert.ToDouble(a, System.Globalization.CultureInfo.InvariantCulture)
                     + Convert.ToDouble(b, System.Globalization.CultureInfo.InvariantCulture);
             }
+            if (a is TimeSpan && b is TimeSpan)
+                return (TimeSpan)a + (TimeSpan)b;
+#if NET6_0_OR_GREATER
+            // The time columns of Npgsql
+            if (a is TimeOnly && b is TimeOnly)
+                return ((TimeOnly)a).Add(((TimeOnly)b).ToTimeSpan());
+#endif
+            if (a is DateTime && b is DateTime)
+                return AddUnionDates((DateTime)a, (DateTime)b);
+            if (!(a is IConvertible) || !(b is IConvertible))
+                return a;
             if (a is DateTime)
                 return DateTime.FromOADate(((DateTime)a).ToOADate() + Convert.ToDouble(b));
             if (b is DateTime)
@@ -945,6 +986,25 @@ namespace Reportman.Reporting
             if (a is decimal || b is decimal)
                 return Convert.ToDecimal(a) + Convert.ToDecimal(b);
             return Convert.ToInt64(a) + Convert.ToInt64(b);
+        }
+
+        // Two dates have no sum: the first one stays. A time without a date is added to the other value; two
+        // times stay within a day, as in a time field of Delphi
+        private static DateTime AddUnionDates(DateTime a, DateTime b)
+        {
+            bool timeA = IsTimeWithoutDate(a);
+            bool timeB = IsTimeWithoutDate(b);
+            if (timeA && timeB)
+                return a.Date.AddTicks((a.TimeOfDay.Ticks + b.TimeOfDay.Ticks) % TimeSpan.TicksPerDay);
+            if (timeB)
+                return a.Add(b.TimeOfDay);
+            return timeA ? b.Add(a.TimeOfDay) : a;
+        }
+
+        // A time in a DateTime: of 30/12/1899 (a MyBase file, the day 0 of Delphi) or of 01/01/0001
+        private static bool IsTimeWithoutDate(DateTime value)
+        {
+            return (value.Date == new DateTime(1899, 12, 30)) || (value.Date == DateTime.MinValue);
         }
 
         private void OnDataChange(ReportDataset master)

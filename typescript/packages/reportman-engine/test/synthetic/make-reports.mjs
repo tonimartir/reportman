@@ -783,6 +783,45 @@ report('syn-union-convert.rep', {
   subs: [listing('U', ['N', 'T', 'F', 'D'], 'Converted to the first dataset'), listing('G', ['K', 'N', 'T', 'D', 'Z'], 'Grouped by K')],
 });
 
+// Index fields with a direction ("FIELD DESC", the sort of a DataView: of C# and TypeScript only):
+// the order of a union, a grouped one and a parallel one, and the rows of a union that follow a
+// master in the opposite order. In the grouped one two dates have no sum (the first one stays, also
+// with its time), a time without a date (30/12/1899) is added to a date or to another time (within a
+// day).
+report('syn-union-desc.rep', {
+  databases: [database(), memory()],
+  data: [
+    source('A', "SELECT 'b' AS NAME, 1 AS N UNION ALL SELECT NULL, 2 UNION ALL SELECT 'a', 3 UNION ALL SELECT 'B', 4"),
+    source('B', "SELECT 'C' AS NAME, 5 AS N UNION ALL SELECT 'b', 6 UNION ALL SELECT 'a', 7"),
+    union('U', ['A', 'B'], { MYBASEINDEXFIELDS: 'NAME DESC; n asc ' }),
+    union('U2', ['A', 'B'], { MYBASEINDEXFIELDS: 'NAME;N desc' }),
+    source('G1', 'SELECT ORDER_ID AS K, ORDER_DATE AS D, ORDER_DATE AS T, ORDER_DATE AS H, 1 AS N FROM ORDERS WHERE ORDER_ID < 0 UNION ALL ' +
+      "SELECT 1, '2026-01-10', '1899-12-30 08:00:00', '2026-01-10 08:30:00', 10 UNION ALL SELECT 2, '2026-01-11', '1899-12-30 20:00:00', '1899-12-30 02:00:00', 20"),
+    source('G2', 'SELECT ORDER_ID AS K, ORDER_DATE AS D, ORDER_DATE AS T, ORDER_DATE AS H, 1 AS N FROM ORDERS WHERE ORDER_ID < 0 UNION ALL ' +
+      "SELECT 2, '2026-02-20', '1899-12-30 06:00:00', '2026-02-20 01:00:00', 5 UNION ALL SELECT 3, NULL, NULL, NULL, 7 UNION ALL SELECT 1, '2026-02-21', '1899-12-30 02:15:00', '1899-12-30 01:15:00', 1"),
+    union('G', ['G1', 'G2'], { GROUPUNION: true, MYBASEINDEXFIELDS: 'K DESC' }),
+    source('P1', 'SELECT CATEGORY_ID AS K, NAME FROM CATEGORIES WHERE CATEGORY_ID IN (1, 2, 3)'),
+    source('P2', 'SELECT CATEGORY_ID AS K, CATEGORY_ID * 10 AS V FROM CATEGORIES WHERE CATEGORY_ID IN (2, 3, 4)'),
+    union('P', ['P1', 'P2'], { PARALLELUNION: true, MYBASEINDEXFIELDS: 'K DESC' }),
+    datainfo('M', 'SELECT CATEGORY_ID AS CID, NAME FROM CATEGORIES WHERE CATEGORY_ID IN (2, 3) ORDER BY CATEGORY_ID'),
+    source('C', 'SELECT CATEGORY_ID, NAME FROM PRODUCTS WHERE CATEGORY_ID IN (2, 3) AND PRODUCT_ID % 2 = 0'),
+    source('D', 'SELECT CATEGORY_ID, NAME FROM PRODUCTS WHERE CATEGORY_ID IN (2, 3) AND PRODUCT_ID % 2 = 1'),
+    union('V', ['C', 'D'], { DATASOURCE: 'M', MYBASEINDEXFIELDS: 'CATEGORY_ID DESC;NAME DESC', MYBASEMASTERFIELDS: 'CID' }),
+  ],
+  subs: [
+    listing('U', ['NAME', 'N'], 'By NAME descending and N', { NAME: 'TRpSubReport0' }),
+    listing('U2', ['NAME', 'N'], 'By NAME and N descending', { NAME: 'TRpSubReport1' }),
+    listing('G', ['K', 'D', 'T', 'H', 'N'], 'Grouped by K, descending', { NAME: 'TRpSubReport2' }),
+    listing('P', ['K', 'NAME', 'Q02_', 'Q02_K', 'Q02_V'], 'Parallel, the first dataset by K descending', { NAME: 'TRpSubReport3' }),
+    subreport('M', [section('detail', { HEIGHT: 300, CHILDSUBREPORT: 'TRPSUBREPORT5' }, [expr('M.NAME', { WIDTH: 5000, FONTSTYLE: 1 })])], { NAME: 'TRpSubReport4' }),
+    subreport(
+      'V',
+      [section('detail', { HEIGHT: 240 }, [expr('V.CATEGORY_ID', { POSX: 400, WIDTH: 800, FONTSIZE: 8 }), expr('V.NAME', { POSX: 1300, WIDTH: 5000, FONTSIZE: 8 })])],
+      { NAME: 'TRpSubReport5', PARENTSUBREPORT: 'TRpSubReport4' },
+    ),
+  ],
+});
+
 // Parallel unions: an empty first dataset (by key and by position), two common fields, a first
 // dataset without common fields (the rows pair by position, the common field of the second one
 // fills the column of the first one), a grouped parallel union (a repeated key adds its values to

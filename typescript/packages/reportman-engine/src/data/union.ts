@@ -14,7 +14,7 @@
 // engine compare texts with the functions of Windows (NLS), not ICU: around punctuation the
 // order of Delphi may differ from the order of C#, which this port follows.
 
-import { collatorFor, toUpperNet } from '../util/chars.js';
+import { collatorFor, toUpperNet, trimNet } from '../util/chars.js';
 import type { CultureInfo } from '../util/culture.js';
 import { formatDateTime } from '../util/dateformat.js';
 import { RpDateTime } from '../util/datetime.js';
@@ -61,6 +61,12 @@ type NetType = Exclude<DataColumnType, 'Object'>;
 interface Boxed {
   readonly type: NetType;
   readonly value: Exclude<StoredValue, null>;
+  /**
+   * The text of an Object column: the one a driver gives for a value of a .NET type without a
+   * DataColumnType (TimeSpan, Guid, IPAddress, arrays...), not a string. Known limit: the texts of
+   * a sql_variant of SQL Server, strings in C#, are taken for one of those too.
+   */
+  readonly opaque?: true;
 }
 
 const NET_NAMES: Record<NetType, string> = {
@@ -141,7 +147,7 @@ function boxedOf(column: DataColumn, value: StoredValue): Boxed | null {
   if (column.type !== 'Object') return { type: column.type, value };
   switch (typeof value) {
     case 'string':
-      return { type: 'String', value };
+      return { type: 'String', value, opaque: true };
     case 'bigint':
       return { type: 'Int64', value };
     case 'boolean':
@@ -395,9 +401,58 @@ function changeType(v: Boxed | null, type: DataColumnType, ctx: UnionContext): S
   }
 }
 
+const TICKS_PER_SECOND_N = 10_000_000n;
+const TICKS_PER_DAY_N = 864_000_000_000n;
+/** Ticks of 30/12/1899, the day of a time of a MyBase file (the day 0 of Delphi). */
+const OLE_ZERO_TICKS = RpDateTime.create(1899, 12, 30).ticks;
+
+/** The ticks of the text of a TimeSpan, [-][d.]hh:mm:ss[.fffffff]; undefined for another text. */
+function timeSpanTicks(text: string): bigint | undefined {
+  const m = /^(-?)(?:(\d+)\.)?(\d\d):(\d\d):(\d\d)(?:\.(\d{7}))?$/.exec(text);
+  if (m === null) return undefined;
+  const seconds = BigInt(m[3]!) * 3600n + BigInt(m[4]!) * 60n + BigInt(m[5]!);
+  const ticks = BigInt(m[2] ?? '0') * TICKS_PER_DAY_N + seconds * TICKS_PER_SECOND_N + BigInt(m[6] ?? '0');
+  return m[1] === '-' ? -ticks : ticks;
+}
+
+/** TimeSpan.ToString(). */
+function timeSpanText(ticks: bigint): string {
+  const t = ticks < 0n ? -ticks : ticks;
+  const days = t / TICKS_PER_DAY_N;
+  const seconds = (t % TICKS_PER_DAY_N) / TICKS_PER_SECOND_N;
+  const fraction = t % TICKS_PER_SECOND_N;
+  const two = (n: bigint): string => String(n).padStart(2, '0');
+  return (
+    (ticks < 0n ? '-' : '') +
+    (days > 0n ? String(days) + '.' : '') +
+    [two(seconds / 3600n), two((seconds / 60n) % 60n), two(seconds % 60n)].join(':') +
+    (fraction > 0n ? '.' + String(fraction).padStart(7, '0') : '')
+  );
+}
+
+/** IsTimeWithoutDate: a time in a DateTime, of 30/12/1899 (a MyBase file) or of 01/01/0001. */
+function isTimeWithoutDate(value: RpDateTime): boolean {
+  const day = value.date.ticks;
+  return day === 0n || day === OLE_ZERO_TICKS;
+}
+
+/**
+ * AddUnionDates: two dates have no sum, the first one stays. A time without a date is added to
+ * the other value; two times stay within a day, as in a time field of Delphi.
+ */
+function addUnionDates(a: RpDateTime, b: RpDateTime): RpDateTime {
+  const timeOfDay = (v: RpDateTime): bigint => v.ticks % TICKS_PER_DAY_N;
+  const timeA = isTimeWithoutDate(a);
+  const timeB = isTimeWithoutDate(b);
+  if (timeA && timeB) return a.date.addTicks((timeOfDay(a) + timeOfDay(b)) % TICKS_PER_DAY_N);
+  if (timeB) return a.addTicks(timeOfDay(b));
+  return timeA ? b.addTicks(timeOfDay(a)) : a;
+}
+
 /**
  * AddUnionValues: the sum of two values of a grouped union (the + of two Variants of the Delphi
- * engine): texts are joined, a date moves by a number of days, numbers are added.
+ * engine): texts are joined, a date moves by a number of days, numbers and times are added.
+ * Without a sum with a meaning (two dates, images, identifiers) the first value stays.
  */
 function addUnionValues(a: Boxed, b: Boxed, ctx: UnionContext): Boxed {
   // Convert.ToDouble(object) etc.: a byte[] is not IConvertible
@@ -405,21 +460,28 @@ function addUnionValues(a: Boxed, b: Boxed, ctx: UnionContext): Boxed {
     if (v.type === 'Binary') throw notConvertible();
     return v;
   };
+  const isText = (v: Boxed): boolean => v.type === 'String' && v.opaque !== true;
+  if (!isText(a) && !isText(b)) {
+    if (a.opaque === true && b.opaque === true) {
+      const x = timeSpanTicks(a.value as string);
+      const y = timeSpanTicks(b.value as string);
+      if (x !== undefined && y !== undefined) return { type: 'String', value: timeSpanText(x + y), opaque: true };
+    }
+    if (a.type === 'DateTime' && b.type === 'DateTime')
+      return { type: 'DateTime', value: addUnionDates(a.value as RpDateTime, b.value as RpDateTime) };
+    // Not IConvertible
+    if (a.opaque === true || b.opaque === true || a.type === 'Binary' || b.type === 'Binary') return a;
+  }
   if (a.type === 'String' || b.type === 'String') {
     if (a.type === 'String' && b.type === 'String') return { type: 'String', value: (a.value as string) + (b.value as string) };
     return { type: 'Double', value: toDouble(plain(a), ctx) + toDouble(plain(b), ctx) };
   }
-  // Two dates fail: Convert.ToDouble(DateTime) is an invalid cast
-  if (a.type === 'DateTime')
-    return { type: 'DateTime', value: RpDateTime.fromOADate((a.value as RpDateTime).toOADate() + toDouble(plain(b), ctx)) };
-  if (b.type === 'DateTime') return { type: 'DateTime', value: RpDateTime.fromOADate(toDouble(plain(a), ctx) + (b.value as RpDateTime).toOADate()) };
-  if (isFloat(a.type) || isFloat(b.type)) return { type: 'Double', value: toDouble(plain(a), ctx) + toDouble(plain(b), ctx) };
-  if (a.type === 'Decimal' || b.type === 'Decimal') {
-    const sum = toDecimal(plain(a), ctx).add(toDecimal(plain(b), ctx));
-    return { type: 'Decimal', value: sum };
-  }
+  if (a.type === 'DateTime') return { type: 'DateTime', value: RpDateTime.fromOADate((a.value as RpDateTime).toOADate() + toDouble(b, ctx)) };
+  if (b.type === 'DateTime') return { type: 'DateTime', value: RpDateTime.fromOADate(toDouble(a, ctx) + (b.value as RpDateTime).toOADate()) };
+  if (isFloat(a.type) || isFloat(b.type)) return { type: 'Double', value: toDouble(a, ctx) + toDouble(b, ctx) };
+  if (a.type === 'Decimal' || b.type === 'Decimal') return { type: 'Decimal', value: toDecimal(a, ctx).add(toDecimal(b, ctx)) };
   // C# parity: long addition without overflow checking
-  return { type: 'Int64', value: BigInt.asIntN(64, toInt64(plain(a), ctx) + toInt64(plain(b), ctx)) };
+  return { type: 'Int64', value: BigInt.asIntN(64, toInt64(a, ctx) + toInt64(b, ctx)) };
 }
 
 /** double.CompareTo: NaN first. */
@@ -477,19 +539,47 @@ function unionValuesEqual(a: Boxed | null, b: Boxed | null, ctx: UnionContext): 
 }
 
 /**
+ * IndexFieldName: the column name of an index field and its direction. "FIELD DESC" is of the C#
+ * and TypeScript engines (the sort of a DataView), the IndexFieldNames of the Delphi engine is
+ * always ascending. A column that has the whole text as its name goes first.
+ */
+function indexFieldName(table: UnionTable, indexField: string): { field: string; descending: boolean } {
+  const field = trimNet(indexField);
+  const space = field.lastIndexOf(' ');
+  if (space < 0 || indexOfColumn(table, field) >= 0) return { field, descending: false };
+  const direction = toUpperNet(field.substring(space + 1));
+  if (direction !== 'DESC' && direction !== 'ASC') return { field, descending: false };
+  return { field: field.substring(0, space).trimEnd(), descending: direction === 'DESC' };
+}
+
+/**
+ * An index field in the sort of a DataView (MasterFieldsSort): the name of its column between
+ * brackets and its direction ('' for an empty one).
+ */
+export function indexFieldSort(table: UnionTable, indexField: string): string {
+  const { field, descending } = indexFieldName(table, indexField);
+  return field.length === 0 ? '' : '[' + field.replaceAll(']', '\\]') + ']' + (descending ? ' DESC' : '');
+}
+
+/** A column of an order. */
+interface SortField {
+  readonly column: number;
+  readonly descending: boolean;
+}
+
+/**
  * OrderedRows: the rows of a table in the order of an index on some of its columns (the rows with
  * the same values keep their order), the order a TClientDataSet with IndexFieldNames goes through
- * them. firstColumn (-1: none) goes before the others.
+ * them.
  */
-function orderedRowsBy(table: UnionTable, firstColumn: number, columns: readonly number[], ctx: UnionContext): StoredValue[][] {
+function orderedRowsBy(table: UnionTable, fields: readonly SortField[], ctx: UnionContext): StoredValue[][] {
   const rows = [...table.rows];
-  if (firstColumn < 0 && columns.length === 0) return rows;
-  const keys = firstColumn >= 0 ? [firstColumn, ...columns] : [...columns];
+  if (fields.length === 0) return rows;
   // Array.prototype.sort is stable: the position breaks the ties, as in C#
   rows.sort((a, b) => {
-    for (const key of keys) {
-      const r = compareUnionValues(cell(table, a, key), cell(table, b, key), ctx);
-      if (r !== 0) return r;
+    for (const { column, descending } of fields) {
+      const r = compareUnionValues(cell(table, a, column), cell(table, b, column), ctx);
+      if (r !== 0) return descending ? -r : r;
     }
     return 0;
   });
@@ -498,13 +588,14 @@ function orderedRowsBy(table: UnionTable, firstColumn: number, columns: readonly
 
 /** OrderedRows by the names of the index fields. */
 export function orderedRows(table: UnionTable, indexFields: readonly string[], ctx: UnionContext): StoredValue[][] {
-  const columns: number[] = [];
-  for (const field of indexFields) {
+  const fields: SortField[] = [];
+  for (const indexField of indexFields) {
+    const { field, descending } = indexFieldName(table, indexField);
     const column = indexOfColumn(table, field);
     if (column < 0) throw new NamedException("Field '" + field + "' not found in the union", field);
-    columns.push(column);
+    fields.push({ column, descending });
   }
-  return orderedRowsBy(table, -1, columns, ctx);
+  return orderedRowsBy(table, fields, ctx);
 }
 
 /**
@@ -521,7 +612,7 @@ export function extractUnionFields(entry: string): { alias: string; commonFields
  * CombineAddDataset: adds the rows of a dataset to the result of a union. The result takes the
  * columns of the first one, and the values of each row fill its columns by position. With
  * grouping, a row whose index fields (by position) have the values of a row already there adds
- * its other values to it (numbers are added, texts joined) instead.
+ * its other values to it (addUnionValues) instead.
  */
 export function combineAddDataset(
   client: UnionTable | null,
@@ -538,7 +629,7 @@ export function combineAddDataset(
   if (group) {
     if (indexFields.length === 0) throw new NamedException('A grouped union needs the index fields (MyBaseIndexFields) of ' + alias, alias);
     keyColumns = indexFields.map((field) => {
-      const k = indexOfColumn(result, field);
+      const k = indexOfColumn(result, indexFieldName(result, field).field);
       if (k < 0) throw new NamedException("Field '" + field + "' not found in " + alias, alias);
       return k;
     });
@@ -661,7 +752,8 @@ export function combineParallel(
     position++;
   }
   if (keyColumns.length === 0) return result;
-  return { columns: result.columns, rows: orderedRowsBy(result, prefixColumn, keyColumns, ctx) };
+  const order = [prefixColumn, ...keyColumns].map((column) => ({ column, descending: false }));
+  return { columns: result.columns, rows: orderedRowsBy(result, order, ctx) };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -691,12 +783,6 @@ function viewCompare(column: DataColumn, a: StoredValue, b: StoredValue, ctx: Un
     default:
       return compareUnionValues(boxedOf(column, a), boxedOf(column, b), ctx);
   }
-}
-
-/** A column of the sort of a DataView. */
-interface SortField {
-  readonly column: number;
-  readonly descending: boolean;
 }
 
 /** DataTable.ParseSortString: the columns of a sort ("A,B DESC"); a name that is not a column fails. */
