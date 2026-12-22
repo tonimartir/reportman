@@ -435,17 +435,19 @@ namespace Reportman.Drawing
             //			const int PHYSICALHEIGHT=111;
             const int PHYSICALOFFSETX = 112;
             const int PHYSICALOFFSETY = 113;
-            Graphics gr = doc.PrinterSettings.CreateMeasurementGraphics();
-            IntPtr hDC = gr.GetHdc();
-            int phyOffsetX = GetDeviceCaps(hDC, PHYSICALOFFSETX);
-            int phyOffsetY = GetDeviceCaps(hDC, PHYSICALOFFSETY);
-            //			int phyWidth = GetDeviceCaps(hDC, DEVICECAPS.PHYSICALWIDTH);
-            //			int phyHeight = GetDeviceCaps(hDC, DEVICECAPS.PHYSICALHEIGHT);
-            int gdpix = GetDeviceCaps(hDC, LOGPIXELSX);
-            int gdpiy = GetDeviceCaps(hDC, LOGPIXELSY);
-            gr.ReleaseHdc(hDC);
-            HardMarginX = (int)Math.Round((double)phyOffsetX / gdpix * 1440);
-            HardMarginY = (int)Math.Round((double)phyOffsetX / gdpiy * 1440);
+            using (Graphics gr = doc.PrinterSettings.CreateMeasurementGraphics())
+            {
+                IntPtr hDC = gr.GetHdc();
+                int phyOffsetX = GetDeviceCaps(hDC, PHYSICALOFFSETX);
+                int phyOffsetY = GetDeviceCaps(hDC, PHYSICALOFFSETY);
+                //			int phyWidth = GetDeviceCaps(hDC, DEVICECAPS.PHYSICALWIDTH);
+                //			int phyHeight = GetDeviceCaps(hDC, DEVICECAPS.PHYSICALHEIGHT);
+                int gdpix = GetDeviceCaps(hDC, LOGPIXELSX);
+                int gdpiy = GetDeviceCaps(hDC, LOGPIXELSY);
+                gr.ReleaseHdc(hDC);
+                HardMarginX = (int)Math.Round((double)phyOffsetX / gdpix * 1440);
+                HardMarginY = (int)Math.Round((double)phyOffsetY / gdpiy * 1440);
+            }
 #endif
 #endif
         }
