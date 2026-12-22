@@ -2864,6 +2864,7 @@ namespace Reportman.Drawing
                 l.LastLine = true;
                 Result[Result.Count - 1] = l;
             }
+            HtmlLayoutUtils.AlignLines(Result, Segments);
             
             Rect.Width = (int)Math.Round(maxWidth);
             Rect.Height = (int)Math.Round(rectTop);

@@ -13,6 +13,7 @@
 
 import { rewriteBlocks } from './htmlblocks.js';
 import {
+  ALIGN_ATTRIBUTE,
   BACKGROUND_PROPERTY,
   COLOR_ATTRIBUTE,
   COLOR_PROPERTY,
@@ -22,10 +23,12 @@ import {
   FONT_FAMILY_PROPERTY,
   FONT_SIZE_PROPERTY,
   getValue,
+  type HtmlTextAlign,
   parseBackground,
   parseColor,
   parseFontFamily,
   parseFontSize,
+  parseTextAlign,
   STYLE_ATTRIBUTE,
 } from './htmlstyle.js';
 
@@ -46,6 +49,8 @@ export interface HtmlFormatRun {
   /** Color behind the text as BGR, meaningful when hasBackColor. */
   backColor: number;
   hasBackColor: boolean;
+  /** The alignment of the paragraph of the run. */
+  align: HtmlTextAlign;
 }
 
 function cloneRun(r: HtmlFormatRun): HtmlFormatRun {
@@ -547,7 +552,7 @@ function innerHtml(el: HtmlElement): string {
 // Sanitizer: the tags, attributes and CSS properties of HtmlTextParser's HtmlSanitizer
 
 const ALLOWED_TAGS = new Set(['b', 'strong', 'i', 'em', 'u', 's', 'del', 'strike', 'span', 'font', 'br', 'p', 'div', 'table', 'tbody', 'thead', 'tfoot', 'tr', 'td', 'th']);
-const ALLOWED_ATTRIBUTES = new Set(['style', 'face', 'size', 'color', 'colspan', 'rowspan']);
+const ALLOWED_ATTRIBUTES = new Set(['style', 'face', 'size', 'color', 'align', 'colspan', 'rowspan']);
 const ALLOWED_CSS = new Set(['color', 'background-color', 'font-family', 'font-size']);
 
 /** A CSS color as AngleSharp.Css writes it (rgba), null when it is not one. */
@@ -791,6 +796,8 @@ function applyFormat(run: HtmlFormatRun, tagName: string, attributes: string): v
     run.backColor = backColor;
     run.hasBackColor = true;
   }
+  // Only the lines have it (htmlblocks.ts)
+  if (tagName === 'p' || tagName === 'div') run.align = parseTextAlign(getValue(ALIGN_ATTRIBUTE, attributes)) || run.align;
 }
 
 function mergeRuns(runs: HtmlFormatRun[]): HtmlFormatRun[] {
@@ -810,7 +817,8 @@ function mergeRuns(runs: HtmlFormatRun[]): HtmlFormatRun[] {
       current.color === next.color &&
       current.hasColor === next.hasColor &&
       current.backColor === next.backColor &&
-      current.hasBackColor === next.hasBackColor
+      current.hasBackColor === next.hasBackColor &&
+      current.align === next.align
     )
       current.text += next.text;
     else {
@@ -850,6 +858,7 @@ export const HtmlTextParser = {
       hasColor: false,
       backColor: 0,
       hasBackColor: false,
+      align: '',
     };
     let lastIndex = 0;
     // The format outside each open tag, to go back to it when the tag closes

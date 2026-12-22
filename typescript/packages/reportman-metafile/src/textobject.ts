@@ -1,4 +1,6 @@
+import { AlignmentFlags } from './alignment.js';
 import { PDFFontType, PrintStepType } from './enums.js';
+import type { HtmlTextAlign } from './htmlstyle.js';
 import type { MetaObjectText } from './metaobject.js';
 import type { MetaPage } from './metapage.js';
 
@@ -99,6 +101,21 @@ export interface LineInfo {
   glyphs: readonly unknown[] | null;
   /** Text of the line (only the shaped measurement fills it). */
   text: string | null;
+  /** Alignment that its paragraph says it has, in an HTML text. */
+  align?: HtmlTextAlign;
+}
+
+/**
+ * The alignment flags to place a line (LineInfo.GetAlignment): the ones of the item, with the
+ * horizontal alignment of the paragraph of the line when it has its own.
+ */
+export function lineAlignment(line: LineInfo, alignment: number, rightToLeft: boolean): number {
+  const align = line.align ?? '';
+  if (align === '') return alignment;
+  alignment &= ~(AlignmentFlags.AlignLeft | AlignmentFlags.AlignRight | AlignmentFlags.AlignHCenter | AlignmentFlags.AlignHJustify);
+  if (align === 'center') return alignment | AlignmentFlags.AlignHCenter;
+  if (align === 'right' || align === (rightToLeft ? 'start' : 'end')) return alignment | AlignmentFlags.AlignRight;
+  return alignment | AlignmentFlags.AlignLeft;
 }
 
 /** A new, empty LineInfo (the default of the C# struct). */

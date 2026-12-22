@@ -1132,6 +1132,8 @@ namespace Reportman.Drawing
                     }
                 }
 
+                HtmlLayoutUtils.AlignLines(result, htmlRuns);
+
                 // Ajustar rectángulo final
                 Rect.Width = (int)totalWidth;
                 Rect.Height = isHtml ? (int)Math.Round(rectTopTwips) : (int)(rectTopTwips - ascentSpacing);

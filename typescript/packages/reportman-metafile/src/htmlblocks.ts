@@ -4,7 +4,7 @@
 // row of a table is a line with its cells one after another.
 
 import type { HtmlElement, HtmlNode, HtmlText } from './htmltext.js';
-import { normalizeBackground, removeUnknownFormat } from './htmlstyle.js';
+import { getTextAlign, type HtmlTextAlign, normalizeBackground, removeUnknownFormat, setTextAlign } from './htmlstyle.js';
 
 const CELL_SEPARATOR = ' | ';
 const NBSP = '\u00a0';
@@ -28,6 +28,7 @@ const DISCARDED = new Set([
 const isElement = (node: HtmlNode | null | undefined): node is HtmlElement => node !== null && node !== undefined && node.kind === 'element';
 const isList = (e: HtmlElement): boolean => e.name === 'ul' || e.name === 'ol';
 const isLine = (e: HtmlElement): boolean => e.name === 'p' || e.name === 'div';
+const isHeading = (e: HtmlElement): boolean => /^h[1-6]$/.test(e.name);
 const elementsOf = (e: HtmlElement): HtmlElement[] => e.children.filter(isElement);
 
 function textContent(node: HtmlNode): string {
@@ -57,9 +58,8 @@ function textsOf(e: HtmlElement, out: HtmlText[] = []): HtmlText[] {
   return out;
 }
 
-function styleOf(e: HtmlElement): string {
-  return e.attrs.find((a) => a[0] === 'style')?.[1] ?? '';
-}
+const attributeOf = (e: HtmlElement, name: string): string => e.attrs.find((a) => a[0] === name)?.[1] ?? '';
+const styleOf = (e: HtmlElement): string => attributeOf(e, 'style');
 
 function joinStyles(first: string, second: string): string {
   if (first.length > 0) second = removeUnknownFormat(second);
@@ -83,8 +83,26 @@ function normalizeFormat(parent: HtmlElement): void {
     let normalized = style;
     if (/background/i.test(style)) normalized = normalizeBackground(normalized);
     if (element.name === 'mark' && !normalized.includes('background-color:#')) normalized = joinStyles('background-color:#FFFF00', normalized);
+    // Only the blocks have an alignment, and it goes in the style for their lines to inherit it. Not
+    // the parts of a table: a row is one line, without columns
+    let align: HtmlTextAlign = '';
+    if (isLine(element) || isList(element) || isHeading(element) || BLOCKS.has(element.name)) {
+      align = getTextAlign(style, attributeOf(element, 'align'));
+      if (align === '' && element.name === 'center') align = 'center';
+    }
+    if (align !== '' || /text-align/i.test(style)) normalized = setTextAlign(normalized, align);
+    element.attrs = element.attrs.filter((a) => a[0] !== 'align');
     if (normalized !== style) setStyle(element, normalized);
     normalizeFormat(element);
+  }
+}
+
+// The library of CSS of the C# engine does not know every alignment: the lines take it as an attribute
+function alignLines(parent: HtmlElement): void {
+  for (const element of elementsOf(parent)) {
+    const align = isLine(element) ? getTextAlign(styleOf(element), '') : '';
+    if (align !== '') element.attrs = [...element.attrs, ['align', align]];
+    alignLines(element);
   }
 }
 
@@ -305,4 +323,5 @@ class BlockRewriter {
 export function rewriteBlocks(body: HtmlElement): void {
   normalizeFormat(body);
   new BlockRewriter().rewriteChildren(body, 0, null);
+  alignLines(body);
 }

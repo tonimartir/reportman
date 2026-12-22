@@ -374,6 +374,59 @@ const LOREM =
   sheet('ft-html-background.rep', c, { height: 6000 });
 }
 
+// The alignment of each paragraph of an HTML text (text-align, align, center): in items with each
+// alignment, wrapped, with line breaks, right to left, rotated, at the bottom, in lists and tables.
+{
+  const c = [];
+  const html = { ISHTML: true, WORDWRAP: true, WIDTH: 3300, HEIGHT: 3000, TRANSPARENT: false, BACKCOLOR: 15790320 };
+  const paragraphs =
+    '<p>The one of the item</p><p style="text-align:left">Left</p><p style="text-align:center">Centered in several lines, as wide as the box of the text lets them be</p>' +
+    '<p align="right">To the right<br>with a line break</p><p style="text-align:justify">Justified is to the left, as it was in every HTML text until now</p>' +
+    '<p style="text-align:start">Start</p><p style="text-align:end">End</p>';
+  [0, 4, 2, 1024].forEach((ALIGNMENT, i) => c.push(label(paragraphs, { ...html, POSX: (i % 3) * 3600, POSY: i < 3 ? 0 : 3300, ALIGNMENT })));
+  c.push(label(
+    '<div align="center"><p>Inherited</p><p align="left">Own</p>text</div>after<center>Center <b>bold</b><h3>Heading</h3></center>' +
+      '<h2 style="text-align:right">Title</h2><ul style="text-align:center"><li>first</li><li style="text-align:right">second</li></ul>' +
+      '<table><tr><th align="center">Item</th><th align="right">Units</th></tr><tr><td>Lemons</td><td align="right">12</td></tr></table>',
+    { ...html, POSX: 3600, POSY: 3300 },
+  ));
+  c.push(label('<p>At the bottom</p><p style="text-align:center"><u>centered</u></p>', { ...html, POSX: 7200, POSY: 3300, HEIGHT: 1200, VALIGNMENT: 16 }));
+  c.push(label('<p style="text-align:center">Clipped and centered, with more text than the box has room for</p>', { ...html, POSX: 7200, POSY: 4800, WIDTH: 1500, HEIGHT: 420, CUTTEXT: true }));
+  c.push(label('<p>rotated</p><p style="text-align:right">right</p>', { ...html, POSX: 9200, POSY: 6200, WIDTH: 1300, HEIGHT: 600, FONTROTATION: 900 }));
+  const rtl = '<p>مرحبا</p><p style="text-align:start">start بداية</p><p style="text-align:end">end نهاية</p><p style="text-align:center">وسط</p><p style="text-align:left">يسار</p>';
+  c.push(label(rtl, { ...html, POSY: 6600, HEIGHT: 1400, BIDIMODE: 1, ALIGNMENT: 2 }));
+  c.push(label(rtl, { ...html, POSX: 3600, POSY: 6600, HEIGHT: 1400 }));
+  // The three formats at once: white and underlined on a dark color, in a centered paragraph
+  c.push(label(
+    '<p>Before</p><p style="text-align:center;background-color:#1f4e9e;color:#ffffff"><u>White and underlined</u>, on a dark color and centered, in more than one line</p>After',
+    { ...html, POSX: 7200, POSY: 6600, HEIGHT: 1400 },
+  ));
+  sheet('ft-html-align.rep', c, { height: 8200 });
+}
+
+// A centered paragraph with a color behind it that is split between two pages, between others with
+// their own alignment
+{
+  const words = 'Lemons and oranges of the last harvest, sorted by size and packed in boxes of ten kilos. ';
+  const text =
+    '<p>The alignment of the item.</p>' + '<p style="text-align:right">To the right. ' + words.repeat(3) + '</p>' +
+    '<p style="text-align:center;background-color:#1f4e9e;color:#ffffff">Centered. ' + words.repeat(24) + '<br><u>After a break.</u></p>' +
+    '<p>The alignment of the item again.</p>';
+  report('ft-html-align-multipage.rep', {
+    props: { PAGEHEIGHT: 6000, CUSTOMPAGEHEIGHT: 6000, PAGESIZE: 2, CUSTOMPAGEWIDTH: 9000, PAGEWIDTH: 9000 },
+    databases: [],
+    data: [],
+    subs: [
+      subreport('', [
+        section('pageheader', { HEIGHT: 400, WIDTH: 7800 }, [expr("'Page '+STR(PAGE)", { WIDTH: 3000 })]),
+        section('detail', { HEIGHT: 400, WIDTH: 7800, AUTOEXPAND: true, AUTOCONTRACT: true }, [
+          expr("'" + text + "'", { WIDTH: 6000, HEIGHT: 400, WORDWRAP: true, MULTIPAGE: true, ISHTML: true }),
+        ]),
+      ], { PRINTONLYIFDATAAVAILABLE: false }),
+    ],
+  });
+}
+
 // Right to left and complex scripts: Arabic and Hebrew paragraphs, numbers and Latin inside them,
 // brackets, alignments, a right to left object without letters, Devanagari, Thai, Japanese, emoji.
 {

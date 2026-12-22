@@ -44,6 +44,8 @@ export const COLOR_ATTRIBUTE = attributeRegex('color');
 export const FONT_FAMILY_PROPERTY = stylePropertyRegex('font-family');
 export const FONT_SIZE_PROPERTY = stylePropertyRegex('font-size');
 export const COLOR_PROPERTY = stylePropertyRegex('color');
+export const ALIGN_ATTRIBUTE = attributeRegex('align');
+const TEXT_ALIGN_PROPERTY = stylePropertyRegex('text-align');
 export const BACKGROUND_PROPERTY = stylePropertyRegex('background(?:-color)?');
 
 export function decodeHtmlEntities(text: string): string {
@@ -170,6 +172,37 @@ export function normalizeBackground(style: string): string {
   }
   style = style.replace(BACKGROUND_PROPERTY, '');
   return color === '' ? style : style === '' ? 'background-color:' + color : style + ';background-color:' + color;
+}
+
+/**
+ * The horizontal alignment that a paragraph of an HTML text says it has (HtmlTextAlign), as text-align
+ * writes it. Empty when it says none: the one of the item. start and end depend on whether the item is
+ * written from right to left.
+ */
+export type HtmlTextAlign = '' | 'left' | 'center' | 'right' | 'start' | 'end';
+
+/** A value of text-align (ParseTextAlign). The HTML texts are not justified: justify is left. */
+export function parseTextAlign(value: string): HtmlTextAlign {
+  const v = value.trim().toLowerCase();
+  if (v === 'justify') return 'left';
+  return v === 'left' || v === 'center' || v === 'right' || v === 'start' || v === 'end' ? v : '';
+}
+
+/**
+ * The alignment that a style says, or the align attribute when it says none (GetTextAlign). Of several
+ * declarations, the last one with a known value is the one in force.
+ */
+export function getTextAlign(style: string, attribute: string): HtmlTextAlign {
+  let align: HtmlTextAlign = '';
+  for (const m of style.matchAll(TEXT_ALIGN_PROPERTY)) align = parseTextAlign(m[1] as string) || align;
+  return align || parseTextAlign(attribute);
+}
+
+/** A style with an alignment and no other, or without any (SetTextAlign). */
+export function setTextAlign(style: string, align: HtmlTextAlign): string {
+  style = style.replace(TEXT_ALIGN_PROPERTY, '');
+  if (align === '') return style;
+  return (style === '' ? '' : style + ';') + 'text-align:' + align;
 }
 
 /**

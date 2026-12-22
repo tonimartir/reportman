@@ -1,4 +1,4 @@
-import { AlignmentFlags, ByteBuffer, PDFConformanceType, PDFFontType, convertToInt32, intDiv, roundHalfEven, toInt32 } from '@reportman/metafile';
+import { AlignmentFlags, ByteBuffer, PDFConformanceType, PDFFontType, convertToInt32, intDiv, lineAlignment, roundHalfEven, toInt32 } from '@reportman/metafile';
 import type { LineInfo, Rectangle } from '@reportman/metafile';
 import { getBitmapInfo, getJpegInfo } from './bitmaputil.js';
 import { decodeImageForPdf } from './imagecodec.js';
@@ -759,8 +759,9 @@ export class PDFCanvas extends TextCanvas {
       for (let i = 0; i < lines.length; i++) {
         const li = lines[i] as LineInfo;
         let posx = arect.left;
-        if ((alignment & AlignmentFlags.AlignRight) > 0) posx = (arect.left + arect.width - li.width) | 0;
-        if ((alignment & AlignmentFlags.AlignHCenter) > 0) posx = (arect.left + intDiv(arect.width - li.width, 2)) | 0;
+        const lineFlags = lineAlignment(li, alignment, rightToLeft);
+        if ((lineFlags & AlignmentFlags.AlignRight) > 0) posx = (arect.left + arect.width - li.width) | 0;
+        if ((lineFlags & AlignmentFlags.AlignHCenter) > 0) posx = (arect.left + intDiv(arect.width - li.width, 2)) | 0;
         if (li.position < 0 || li.size < 0 || li.position + li.size > text.length)
           throw new RangeError('Index and length must refer to a location within the string');
         const astring = text.substring(li.position, li.position + li.size);

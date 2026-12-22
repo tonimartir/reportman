@@ -31,6 +31,7 @@ import { shapeText } from './shaper.js';
 import { compareCulture } from './culturemap.js';
 import { subsetFont } from './subset.js';
 import {
+  alignLines,
   LineGlyphs,
   breakChunksLTR,
   breakChunksRTL,
@@ -1310,6 +1311,7 @@ export class FontInfoFt implements FontInfoProvider {
       }
     }
     if (result.length > 0) (result[result.length - 1] as LineInfo).lastLine = true;
+    alignLines(result, segments);
     this.currentfont = originalFont;
     return { lines: result, width: roundNet(maxWidth), height: roundNet(rectTop) };
   }
@@ -1329,6 +1331,7 @@ function plainRun(text: string): HtmlFormatRun {
     hasColor: false,
     backColor: 0,
     hasBackColor: false,
+    align: '',
   };
 }
 

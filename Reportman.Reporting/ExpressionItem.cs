@@ -589,9 +589,64 @@ namespace Reportman.Reporting
             return false;
         }
 
+        // The runs as HTML again. The lines of the paragraphs with an alignment go in a block that
+        // says it, whose end is the line feed of its last line
         private static string BuildHtmlFromRuns(List<HtmlFormatRun> runs)
         {
             StringBuilder builder = new StringBuilder();
+            List<HtmlFormatRun> block = new List<HtmlFormatRun>();
+            HtmlTextAlign align = HtmlTextAlign.None;
+            bool lineStart = true;
+            foreach (HtmlFormatRun run in runs)
+            {
+                string text = run.Text ?? string.Empty;
+                int start = 0;
+                for (int index = 0; index < text.Length; index++)
+                {
+                    if (lineStart && run.Align != align)
+                    {
+                        AddRunPart(block, run, start, index);
+                        AppendBlock(builder, block, align);
+                        block.Clear();
+                        start = index;
+                        align = run.Align;
+                    }
+                    lineStart = text[index] == '\n';
+                }
+                AddRunPart(block, run, start, text.Length);
+            }
+            AppendBlock(builder, block, align);
+            return builder.ToString();
+        }
+
+        private static void AddRunPart(List<HtmlFormatRun> block, HtmlFormatRun run, int start, int end)
+        {
+            if (end <= start)
+                return;
+            HtmlFormatRun part = run.Clone();
+            part.Text = run.Text.Substring(start, end - start);
+            block.Add(part);
+        }
+
+        private static void AppendBlock(StringBuilder builder, List<HtmlFormatRun> runs, HtmlTextAlign align)
+        {
+            if (runs.Count == 0)
+                return;
+            if (align == HtmlTextAlign.None)
+            {
+                AppendRuns(builder, runs);
+                return;
+            }
+            HtmlFormatRun last = runs[runs.Count - 1];
+            if (last.Text.EndsWith("\n", StringComparison.Ordinal))
+                last.Text = last.Text.Substring(0, last.Text.Length - 1);
+            builder.Append("<div style=\"text-align:" + HtmlTextParser.ToHtmlAlign(align) + "\">");
+            AppendRuns(builder, runs);
+            builder.Append("</div>");
+        }
+
+        private static void AppendRuns(StringBuilder builder, List<HtmlFormatRun> runs)
+        {
             foreach (HtmlFormatRun run in runs)
             {
                 if (string.IsNullOrEmpty(run.Text))
@@ -631,7 +686,6 @@ namespace Reportman.Reporting
 
                 builder.Append(segment);
             }
-            return builder.ToString();
         }
 
         private static string EncodeHtmlText(string text)

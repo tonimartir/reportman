@@ -1145,7 +1145,7 @@ namespace Reportman.Drawing
                     if (linfo.Glyphs != null && linfo.Glyphs.Count > 0)
                     {
                         int[] allDx;
-                        int[] allPixPos = ComputeGlyphPixPositions(linfo, Alignment, arect, intdpix, out allDx);
+                        int[] allPixPos = ComputeGlyphPixPositions(linfo, linfo.GetAlignment(Alignment, atext.RightToLeft), arect, intdpix, out allDx);
                         int nposy = posy + linfo.TopPos - ascent;
                         DrawGlyphBackgrounds(hdc, linfo, allPixPos, allDx, nposy, nfont, baseFontSizePt, baseBold, baseItalic, intdpiy);
                         DrawGlyphRuns(hdc, linfo, allPixPos, allDx, nposy, nfont, baseFontSizePt, origColorRef,

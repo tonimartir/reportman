@@ -10,6 +10,23 @@ using Ganss.Xss;
 
 namespace Reportman.Drawing
 {
+    /// <summary>The horizontal alignment that a paragraph of an HTML text says it has.</summary>
+    public enum HtmlTextAlign
+    {
+        /// <summary>It says none: the one of the item.</summary>
+        None,
+        /// <summary>To the left (justify too: the HTML texts are not justified).</summary>
+        Left,
+        /// <summary>Centered.</summary>
+        Center,
+        /// <summary>To the right.</summary>
+        Right,
+        /// <summary>To the left, or to the right when the item is written from right to left.</summary>
+        Start,
+        /// <summary>To the right, or to the left when the item is written from right to left.</summary>
+        End
+    }
+
     /// <summary>
     /// A contiguous span of text together with the formatting (bold, italic, underline,
     /// strike-out, font family, font size, color and background) that applies to it, produced when
@@ -48,6 +65,9 @@ namespace Reportman.Drawing
         /// <summary>Whether the text of this run has a color behind it.</summary>
         public bool HasBackColor;
 
+        /// <summary>The alignment of the paragraph of this run.</summary>
+        public HtmlTextAlign Align;
+
         /// <summary>Creates a copy of this run carrying the same text and formatting attributes.</summary>
         /// <returns>A new <see cref="HtmlFormatRun"/> with identical values.</returns>
         public HtmlFormatRun Clone()
@@ -65,7 +85,8 @@ namespace Reportman.Drawing
                 Color = this.Color,
                 HasColor = this.HasColor,
                 BackColor = this.BackColor,
-                HasBackColor = this.HasBackColor
+                HasBackColor = this.HasBackColor,
+                Align = this.Align
             };
         }
     }
@@ -85,6 +106,8 @@ namespace Reportman.Drawing
         private static readonly Regex FontFamilyProperty = StylePropertyRegex("font-family");
         private static readonly Regex FontSizeProperty = StylePropertyRegex("font-size");
         private static readonly Regex ColorProperty = StylePropertyRegex("color");
+        private static readonly Regex TextAlignProperty = StylePropertyRegex("text-align");
+        private static readonly Regex AlignAttribute = AttributeRegex("align");
         private static readonly Regex BackgroundProperty = StylePropertyRegex("background(?:-color)?");
         // The parts of the value of background: colors, images, positions...
         private static readonly Regex BackgroundPartRegex = new Regex(@"[^\s(]+(?:\([^)]*\))?", RegexOptions.Compiled);
@@ -310,6 +333,14 @@ namespace Reportman.Drawing
                 run.BackColor = backColor;
                 run.HasBackColor = true;
             }
+
+            // Only the lines have it (see HtmlBlockRewriter)
+            if (tagName == "p" || tagName == "div")
+            {
+                HtmlTextAlign align = ParseTextAlign(GetValue(AlignAttribute, attributes));
+                if (align != HtmlTextAlign.None)
+                    run.Align = align;
+            }
         }
 
         private static List<HtmlFormatRun> MergeConsecutiveRunsWithSameStyle(List<HtmlFormatRun> runs)
@@ -332,7 +363,8 @@ namespace Reportman.Drawing
                     current.Color == next.Color &&
                     current.HasColor == next.HasColor &&
                     current.BackColor == next.BackColor &&
-                    current.HasBackColor == next.HasBackColor)
+                    current.HasBackColor == next.HasBackColor &&
+                    current.Align == next.Align)
                 {
                     current.Text += next.Text;
                 }
@@ -399,7 +431,7 @@ namespace Reportman.Drawing
             sanitizer.AllowedAttributes.Clear();
             foreach (string attribute in new[]
             {
-                "style", "face", "size", "color", "colspan", "rowspan"
+                "style", "face", "size", "color", "align", "colspan", "rowspan"
             })
             {
                 sanitizer.AllowedAttributes.Add(attribute);
@@ -465,6 +497,59 @@ namespace Reportman.Drawing
             }
             style = BackgroundProperty.Replace(style, string.Empty);
             return color.Length == 0 ? style : style.Length == 0 ? "background-color:" + color : style + ";background-color:" + color;
+        }
+
+        /// <summary>
+        /// The alignment that a style says, or the align attribute when it says none. Of several
+        /// declarations, the last one with a known value is the one in force.
+        /// </summary>
+        internal static HtmlTextAlign GetTextAlign(string style, string attribute)
+        {
+            HtmlTextAlign align = HtmlTextAlign.None;
+            foreach (Match match in TextAlignProperty.Matches(style))
+            {
+                HtmlTextAlign value = ParseTextAlign(match.Groups["value"].Value);
+                if (value != HtmlTextAlign.None)
+                    align = value;
+            }
+            return align != HtmlTextAlign.None ? align : ParseTextAlign(attribute);
+        }
+
+        /// <summary>A style with an alignment and no other, or without any.</summary>
+        internal static string SetTextAlign(string style, HtmlTextAlign align)
+        {
+            style = TextAlignProperty.Replace(style, string.Empty);
+            if (align == HtmlTextAlign.None)
+                return style;
+            return (style.Length == 0 ? string.Empty : style + ";") + "text-align:" + ToHtmlAlign(align);
+        }
+
+        /// <summary>The alignment of a paragraph as HTML writes it.</summary>
+        /// <param name="align">The alignment.</param>
+        /// <returns>The value of text-align.</returns>
+        public static string ToHtmlAlign(HtmlTextAlign align)
+        {
+            return align.ToString().ToLowerInvariant();
+        }
+
+        private static HtmlTextAlign ParseTextAlign(string value)
+        {
+            switch ((value ?? string.Empty).Trim().ToLowerInvariant())
+            {
+                case "left":
+                case "justify":
+                    return HtmlTextAlign.Left;
+                case "center":
+                    return HtmlTextAlign.Center;
+                case "right":
+                    return HtmlTextAlign.Right;
+                case "start":
+                    return HtmlTextAlign.Start;
+                case "end":
+                    return HtmlTextAlign.End;
+                default:
+                    return HtmlTextAlign.None;
+            }
         }
 
         /// <summary>A color of a run as HTML writes it.</summary>
@@ -693,12 +778,19 @@ namespace Reportman.Drawing
                 return;
             NormalizeFormat(document.Body);
             new HtmlBlockRewriter(document).RewriteChildren(document.Body, 0);
+            // The library of CSS does not know every alignment: the lines take it as an attribute
+            foreach (IElement line in document.Body.QuerySelectorAll("p[style], div[style]"))
+            {
+                HtmlTextAlign align = HtmlTextParser.GetTextAlign(GetStyle(line), null);
+                if (align != HtmlTextAlign.None)
+                    line.SetAttribute("align", HtmlTextParser.ToHtmlAlign(align));
+            }
         }
 
         // The formats that the library of CSS does not keep as they are written, before it reads them
         private static void NormalizeFormat(IElement body)
         {
-            foreach (IElement element in body.QuerySelectorAll("mark, [style]"))
+            foreach (IElement element in body.QuerySelectorAll("mark, center, [style], [align]"))
             {
                 string style = GetStyle(element);
                 string normalized = style;
@@ -706,6 +798,18 @@ namespace Reportman.Drawing
                     normalized = HtmlTextParser.NormalizeBackground(normalized);
                 if (element.LocalName == "mark" && normalized.IndexOf("background-color:#", StringComparison.Ordinal) < 0)
                     normalized = JoinStyles("background-color:#FFFF00", normalized);
+                // Only the blocks have an alignment, and it goes in the style for their lines to inherit it.
+                // Not the parts of a table: a row is one line, without columns
+                HtmlTextAlign align = HtmlTextAlign.None;
+                if (IsLine(element) || IsList(element) || IsHeading(element) || BlockTags.Contains(element.LocalName))
+                {
+                    align = HtmlTextParser.GetTextAlign(style, element.GetAttribute("align"));
+                    if (align == HtmlTextAlign.None && element.LocalName == "center")
+                        align = HtmlTextAlign.Center;
+                }
+                if (align != HtmlTextAlign.None || style.IndexOf("text-align", StringComparison.OrdinalIgnoreCase) >= 0)
+                    normalized = HtmlTextParser.SetTextAlign(normalized, align);
+                element.RemoveAttribute("align");
                 if (normalized != style)
                     element.SetAttribute("style", normalized);
             }
@@ -733,7 +837,7 @@ namespace Reportman.Drawing
             }
 
             RewriteChildren(element, listLevel);
-            if (name.Length == 2 && name[0] == 'h' && name[1] >= '1' && name[1] <= '6')
+            if (IsHeading(element))
             {
                 string size = "font-size: " + HeadingSizes[name[1] - '1'] + "pt";
                 IElement line = MoveChildren(element, "p", JoinStyles(size, GetStyle(element)));
@@ -939,6 +1043,12 @@ namespace Reportman.Drawing
             return element.LocalName == "p" || element.LocalName == "div";
         }
 
+        private static bool IsHeading(IElement element)
+        {
+            string name = element.LocalName;
+            return name.Length == 2 && name[0] == 'h' && name[1] >= '1' && name[1] <= '6';
+        }
+
         private static bool IsBlank(INode node)
         {
             if (node is IElement element && (element.LocalName == "br" || element.QuerySelector("br") != null))
@@ -1086,6 +1196,33 @@ namespace Reportman.Drawing
                 pos = nextPos + 1;
             }
             return result;
+        }
+
+        /// <summary>
+        /// Gives each line of an HTML text the alignment of its paragraph. The lines are measured
+        /// without it: only their position changes.
+        /// </summary>
+        /// <param name="lines">The lines, with their position in the text of the runs.</param>
+        /// <param name="runs">The runs of the text.</param>
+        public static void AlignLines(List<LineInfo> lines, List<HtmlFormatRun> runs)
+        {
+            if (runs == null || !runs.Exists(run => run.Align != HtmlTextAlign.None))
+                return;
+            for (int i = 0; i < lines.Count; i++)
+            {
+                LineInfo line = lines[i];
+                int end = 0;
+                foreach (HtmlFormatRun run in runs)
+                {
+                    end += run.Text.Length;
+                    if (line.Position < end)
+                    {
+                        line.Align = run.Align;
+                        break;
+                    }
+                }
+                lines[i] = line;
+            }
         }
 
         /// <summary>Finds the character positions in the line where a soft line break is allowed (after spaces and hyphens).</summary>

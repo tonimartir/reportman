@@ -2,6 +2,7 @@
 // HtmlTextParser.cs): paragraphs, break opportunities and the breaking of a shaped run in chunks
 // that fit a width.
 
+import type { HtmlFormatRun, LineInfo } from '@reportman/metafile';
 import type { TGlyphPos } from './ttfontdata.js';
 
 /** A paragraph of a text: where it starts and its length without the line end (LineSubText). */
@@ -184,4 +185,17 @@ export function isWhiteSpaceNet(c: number): boolean {
   if (c === 0x20 || (c >= 0x09 && c <= 0x0d) || c === 0xa0 || c === 0x85) return true;
   if (c < 0x1680) return false;
   return c === 0x1680 || (c >= 0x2000 && c <= 0x200a) || c === 0x2028 || c === 0x2029 || c === 0x202f || c === 0x205f || c === 0x3000;
+}
+
+/**
+ * Gives each line of an HTML text the alignment of its paragraph (AlignLines). The lines are measured
+ * without it: only their position changes.
+ */
+export function alignLines(lines: LineInfo[], runs: HtmlFormatRun[]): void {
+  if (!runs.some((run) => run.align !== '')) return;
+  for (const line of lines) {
+    let end = 0;
+    const run = runs.find((r) => line.position < (end += r.text.length));
+    if (run !== undefined) line.align = run.align;
+  }
 }

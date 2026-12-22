@@ -73,6 +73,30 @@ namespace Reportman.Drawing
         /// Text content of the line.
         /// </summary>
         public string Text;
+        /// <summary>
+        /// Alignment that its paragraph says it has, in an HTML text.
+        /// </summary>
+        public HtmlTextAlign Align;
+
+        /// <summary>
+        /// The alignment flags to place the line: the ones of the item, with the horizontal alignment
+        /// of the paragraph of the line when it has its own.
+        /// </summary>
+        /// <param name="alignment">The alignment flags of the item.</param>
+        /// <param name="rightToLeft">Whether the item is written from right to left.</param>
+        /// <returns>The alignment flags of the line.</returns>
+        public int GetAlignment(int alignment, bool rightToLeft)
+        {
+            if (Align == HtmlTextAlign.None)
+                return alignment;
+            alignment &= ~(MetaFile.AlignmentFlags_AlignLeft | MetaFile.AlignmentFlags_AlignRight |
+                MetaFile.AlignmentFlags_AlignHCenter | MetaFile.AlignmentFlags_AlignHJustify);
+            if (Align == HtmlTextAlign.Center)
+                return alignment | MetaFile.AlignmentFlags_AlignHCenter;
+            if (Align == HtmlTextAlign.Right || Align == (rightToLeft ? HtmlTextAlign.Start : HtmlTextAlign.End))
+                return alignment | MetaFile.AlignmentFlags_AlignRight;
+            return alignment | MetaFile.AlignmentFlags_AlignLeft;
+        }
     }
     struct PageInfo
     {
@@ -2341,14 +2365,15 @@ namespace Reportman.Drawing
                 for (i = 0; i < Lines.Count; i++)
                 {
                     posx = arect.Left;
+                    int lineAlignment = Lines[i].GetAlignment(Alignment, RightToLeft);
                     // Aligns horz.
-                    if ((Alignment & AlignmentFlags_AlignRight) > 0)
+                    if ((lineAlignment & AlignmentFlags_AlignRight) > 0)
                     {
                         // recsize.right contains the width of the full text
                         posx = arect.Left + arect.Width - Lines[i].Width;
                     }
                     // Aligns horz.
-                    if ((Alignment & AlignmentFlags_AlignHCenter) > 0)
+                    if ((lineAlignment & AlignmentFlags_AlignHCenter) > 0)
                     {
                         posx = arect.Left + (int)(((arect.Width) - Lines[i].Width) / 2);
                     }

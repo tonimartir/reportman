@@ -29,6 +29,7 @@ namespace HtmlTextParserTest
                 if (run.HasFontSize) format.Add("z=" + run.FontSize.ToString("0.##", CultureInfo.InvariantCulture));
                 if (run.HasColor) format.Add("c=" + run.Color.ToString("X6", CultureInfo.InvariantCulture));
                 if (run.HasBackColor) format.Add("b=" + run.BackColor.ToString("X6", CultureInfo.InvariantCulture));
+                if (run.Align != HtmlTextAlign.None) format.Add("a=" + HtmlTextParser.ToHtmlAlign(run.Align));
                 result.Append('[').Append(run.Text.Replace("\n", "\\n"));
                 if (format.Count > 0) result.Append('{').Append(string.Join(' ', format)).Append('}');
                 result.Append(']');

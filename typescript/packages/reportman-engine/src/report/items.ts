@@ -913,8 +913,46 @@ function hex2(v: number): string {
   return (v & 0xff).toString(16).toUpperCase().padStart(2, '0');
 }
 
-/** The HTML of styled runs (BuildHtmlFromRuns). */
+/**
+ * The HTML of styled runs (BuildHtmlFromRuns). The lines of the paragraphs with an alignment go in a
+ * block that says it, whose end is the line feed of its last line.
+ */
 function buildHtmlFromRuns(runs: HtmlFormatRun[]): string {
+  let builder = '';
+  let block: HtmlFormatRun[] = [];
+  let align: HtmlFormatRun['align'] = '';
+  let lineStart = true;
+  const addPart = (run: HtmlFormatRun, start: number, end: number): void => {
+    if (end > start) block.push({ ...run, text: run.text.substring(start, end) });
+  };
+  const flushBlock = (): void => {
+    const last = block[block.length - 1];
+    if (last === undefined) return;
+    if (align === '') builder += htmlOfRuns(block);
+    else {
+      if (last.text.endsWith('\n')) last.text = last.text.slice(0, -1);
+      builder += '<div style="text-align:' + align + '">' + htmlOfRuns(block) + '</div>';
+    }
+    block = [];
+  };
+  for (const run of runs) {
+    let start = 0;
+    for (let index = 0; index < run.text.length; index++) {
+      if (lineStart && run.align !== align) {
+        addPart(run, start, index);
+        flushBlock();
+        start = index;
+        align = run.align;
+      }
+      lineStart = run.text.charAt(index) === '\n';
+    }
+    addPart(run, start, run.text.length);
+  }
+  flushBlock();
+  return builder;
+}
+
+function htmlOfRuns(runs: HtmlFormatRun[]): string {
   let builder = '';
   for (const run of runs) {
     if (run.text === '') continue;
