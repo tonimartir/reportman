@@ -1,6 +1,6 @@
 {
   "name": "@reportman/node",
-  "version": "4.1.0-alpha.4",
+  "version": "4.1.0-alpha.5",
   "description": "Report Manager for Node.js: open a .rep, describe its parameters, run it to PDF.",
   "license": "MPL-2.0",
   "type": "module",
@@ -30,17 +30,17 @@
     "tag": "next"
   },
   "dependencies": {
-    "@reportman/lib": "4.1.0-alpha.4",
-    "@reportman/metafile": "4.1.0-alpha.4",
-    "@reportman/text": "4.1.0-alpha.4",
-    "@reportman/pdf": "4.1.0-alpha.4",
-    "@reportman/engine": "4.1.0-alpha.4"
+    "@reportman/lib": "4.1.0-alpha.5",
+    "@reportman/metafile": "4.1.0-alpha.5",
+    "@reportman/text": "4.1.0-alpha.5",
+    "@reportman/pdf": "4.1.0-alpha.5",
+    "@reportman/engine": "4.1.0-alpha.5"
   },
   "bin": {
     "reportman-pdf": "dist/cli.js"
   },
   "peerDependencies": {
-    "@reportman/dfm": "4.1.0-alpha.4"
+    "@reportman/dfm": "4.1.0-alpha.5"
   },
   "peerDependenciesMeta": {
     "@reportman/dfm": {
