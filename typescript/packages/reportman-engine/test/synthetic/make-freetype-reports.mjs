@@ -374,6 +374,21 @@ const LOREM =
   sheet('ft-html-background.rep', c, { height: 6000 });
 }
 
+// An HTML text with several formats in a narrow box: a long stretch whose first word does not fit in
+// what is left of the line starts in the next one, and is broken there as any other.
+{
+  const c = [];
+  const html = { ISHTML: true, WORDWRAP: true, WIDTH: 3000, HEIGHT: 2600, TRANSPARENT: false, BACKCOLOR: 15790320 };
+  const words = 'Lemons and oranges of the last harvest, sorted by size and packed in boxes of ten kilos. ';
+  const stretches = (tags) => tags.map((t) => '<' + t + '>' + words + '</' + t + '>').join('');
+  c.push(label(stretches(['b', 'i', 'u', 'b', 's']), html));
+  c.push(label('Text ' + stretches(['b', 'i', 'span style="font-size:14pt"']).replaceAll('</span style="font-size:14pt">', '</span>'), { ...html, POSX: 3500, ALIGNMENT: 4 }));
+  c.push(label('one two three four five six <b>antidisestablishmentarianismantidisestablishmentarianism</b> end', { ...html, POSX: 7000, HEIGHT: 1000 }));
+  const rtl = 'الليمون والبرتقال من آخر محصول، مرتبة حسب الحجم ومعبأة في صناديق من عشرة كيلوغرامات. ';
+  c.push(label('<b>' + rtl + '</b><s>' + rtl + '</s><u>' + rtl + '</u><b>' + rtl + '</b>', { ...html, POSX: 7000, POSY: 1200, BIDIMODE: 1, ALIGNMENT: 2 }));
+  sheet('ft-html-wrap.rep', c, { height: 4500 });
+}
+
 // The alignment of each paragraph of an HTML text (text-align, align, center): in items with each
 // alignment, wrapped, with line breaks, right to left, rotated, at the bottom, in lists and tables.
 {

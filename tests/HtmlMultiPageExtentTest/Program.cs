@@ -15,6 +15,8 @@ using UglyToad.PdfPig;
 // Checked here, with the .NET engine (PrintOutPDFFreeType):
 //  1. With MultiPage, what follows the text lands where it lands without MultiPage: same page, same top.
 //  2. A text that does not fit on one page still continues on the next one, with nothing lost.
+//  3. A text with several formats stays in its box: a long stretch whose first word does not fit in what
+//     is left of the line starts in the next one and is broken there. It went whole to one line.
 
 namespace HtmlMultiPageExtentTest
 {
@@ -52,6 +54,15 @@ namespace HtmlMultiPageExtentTest
                 Check(doc.NumberOfPages > 1, "a text that does not fit continues on the next page", $"pages={doc.NumberOfPages}");
                 Check(all.Contains("Paragraph 1 ") && all.Contains("Paragraph 90 "), "nothing of the long text is lost");
                 Check(doc.GetPage(doc.NumberOfPages).Text.Contains("AFTER"), "what follows the long text comes after it");
+
+                const string words = "Lemons and oranges of the last harvest, sorted by size and packed in boxes of ten kilos. ";
+                const string arabic = "الليمون والبرتقال من آخر محصول، مرتبة حسب الحجم ومعبأة في صناديق من عشرة كيلوغرامات. ";
+                foreach (string sentence in new[] { words, arabic })
+                {
+                    string stretches = $"<b>{sentence}</b><u>{sentence}</u><b>{sentence}</b><s>{sentence}</s>";
+                    int widest = Lines(stretches, 3000, sentence == arabic).Max(line => line.Width);
+                    Check(widest <= 3000, "a text with several formats stays in its box" + (sentence == arabic ? ", right to left" : ""), $"widest={widest}");
+                }
             }
             catch (Exception ex)
             {
@@ -60,6 +71,18 @@ namespace HtmlMultiPageExtentTest
             }
             Console.WriteLine(failures == 0 ? "ALL PASS" : failures + " FAILURE(S)");
             return failures == 0 ? 0 : 1;
+        }
+
+        /// <summary>The lines of an HTML text in a box.</summary>
+        static List<LineInfo> Lines(string html, int width, bool rightToLeft)
+        {
+            var text = new TextObjectStruct
+            {
+                Text = html, WFontName = "Arial", LFontName = "Arial", FontSize = 10, Type1Font = PDFFontType.Embedded,
+                WordWrap = true, IsHtml = true, RightToLeft = rightToLeft,
+            };
+            var extent = new System.Drawing.Point(width, 100000);
+            return new PrintOutPDFFreeType().TextExtentLineInfo(text, ref extent);
         }
 
         static string Paragraphs(int count)

@@ -28725,12 +28725,12 @@
       "alignment": 1024
     },
     "extent": [
-      903,
-      1862
+      774,
+      2128
     ],
     "lineExtent": [
-      903,
-      1862
+      774,
+      2128
     ],
     "lines": [
       {
@@ -28755,30 +28755,40 @@
       },
       {
         "position": 13,
-        "size": 7,
-        "width": 903,
+        "size": 6,
+        "width": 774,
         "height": 266,
         "topPos": 748,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "العربية"
+        "text": "العربي"
       },
       {
-        "position": 21,
-        "size": 7,
-        "width": 758,
+        "position": 19,
+        "size": 5,
+        "width": 529,
         "height": 266,
         "topPos": 1014,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "123 and"
+        "text": "ة 123"
+      },
+      {
+        "position": 25,
+        "size": 3,
+        "width": 358,
+        "height": 266,
+        "topPos": 1280,
+        "lastLine": false,
+        "lineHeight": 266.0,
+        "text": "and"
       },
       {
         "position": 29,
         "size": 4,
         "width": 438,
         "height": 266,
-        "topPos": 1280,
+        "topPos": 1546,
         "lastLine": false,
         "lineHeight": 266.0,
         "text": "back"
@@ -28788,7 +28798,7 @@
         "size": 8,
         "width": 769,
         "height": 266,
-        "topPos": 1546,
+        "topPos": 1812,
         "lastLine": false,
         "lineHeight": 266.0,
         "text": "(bracket"
@@ -28798,7 +28808,7 @@
         "size": 6,
         "width": 475,
         "height": 266,
-        "topPos": 1812,
+        "topPos": 2078,
         "lastLine": true,
         "lineHeight": 266.0,
         "text": "s) [x]"
@@ -28939,11 +28949,11 @@
       "alignment": 1024
     },
     "extent": [
-      924,
+      792,
       3720
     ],
     "lineExtent": [
-      924,
+      792,
       3720
     ],
     "lines": [
@@ -28969,23 +28979,23 @@
       },
       {
         "position": 13,
-        "size": 7,
-        "width": 924,
+        "size": 6,
+        "width": 792,
         "height": 465,
         "topPos": 1232,
         "lastLine": false,
         "lineHeight": 465.0,
-        "text": "العربية"
+        "text": "العربي"
       },
       {
-        "position": 21,
-        "size": 3,
-        "width": 375,
+        "position": 19,
+        "size": 5,
+        "width": 564,
         "height": 465,
         "topPos": 1697,
         "lastLine": false,
         "lineHeight": 465.0,
-        "text": "123"
+        "text": "ة 123"
       },
       {
         "position": 25,
@@ -29327,12 +29337,12 @@
       "alignment": 1024
     },
     "extent": [
-      903,
-      1862
+      776,
+      2128
     ],
     "lineExtent": [
-      903,
-      1862
+      776,
+      2128
     ],
     "lines": [
       {
@@ -29357,30 +29367,40 @@
       },
       {
         "position": 13,
-        "size": 7,
-        "width": 903,
+        "size": 6,
+        "width": 774,
         "height": 266,
         "topPos": 748,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "العربية"
+        "text": "العربي"
       },
       {
-        "position": 21,
-        "size": 7,
-        "width": 753,
+        "position": 19,
+        "size": 5,
+        "width": 529,
         "height": 266,
         "topPos": 1014,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "123 and"
+        "text": "ة 123"
+      },
+      {
+        "position": 25,
+        "size": 3,
+        "width": 353,
+        "height": 266,
+        "topPos": 1280,
+        "lastLine": false,
+        "lineHeight": 266.0,
+        "text": "and"
       },
       {
         "position": 29,
         "size": 4,
         "width": 437,
         "height": 266,
-        "topPos": 1280,
+        "topPos": 1546,
         "lastLine": false,
         "lineHeight": 266.0,
         "text": "back"
@@ -29390,7 +29410,7 @@
         "size": 8,
         "width": 776,
         "height": 266,
-        "topPos": 1546,
+        "topPos": 1812,
         "lastLine": false,
         "lineHeight": 266.0,
         "text": "(bracket"
@@ -29400,7 +29420,7 @@
         "size": 6,
         "width": 476,
         "height": 266,
-        "topPos": 1812,
+        "topPos": 2078,
         "lastLine": true,
         "lineHeight": 266.0,
         "text": "s) [x]"

@@ -1352,15 +1352,12 @@ namespace Reportman.Drawing
                     else if (firstChunk && lineHasContent)
                     {
                         // No word break found, but the line already has content.
-                        // Don't break the word - push the entire run to the next line.
-                        // Return empty first chunk (signals caller to flush current line)
-                        // then the full run as second chunk.
+                        // Don't break the word: the run starts in the next line, and is broken
+                        // there. It was pushed whole, and a long one went out of its box.
                         chunks.Add(new List<TGlyphPos>()); // empty = flush current line
-                        var fullRun = new List<TGlyphPos>();
-                        for (int k = startIdx; k < positions.Count; k++)
-                            fullRun.Add(positions[k]);
-                        chunks.Add(fullRun);
-                        return chunks;
+                        remaining = lineWidthLimit;
+                        firstChunk = false;
+                        continue;
                     }
                     else
                     {
@@ -1452,13 +1449,11 @@ namespace Reportman.Drawing
                     else if (firstChunk && lineHasContent)
                     {
                         // No word break found, but line already has content.
-                        // Push entire run to next line.
+                        // The run starts in the next line, and is broken there.
                         chunks.Add(new List<TGlyphPos>()); // empty = flush current line
-                        var fullRun = new List<TGlyphPos>();
-                        for (int k = 0; k <= endIdx; k++)
-                            fullRun.Add(positions[k]);
-                        chunks.Add(fullRun);
-                        return chunks;
+                        remaining = lineWidthLimit;
+                        firstChunk = false;
+                        continue;
                     }
                     else
                     {

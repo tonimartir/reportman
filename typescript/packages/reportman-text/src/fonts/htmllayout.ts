@@ -123,9 +123,11 @@ export function breakChunksLTR(
     if (j >= positions.length) chunkEnd = positions.length - 1;
     else if (lastBreakGlyphIdx !== -1) chunkEnd = lastBreakGlyphIdx;
     else if (firstChunk && lineHasContent) {
+      // The run starts in the next line, and is broken there
       chunks.push([]);
-      chunks.push(positions.slice(startIdx));
-      return chunks;
+      remaining.value = lineWidthLimit;
+      firstChunk = false;
+      continue;
     } else chunkEnd = j === startIdx ? j : j - 1;
     chunks.push(positions.slice(startIdx, chunkEnd + 1));
     remaining.value = lineWidthLimit;
@@ -169,8 +171,9 @@ export function breakChunksRTL(
     else if (lastBreakGlyphIdx !== -1) chunkStart = lastBreakGlyphIdx;
     else if (firstChunk && lineHasContent) {
       chunks.push([]);
-      chunks.push(positions.slice(0, endIdx + 1));
-      return chunks;
+      remaining.value = lineWidthLimit;
+      firstChunk = false;
+      continue;
     } else chunkStart = j === endIdx ? j : j + 1;
     chunks.push(positions.slice(chunkStart, endIdx + 1));
     remaining.value = lineWidthLimit;
