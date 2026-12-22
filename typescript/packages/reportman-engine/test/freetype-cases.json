@@ -17,6 +17,7 @@
   { "name": "ft-html-background", "report": "fixtures/freetype/ft-html-background.rep" },
   { "name": "ft-html-align", "report": "fixtures/freetype/ft-html-align.rep" },
   { "name": "ft-html-align-multipage", "report": "fixtures/freetype/ft-html-align-multipage.rep" },
+  { "name": "ft-html-underline", "report": "fixtures/freetype/ft-html-underline.rep" },
   { "name": "ft-rtl", "report": "fixtures/freetype/ft-rtl.rep" },
   { "name": "ft-pdfa", "report": "fixtures/freetype/ft-pdfa.rep" },
   { "name": "rs-arab2wordwrap", "report": "fixtures/repsamples/arab2wordwrap.rep" },

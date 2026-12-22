@@ -427,6 +427,27 @@ const LOREM =
   });
 }
 
+// The color of the underlines and strikeouts of an HTML text: the one of the text over them, split
+// where it changes, the one of the item without its own.
+{
+  const c = [];
+  const html = { ISHTML: true, WIDTH: 5000, HEIGHT: 320, FONTSIZE: 14 };
+  const texts = [
+    '<span style="color:#ff0000"><u>red</u></span> and <s style="color:green">green</s> and <u>of the item</u>',
+    '<u>one <span style="color:#0000ff">blue</span> two</u> <s>one <font color="#ff8000">orange</font> two</s>',
+    '<u><s>both <span style="color:#c000c0">purple</span><span style="color:#008080">teal</span></s></u> none',
+    '<u style="color:#ff0000">small <span style="font-size:24pt;color:#0000ff">big</span> small</u>',
+    '<u><span style="color:#ff0000">a</span> <span style="color:#ff0000">b</span></u> <b style="color:navy"><u>bold</u></b>',
+  ];
+  texts.forEach((t, i) => c.push(label(t, { ...html, POSY: i * 500, FONTCOLOR: i === 1 ? 32768 : 0 })));
+  c.push(label('<p style="text-align:center;background-color:#1f4e9e;color:#ffffff"><u>White, underlined, on a dark color and centered <span style="color:#ffff00">with yellow</span> in several lines</u></p>', {
+    ...html, POSX: 5400, WIDTH: 3600, HEIGHT: 1500, WORDWRAP: true,
+  }));
+  c.push(label('<u>نص <span style="color:#ff0000">أحمر</span> هنا</u> <s style="color:blue">أزرق</s>', { ...html, POSX: 5400, POSY: 1600, BIDIMODE: 1 }));
+  c.push(label('<u style="color:#ff0000">rotated</u> <s style="color:#0000ff">text</s>', { ...html, POSX: 5600, POSY: 3400, FONTROTATION: 300 }));
+  sheet('ft-html-underline.rep', c, { height: 4000 });
+}
+
 // Right to left and complex scripts: Arabic and Hebrew paragraphs, numbers and Latin inside them,
 // brackets, alignments, a right to left object without letters, Devanagari, Thai, Japanese, emoji.
 {

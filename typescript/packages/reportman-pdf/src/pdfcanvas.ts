@@ -574,52 +574,60 @@ export class PDFCanvas extends TextCanvas {
       let soStartX = 0;
       let ulFontSize = fnt.size;
       let soFontSize = fnt.size;
+      let ulColor = fnt.color;
+      let soColor = fnt.color;
       const fontSizeOffset = toInt32(roundHalfEven((fnt.size / CONS_PDFRES) * this.fResolution));
       for (let i = 0; i <= glyphs.length; i++) {
         const isLast = i === glyphs.length;
         let gUnderline = false;
         let gStrikeOut = false;
         let gFontSize = fnt.size;
+        let gColor = fnt.color;
         if (!isLast) {
           const g = glyphs[i] as TGlyphPos;
           gUnderline = g.underline;
           gStrikeOut = g.strikeOut;
           gFontSize = g.hasFontSize ? g.fontSize : fnt.size;
+          gColor = g.hasColor ? g.color : fnt.color;
         }
         if (gUnderline && !inUnderline) {
           inUnderline = true;
           ulStartX = X + decCursor;
           ulFontSize = gFontSize;
-        } else if ((!gUnderline || isLast) && inUnderline) {
+          ulColor = gColor;
+        } else if ((!gUnderline || isLast || gColor !== ulColor) && inUnderline) {
           let ulEndX = X + decCursor;
           if (gUnderline && isLast) ulEndX = X + decCursor + (glyphs[i - 1] as TGlyphPos).xAdvance;
           this.penStyle = 0;
           this.penWidth = toInt32(roundHalfEven((ulFontSize / CONS_PDFRES) * this.fResolution * CONS_UNDERLINEWIDTH));
-          this.penColor = fnt.color;
+          this.penColor = ulColor;
           const posLine = toInt32(roundHalfEven(CONS_UNDERLINEPOS * ((ulFontSize / CONS_PDFRES) * this.fResolution)));
           this.line(toInt32(ulStartX), (Y - fontSizeOffset + posLine) | 0, toInt32(ulEndX), (Y - fontSizeOffset + posLine) | 0);
           inUnderline = gUnderline;
           if (gUnderline) {
+            // The same line in the color of the next text
             ulStartX = X + decCursor;
-            ulFontSize = gFontSize;
+            ulColor = gColor;
           }
         }
         if (gStrikeOut && !inStrikeOut) {
           inStrikeOut = true;
           soStartX = X + decCursor;
           soFontSize = gFontSize;
-        } else if ((!gStrikeOut || isLast) && inStrikeOut) {
+          soColor = gColor;
+        } else if ((!gStrikeOut || isLast || gColor !== soColor) && inStrikeOut) {
           let soEndX = X + decCursor;
           if (gStrikeOut && isLast) soEndX = X + decCursor + (glyphs[i - 1] as TGlyphPos).xAdvance;
           this.penStyle = 0;
           this.penWidth = toInt32(roundHalfEven((soFontSize / CONS_PDFRES) * this.fResolution * CONS_UNDERLINEWIDTH));
-          this.penColor = fnt.color;
+          this.penColor = soColor;
           const posLine = toInt32(roundHalfEven(CONS_STRIKEOUTPOS * ((soFontSize / CONS_PDFRES) * this.fResolution)));
           this.line(toInt32(soStartX), (Y - fontSizeOffset + posLine) | 0, toInt32(soEndX), (Y - fontSizeOffset + posLine) | 0);
           inStrikeOut = gStrikeOut;
           if (gStrikeOut) {
+            // The same line in the color of the next text
             soStartX = X + decCursor;
-            soFontSize = gFontSize;
+            soColor = gColor;
           }
         }
         if (!isLast) decCursor += (glyphs[i] as TGlyphPos).xAdvance;

@@ -623,6 +623,23 @@ describe.skipIf(systemFont === undefined)('texts with a font library', () => {
     expect(fills.slice(0, 2)).toEqual([cssColor(0x9e4e1f), cssColor(0x00ffff)]);
     expect(fills.slice(2)).toContain(cssColor(0xffffff));
   });
+
+  it('draws the underline of an HTML text in the color of each text, without gaps', async () => {
+    const file = systemFont as string;
+    const library = new FontLibrary([memoryFontFile(file, new Uint8Array(fs.readFileSync(file)))]);
+    const meta = newMeta();
+    const page = meta.pages.get(0);
+    text(page, 1000, 1000, 6000, 400, '<u>one <span style="color:#0000ff">blue</span> two</u> <s style="color:#ff0000">red</s>', { color: 0x008000 });
+    (page.objects.at(-1) as MetaObjectText).isHtml = true;
+    const { ctx } = await draw(meta, 0, library);
+    const pdf = pdfOf(meta, library)[0]!;
+    const strokes = ctx.ops('stroke');
+    expect(strokes.map((s) => s.strokeStyle)).toEqual([0x008000, 0xff0000, 0x008000, 0x0000ff].map((c) => cssColor(c)));
+    expect(pdf.lines).toHaveLength(4);
+    expect(near(pdf.lines[0]!.x2, pdf.lines[1]!.x1, 1.1)).toBe(true);
+    expect(near(pdf.lines[1]!.x2, pdf.lines[2]!.x1, 1.1)).toBe(true);
+    expect(pdf.lines[2]!.y1).toBe(pdf.lines[0]!.y1);
+  });
 });
 
 describe('alignment to the pixels', () => {

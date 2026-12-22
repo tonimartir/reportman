@@ -1067,6 +1067,8 @@ namespace Reportman.Drawing
                 double soStartX = 0;
                 float ulFontSize = FFont.Size;
                 float soFontSize = FFont.Size;
+                int ulColor = FFont.Color;
+                int soColor = FFont.Color;
                 // Per-glyph text is rendered via Tm at UnitsToTextY(Y), but the element-level
                 // underline constants (CONS_UNDERLINEPOS=1.1) were calibrated for Td which uses
                 // UnitsToTextText(Y,FSize) = UnitsToTextY(Y) - FSize. The text appears FSize higher,
@@ -1079,6 +1081,7 @@ namespace Reportman.Drawing
                     bool gUnderline = false;
                     bool gStrikeOut = false;
                     float gFontSize = FFont.Size;
+                    int gColor = FFont.Color;
 
                     if (!isLast)
                     {
@@ -1086,6 +1089,7 @@ namespace Reportman.Drawing
                         gUnderline = g.Underline;
                         gStrikeOut = g.StrikeOut;
                         gFontSize = g.HasFontSize ? g.FontSize : FFont.Size;
+                        gColor = g.HasColor ? g.Color : FFont.Color;
                     }
 
                     // Underline segment tracking
@@ -1094,22 +1098,24 @@ namespace Reportman.Drawing
                         inUnderline = true;
                         ulStartX = X + decCursor;
                         ulFontSize = gFontSize;
+                        ulColor = gColor;
                     }
-                    else if ((!gUnderline || isLast) && inUnderline)
+                    else if ((!gUnderline || isLast || gColor != ulColor) && inUnderline)
                     {
                         double ulEndX = X + decCursor;
                         if (gUnderline && isLast)
                             ulEndX = X + decCursor + lInfo.Glyphs[i - 1].XAdvance;
                         PenStyle = 0;
                         PenWidth = (int)Math.Round(((double)ulFontSize / PDFFile.CONS_PDFRES * FResolution) * PDFFile.CONS_UNDERLINEWIDTH);
-                        PenColor = FFont.Color;
+                        PenColor = ulColor;
                         PosLine = (int)Math.Round(PDFFile.CONS_UNDERLINEPOS * ((double)ulFontSize / PDFFile.CONS_PDFRES * FResolution));
                         Line((int)ulStartX, Y - fontSizeOffset + PosLine, (int)ulEndX, Y - fontSizeOffset + PosLine);
                         inUnderline = gUnderline;
                         if (gUnderline)
                         {
+                            // The same line in the color of the next text
                             ulStartX = X + decCursor;
-                            ulFontSize = gFontSize;
+                            ulColor = gColor;
                         }
                     }
 
@@ -1119,22 +1125,24 @@ namespace Reportman.Drawing
                         inStrikeOut = true;
                         soStartX = X + decCursor;
                         soFontSize = gFontSize;
+                        soColor = gColor;
                     }
-                    else if ((!gStrikeOut || isLast) && inStrikeOut)
+                    else if ((!gStrikeOut || isLast || gColor != soColor) && inStrikeOut)
                     {
                         double soEndX = X + decCursor;
                         if (gStrikeOut && isLast)
                             soEndX = X + decCursor + lInfo.Glyphs[i - 1].XAdvance;
                         PenStyle = 0;
                         PenWidth = (int)Math.Round(((double)soFontSize / PDFFile.CONS_PDFRES * FResolution) * PDFFile.CONS_UNDERLINEWIDTH);
-                        PenColor = FFont.Color;
+                        PenColor = soColor;
                         PosLine = (int)Math.Round(PDFFile.CONS_STRIKEOUTPOS * ((double)soFontSize / PDFFile.CONS_PDFRES * FResolution));
                         Line((int)soStartX, Y - fontSizeOffset + PosLine, (int)soEndX, Y - fontSizeOffset + PosLine);
                         inStrikeOut = gStrikeOut;
                         if (gStrikeOut)
                         {
+                            // The same line in the color of the next text
                             soStartX = X + decCursor;
-                            soFontSize = gFontSize;
+                            soColor = gColor;
                         }
                     }
 
