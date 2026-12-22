@@ -258,7 +258,6 @@ namespace Reportman.Drawing
             //   throw new Exception("Imprimiendo por: " + e.PageSettings.PrinterSettings.PrinterName);
             while ((FCurrentPage + 1) < doc.PrinterSettings.FromPage)
                 FCurrentPage++;
-            UpdateHardMargins();
             if ((FCurrentPage + 1) > doc.PrinterSettings.ToPage)
                 doprint = false;
             if (doprint)
@@ -320,9 +319,9 @@ namespace Reportman.Drawing
                                 Scale = proportion;
                                 ScaleOffsetY = Convert.ToInt32((physicheight * proportion - realpageheight) / 2);
                             }
-                            UpdateHardMargins();
                         }
                     }
+                    UpdateHardMargins(e.PageSettings);
                 }
             }
             docancel = false;
@@ -413,15 +412,22 @@ namespace Reportman.Drawing
 #endif
 #endif
         /// <summary>
+        /// Update HardMargin values from current printer driver, for the default page of the document
+        /// </summary>
+		protected void UpdateHardMargins()
+        {
+            UpdateHardMargins(doc.DefaultPageSettings);
+        }
+        /// <summary>
         /// Update HardMargin values from current printer driver
         /// </summary>
-        /// 
-		protected void UpdateHardMargins()
+        /// <param name="pageSettings">The page to print: the margins change with its orientation and its paper</param>
+		protected void UpdateHardMargins(PageSettings pageSettings)
         {
             UseHardMargin = true;
 #if REPMAN_DOTNET2
-			HardMarginX = (int)Math.Round((doc.DefaultPageSettings.HardMarginX+ ScaleOffsetX) * 1440 / 100);
-			HardMarginY = (int)Math.Round((doc.DefaultPageSettings.HardMarginY+ ScaleOffsetY) * 1440 / 100);
+			HardMarginX = (int)Math.Round((pageSettings.HardMarginX+ ScaleOffsetX) * 1440 / 100);
+			HardMarginY = (int)Math.Round((pageSettings.HardMarginY+ ScaleOffsetY) * 1440 / 100);
 #else
 #if REPMAN_MONO
 			// Mono 1.X
@@ -435,7 +441,7 @@ namespace Reportman.Drawing
             //			const int PHYSICALHEIGHT=111;
             const int PHYSICALOFFSETX = 112;
             const int PHYSICALOFFSETY = 113;
-            using (Graphics gr = doc.PrinterSettings.CreateMeasurementGraphics())
+            using (Graphics gr = doc.PrinterSettings.CreateMeasurementGraphics(pageSettings))
             {
                 IntPtr hDC = gr.GetHdc();
                 int phyOffsetX = GetDeviceCaps(hDC, PHYSICALOFFSETX);
