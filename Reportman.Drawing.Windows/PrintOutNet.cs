@@ -1031,6 +1031,13 @@ namespace Reportman.Drawing
         private const uint ANTIALIASED_QUALITY = 4;
         private const uint DEFAULT_PITCH = 0;
 
+        // A COLORREF keeps red in the low byte, as the colors of the report do
+        private static uint ToColorRef(int color)
+        {
+            Color rgb = GraphicUtils.ColorFromInteger(color);
+            return (uint)(rgb.R | (rgb.G << 8) | (rgb.B << 16));
+        }
+
         /// <summary>
         /// Creates an HFONT sized correctly for the rendering context.
         /// Uses the same DPI as pixel position calculations (from gr.DpiY) to ensure
@@ -1088,8 +1095,7 @@ namespace Reportman.Drawing
             bool baseStrikeOut = (atext.FontStyle & 8) > 0;
 
             // Shared variables for both preview and print paths
-            int origFontColor = atext.FontColor;
-            uint origColorRef = (uint)((origFontColor & 0xFF) << 16 | (origFontColor & 0xFF00) | ((origFontColor >> 16) & 0xFF));
+            uint origColorRef = ToColorRef(atext.FontColor);
             float baseFontSizePt = Scale > 0 ? nfont.Size / Scale : nfont.Size;
             int ascent = 0;
 
@@ -1228,10 +1234,7 @@ namespace Reportman.Drawing
                     !withoutLines && baseUnderline, !withoutLines && baseStrikeOut,
                     intdpiy, Scale, currentFont);
                 if (runHasColor)
-                {
-                    uint cr = (uint)((runColor & 0xFF) << 16 | (runColor & 0xFF00) | ((runColor >> 16) & 0xFF));
-                    SetTextColor(hdc, cr);
-                }
+                    SetTextColor(hdc, ToColorRef(runColor));
                 else
                     SetTextColor(hdc, origColorRef);
                 int baselineOffset = curTmAscent - baseAscent;
@@ -1573,8 +1576,7 @@ namespace Reportman.Drawing
             bool baseItalic = (atext.FontStyle & 2) > 0;
             bool baseUnderline = (atext.FontStyle & 4) > 0;
             bool baseStrikeOut = (atext.FontStyle & 8) > 0;
-            int origFontColor = atext.FontColor;
-            uint origColorRef = (uint)((origFontColor & 0xFF) << 16 | (origFontColor & 0xFF00) | ((origFontColor >> 16) & 0xFF));
+            uint origColorRef = ToColorRef(atext.FontColor);
             float baseFontSizePt = Scale > 0 ? nfont.Size / Scale : nfont.Size;
 
             IntPtr hdc = gr.GetHdc();
