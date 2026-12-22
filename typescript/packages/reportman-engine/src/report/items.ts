@@ -25,6 +25,7 @@ import {
   type Point,
   type PrintOut,
   type TextObjectStruct,
+  toHtmlColor,
 } from '@reportman/metafile';
 import { toUpperNet, trimNet } from '../util/chars.js';
 import { messageOf } from '../util/netexception.js';
@@ -920,6 +921,7 @@ function buildHtmlFromRuns(runs: HtmlFormatRun[]): string {
     let segment = encodeHtmlText(run.text);
     if (segment === '') continue;
     if (run.hasColor) segment = '<font color="#' + hex2(run.color) + hex2(run.color >> 8) + hex2(run.color >> 16) + '">' + segment + '</font>';
+    if (run.hasBackColor) segment = '<span style="background-color:' + toHtmlColor(run.backColor) + '">' + segment + '</span>';
     if (run.hasFontSize) segment = '<span style="font-size:' + formatSize(run.fontSize) + 'pt">' + segment + '</span>';
     if (run.fontFamily !== null && run.fontFamily !== '') segment = '<font face="' + encodeHtmlAttribute(run.fontFamily) + '">' + segment + '</font>';
     if (run.strikeOut) segment = '<strike>' + segment + '</strike>';

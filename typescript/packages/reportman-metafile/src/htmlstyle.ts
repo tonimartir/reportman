@@ -44,6 +44,7 @@ export const COLOR_ATTRIBUTE = attributeRegex('color');
 export const FONT_FAMILY_PROPERTY = stylePropertyRegex('font-family');
 export const FONT_SIZE_PROPERTY = stylePropertyRegex('font-size');
 export const COLOR_PROPERTY = stylePropertyRegex('color');
+export const BACKGROUND_PROPERTY = stylePropertyRegex('background(?:-color)?');
 
 export function decodeHtmlEntities(text: string): string {
   if (text === '') return text;
@@ -131,6 +132,44 @@ export function parseColor(value: string): number | null {
   }
   const rgb = parseInt(digits.substring(0, 6), 16);
   return toBgr(rgb >> 16, (rgb >> 8) & 0xff, rgb & 0xff);
+}
+
+function parseOpaqueColor(value: string): number | null {
+  // #RGBA and #RRGGBBAA with no opacity
+  if (value.startsWith('#') && ((value.length === 5 && value.endsWith('0')) || (value.length === 9 && value.endsWith('00')))) return null;
+  return parseColor(value);
+}
+
+/** The color of the value of background or background-color as BGR (TryParseBackground), null when it has none. */
+export function parseBackground(value: string): number | null {
+  const color = parseOpaqueColor(value);
+  if (color !== null) return color;
+  // The parts of the value of background: colors, images, positions...
+  for (const part of value.matchAll(/[^\s(]+(?:\([^)]*\))?/g)) {
+    const partColor = parseOpaqueColor(part[0]);
+    if (partColor !== null) return partColor;
+  }
+  return null;
+}
+
+/** A BGR color as #RRGGBB (ToHtmlColor). */
+export function toHtmlColor(bgr: number): string {
+  return '#' + (((bgr & 0xff) << 16) | (bgr & 0xff00) | ((bgr >> 16) & 0xff)).toString(16).toUpperCase().padStart(6, '0');
+}
+
+/**
+ * The color behind a text as a single background-color declaration, or none (NormalizeBackground): the
+ * last one that says a color is the one in force. A transparent one, an image or a value that is not
+ * known say nothing here: the text keeps the background of its container.
+ */
+export function normalizeBackground(style: string): string {
+  let color = '';
+  for (const m of style.matchAll(BACKGROUND_PROPERTY)) {
+    const bgr = parseBackground(decodeHtmlEntities(m[1] as string).trim());
+    if (bgr !== null) color = toHtmlColor(bgr);
+  }
+  style = style.replace(BACKGROUND_PROPERTY, '');
+  return color === '' ? style : style === '' ? 'background-color:' + color : style + ';background-color:' + color;
 }
 
 /**

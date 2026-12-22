@@ -999,6 +999,26 @@ namespace Reportman.Drawing
         [DllImport("gdi32.dll")]
         private static extern bool DeleteObject(IntPtr hObject);
 
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
+
+        private const uint OBJ_FONT = 6;
+
+        [DllImport("gdi32.dll")]
+        private static extern IntPtr GetCurrentObject(IntPtr hdc, uint type);
+
+        [DllImport("gdi32.dll")]
+        private static extern IntPtr CreateSolidBrush(uint color);
+
+        [DllImport("user32.dll")]
+        private static extern int FillRect(IntPtr hdc, ref RECT rect, IntPtr brush);
+
         [DllImport("gdi32.dll")]
         private static extern int SetBkMode(IntPtr hdc, int mode);
 
@@ -1127,6 +1147,7 @@ namespace Reportman.Drawing
                         int[] allDx;
                         int[] allPixPos = ComputeGlyphPixPositions(linfo, Alignment, arect, intdpix, out allDx);
                         int nposy = posy + linfo.TopPos - ascent;
+                        DrawGlyphBackgrounds(hdc, linfo, allPixPos, allDx, nposy, nfont, baseFontSizePt, baseBold, baseItalic, intdpiy);
                         DrawGlyphRuns(hdc, linfo, allPixPos, allDx, nposy, nfont, baseFontSizePt, origColorRef,
                             baseBold, baseItalic, baseUnderline, baseStrikeOut, intdpiy, intdpix);
                     }
@@ -1185,6 +1206,57 @@ namespace Reportman.Drawing
                 allDx[k] = allPixPos[k + 1] - allPixPos[k];
             allDx[glyphCount - 1] = (int)Math.Round(linfo.Glyphs[glyphCount - 1].XAdvance * intdpix / 1440 * Scale);
             return allPixPos;
+        }
+
+        /// <summary>
+        /// Paints the colors behind the texts of an HTML line before its glyphs: one rectangle for each
+        /// stretch with the same color, blanks included, as high as the letters of its fonts over the
+        /// baseline (PDFCanvas.DrawTextBackgrounds).
+        /// </summary>
+        private void DrawGlyphBackgrounds(IntPtr hdc, LineInfo linfo, int[] allPixPos, int[] allDx, int nposy,
+            Font nfont, float baseFontSizePt, bool baseBold, bool baseItalic, float intdpiy)
+        {
+            List<TGlyphPos> glyphs = linfo.Glyphs;
+            if (!glyphs.Exists(g => g.HasBackColor))
+                return;
+            string baseFontName = nfont.FontFamily.Name;
+            IntPtr hOldFont = GetCurrentObject(hdc, OBJ_FONT);
+            IntPtr currentFont = IntPtr.Zero;
+            string curFontFamily = "";
+            float curFontSize = -1;
+            int curStyle = -1;
+            int curTmAscent = 0;
+            // The baseline of the line, as DrawGlyphRuns takes it
+            currentFont = EnsureFont(hdc, ref curFontFamily, ref curFontSize, ref curStyle, ref curTmAscent,
+                baseFontName, baseFontSizePt, (int)nfont.Style & 3, false, false, false, false, intdpiy, Scale, currentFont);
+            int baseline = (int)Math.Round(nposy * intdpiy / 1440 * Scale) + curTmAscent;
+            int index = 0;
+            while (index < glyphs.Count)
+            {
+                TGlyphPos first = glyphs[index];
+                RECT rect = new RECT { Left = allPixPos[index], Top = baseline, Right = allPixPos[index], Bottom = baseline };
+                for (; index < glyphs.Count && glyphs[index].HasBackColor == first.HasBackColor && glyphs[index].BackColor == first.BackColor; index++)
+                {
+                    TGlyphPos g = glyphs[index];
+                    rect.Right = allPixPos[index] + allDx[index];
+                    if (!g.HasBackColor)
+                        continue;
+                    currentFont = EnsureFont(hdc, ref curFontFamily, ref curFontSize, ref curStyle, ref curTmAscent,
+                        g.FontFamily ?? baseFontName, g.HasFontSize ? g.FontSize : baseFontSizePt, (g.Bold ? 1 : 0) | (g.Italic ? 2 : 0),
+                        baseBold, baseItalic, false, false, intdpiy, Scale, currentFont);
+                    GetTextMetricsW(hdc, out TEXTMETRIC tm);
+                    rect.Top = Math.Min(rect.Top, baseline - tm.tmAscent);
+                    rect.Bottom = Math.Max(rect.Bottom, baseline + tm.tmDescent);
+                }
+                if (first.HasBackColor)
+                {
+                    IntPtr brush = CreateSolidBrush(ToColorRef(first.BackColor));
+                    FillRect(hdc, ref rect, brush);
+                    DeleteObject(brush);
+                }
+            }
+            SelectObject(hdc, hOldFont);
+            DeleteObject(currentFont);
         }
 
         /// <summary>

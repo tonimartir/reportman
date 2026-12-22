@@ -14,6 +14,7 @@
   { "name": "ft-fallback", "report": "fixtures/freetype/ft-fallback.rep" },
   { "name": "ft-html", "report": "fixtures/freetype/ft-html.rep" },
   { "name": "ft-html-multipage", "report": "fixtures/freetype/ft-html-multipage.rep" },
+  { "name": "ft-html-background", "report": "fixtures/freetype/ft-html-background.rep" },
   { "name": "ft-rtl", "report": "fixtures/freetype/ft-rtl.rep" },
   { "name": "ft-pdfa", "report": "fixtures/freetype/ft-pdfa.rep" },
   { "name": "rs-arab2wordwrap", "report": "fixtures/repsamples/arab2wordwrap.rep" },

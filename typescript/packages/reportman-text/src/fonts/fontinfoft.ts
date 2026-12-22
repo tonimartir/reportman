@@ -1167,6 +1167,8 @@ export class FontInfoFt implements FontInfoProvider {
               p.hasFontSize = seg.hasFontSize;
               p.color = seg.color;
               p.hasColor = seg.hasColor;
+              p.backColor = seg.backColor;
+              p.hasBackColor = seg.hasBackColor;
             }
             if (runWidth <= remaining.value || !wordwrap) {
               for (const g of positions) currentChunk.addGlyph(g, logicalRun.start);
@@ -1325,6 +1327,8 @@ function plainRun(text: string): HtmlFormatRun {
     hasFontSize: false,
     color: 0,
     hasColor: false,
+    backColor: 0,
+    hasBackColor: false,
   };
 }
 

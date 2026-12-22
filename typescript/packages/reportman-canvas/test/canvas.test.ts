@@ -11,6 +11,7 @@ import {
   ImageDrawStyleType,
   MetaFile,
   MetaObjectBarcode,
+  type MetaObjectText,
   MetaObjectType,
   MetaPage,
   OrientationType,
@@ -596,6 +597,31 @@ describe.skipIf(systemFont === undefined)('texts with a font library', () => {
     // The underline of the second text
     expect(pdf.lines).toHaveLength(1);
     expect(ctx.ops('stroke').length).toBe(1);
+  });
+
+  it('paints the backgrounds of an HTML text before its glyphs, where the PDF paints them', async () => {
+    const file = systemFont as string;
+    const library = new FontLibrary([memoryFontFile(file, new Uint8Array(fs.readFileSync(file)))]);
+    const meta = newMeta();
+    const page = meta.pages.get(0);
+    text(
+      page,
+      1000,
+      1000,
+      6000,
+      400,
+      'one <span style="background-color:#1f4e9e;color:#ffffff">two three</span> <mark>four</mark>',
+      { align: TextAlignType.Center },
+    );
+    (page.objects.at(-1) as MetaObjectText).isHtml = true;
+    const { ctx, result } = await draw(meta, 0, library);
+    expect(result.skipped).toEqual([]);
+    const pdf = pdfOf(meta, library)[0]!;
+    expect(pdf.rects).toHaveLength(2);
+    expectSameRects(ctx.calls, pdf);
+    const fills = ctx.ops('fill').map((f) => f.fillStyle);
+    expect(fills.slice(0, 2)).toEqual([cssColor(0x9e4e1f), cssColor(0x00ffff)]);
+    expect(fills.slice(2)).toContain(cssColor(0xffffff));
   });
 });
 

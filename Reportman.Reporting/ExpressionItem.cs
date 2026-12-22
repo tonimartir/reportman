@@ -611,6 +611,9 @@ namespace Reportman.Reporting
                         + blue.ToString("X2", CultureInfo.InvariantCulture) + "\">" + segment + "</font>";
                 }
 
+                if (run.HasBackColor)
+                    segment = "<span style=\"background-color:" + HtmlTextParser.ToHtmlColor(run.BackColor) + "\">" + segment + "</span>";
+
                 if (run.HasFontSize)
                     segment = "<span style=\"font-size:" + run.FontSize.ToString("0.##", CultureInfo.InvariantCulture) + "pt\">" + segment + "</span>";
 

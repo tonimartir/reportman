@@ -244,6 +244,8 @@ namespace Reportman.Drawing.Windows
                             pos.FontSize = run.FontSize;
                             pos.Color = run.Color;
                             pos.HasColor = run.HasColor;
+                            pos.BackColor = run.BackColor;
+                            pos.HasBackColor = run.HasBackColor;
                             break;
                         }
                     }

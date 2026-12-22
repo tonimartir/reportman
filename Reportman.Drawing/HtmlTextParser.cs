@@ -12,7 +12,7 @@ namespace Reportman.Drawing
 {
     /// <summary>
     /// A contiguous span of text together with the formatting (bold, italic, underline,
-    /// strike-out, font family, font size and color) that applies to it, produced when
+    /// strike-out, font family, font size, color and background) that applies to it, produced when
     /// parsing an HTML fragment into styled runs.
     /// </summary>
     public class HtmlFormatRun
@@ -43,6 +43,11 @@ namespace Reportman.Drawing
         /// <summary>Whether an explicit text color was set for this run.</summary>
         public bool HasColor;
 
+        /// <summary>The color behind the text as a BGR integer; only meaningful when <see cref="HasBackColor"/> is true.</summary>
+        public int BackColor;
+        /// <summary>Whether the text of this run has a color behind it.</summary>
+        public bool HasBackColor;
+
         /// <summary>Creates a copy of this run carrying the same text and formatting attributes.</summary>
         /// <returns>A new <see cref="HtmlFormatRun"/> with identical values.</returns>
         public HtmlFormatRun Clone()
@@ -58,7 +63,9 @@ namespace Reportman.Drawing
                 FontSize = this.FontSize,
                 HasFontSize = this.HasFontSize,
                 Color = this.Color,
-                HasColor = this.HasColor
+                HasColor = this.HasColor,
+                BackColor = this.BackColor,
+                HasBackColor = this.HasBackColor
             };
         }
     }
@@ -66,7 +73,7 @@ namespace Reportman.Drawing
     /// <summary>
     /// Parses a supported subset of HTML markup into a list of styled <see cref="HtmlFormatRun"/>
     /// segments, sanitizing and normalizing the input and resolving inline tags such as
-    /// b/i/u/s, span and legacy font into bold, italic, font family, size and color attributes.
+    /// b/i/u/s, span and legacy font into bold, italic, font family, size, color and background attributes.
     /// Lists, headings, links and tables are printed as lines of text (see <see cref="HtmlBlockRewriter"/>).
     /// </summary>
     public static class HtmlTextParser
@@ -78,6 +85,9 @@ namespace Reportman.Drawing
         private static readonly Regex FontFamilyProperty = StylePropertyRegex("font-family");
         private static readonly Regex FontSizeProperty = StylePropertyRegex("font-size");
         private static readonly Regex ColorProperty = StylePropertyRegex("color");
+        private static readonly Regex BackgroundProperty = StylePropertyRegex("background(?:-color)?");
+        // The parts of the value of background: colors, images, positions...
+        private static readonly Regex BackgroundPartRegex = new Regex(@"[^\s(]+(?:\([^)]*\))?", RegexOptions.Compiled);
         private static readonly Regex SizeRegex = new Regex(@"^(\d*\.?\d+)\s*(pt|px)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private static readonly Regex ColorFunctionRegex = new Regex(@"^(rgb|hsl)a?\(([^)]*)\)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private static readonly Regex MetaCharsetRegex = new Regex(@"<meta\b[^>]*(charset\s*=|http-equiv\s*=\s*[""']?content-type[""']?)[^>]*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
@@ -124,7 +134,7 @@ namespace Reportman.Drawing
         /// <summary>
         /// Parses an HTML fragment into an ordered list of styled runs, sanitizing the input and
         /// resolving inline tags (b/i/u/s, span, legacy font) into per-run bold, italic, underline,
-        /// strike-out, font family, size and color attributes. Consecutive runs sharing the same
+        /// strike-out, font family, size, color and background attributes. Consecutive runs sharing the same
         /// style are merged.
         /// </summary>
         /// <param name="htmlText">The HTML fragment to parse.</param>
@@ -295,6 +305,11 @@ namespace Reportman.Drawing
                 run.Color = color;
                 run.HasColor = true;
             }
+            if (TryParseBackground(GetValue(BackgroundProperty, style), out int backColor))
+            {
+                run.BackColor = backColor;
+                run.HasBackColor = true;
+            }
         }
 
         private static List<HtmlFormatRun> MergeConsecutiveRunsWithSameStyle(List<HtmlFormatRun> runs)
@@ -315,7 +330,9 @@ namespace Reportman.Drawing
                     current.FontSize == next.FontSize &&
                     current.HasFontSize == next.HasFontSize &&
                     current.Color == next.Color &&
-                    current.HasColor == next.HasColor)
+                    current.HasColor == next.HasColor &&
+                    current.BackColor == next.BackColor &&
+                    current.HasBackColor == next.HasBackColor)
                 {
                     current.Text += next.Text;
                 }
@@ -391,7 +408,7 @@ namespace Reportman.Drawing
             sanitizer.AllowedCssProperties.Clear();
             foreach (string cssProperty in new[]
             {
-                "color", "font-family", "font-size"
+                "color", "background-color", "font-family", "font-size"
             })
             {
                 sanitizer.AllowedCssProperties.Add(cssProperty);
@@ -431,6 +448,55 @@ namespace Reportman.Drawing
             if (!TryParseColor(GetValue(ColorProperty, style), out _))
                 style = ColorProperty.Replace(style, string.Empty);
             return style;
+        }
+
+        /// <summary>
+        /// The color behind a text as a single background-color declaration, or none: the last one that
+        /// says a color is the one in force. A transparent one, an image or a value that is not known say
+        /// nothing here: the text keeps the background of its container.
+        /// </summary>
+        internal static string NormalizeBackground(string style)
+        {
+            string color = string.Empty;
+            foreach (Match match in BackgroundProperty.Matches(style))
+            {
+                if (TryParseBackground(DecodeHtmlEntities(match.Groups["value"].Value).Trim(), out int bgr))
+                    color = ToHtmlColor(bgr);
+            }
+            style = BackgroundProperty.Replace(style, string.Empty);
+            return color.Length == 0 ? style : style.Length == 0 ? "background-color:" + color : style + ";background-color:" + color;
+        }
+
+        /// <summary>A color of a run as HTML writes it.</summary>
+        /// <param name="bgr">The color as a BGR integer.</param>
+        /// <returns>The color as #RRGGBB.</returns>
+        public static string ToHtmlColor(int bgr)
+        {
+            return "#" + (((bgr & 0xFF) << 16) | (bgr & 0xFF00) | ((bgr >> 16) & 0xFF)).ToString("X6", CultureInfo.InvariantCulture);
+        }
+
+        private static bool TryParseBackground(string value, out int color)
+        {
+            if (TryParseOpaqueColor(value, out color))
+                return true;
+            foreach (Match part in BackgroundPartRegex.Matches(value))
+            {
+                if (TryParseOpaqueColor(part.Value, out color))
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool TryParseOpaqueColor(string value, out int color)
+        {
+            // #RGBA and #RRGGBBAA with no opacity
+            if (value.Length > 0 && value[0] == '#' &&
+                ((value.Length == 5 && value[4] == '0') || (value.Length == 9 && value.EndsWith("00", StringComparison.Ordinal))))
+            {
+                color = 0;
+                return false;
+            }
+            return TryParseColor(value, out color);
         }
 
         private static string ParseFontFamily(string families)
@@ -623,8 +689,26 @@ namespace Reportman.Drawing
         /// <param name="document">The parsed document to change.</param>
         public static void Rewrite(IDocument document)
         {
-            if (document.Body != null)
-                new HtmlBlockRewriter(document).RewriteChildren(document.Body, 0);
+            if (document.Body == null)
+                return;
+            NormalizeFormat(document.Body);
+            new HtmlBlockRewriter(document).RewriteChildren(document.Body, 0);
+        }
+
+        // The formats that the library of CSS does not keep as they are written, before it reads them
+        private static void NormalizeFormat(IElement body)
+        {
+            foreach (IElement element in body.QuerySelectorAll("mark, [style]"))
+            {
+                string style = GetStyle(element);
+                string normalized = style;
+                if (style.IndexOf("background", StringComparison.OrdinalIgnoreCase) >= 0)
+                    normalized = HtmlTextParser.NormalizeBackground(normalized);
+                if (element.LocalName == "mark" && normalized.IndexOf("background-color:#", StringComparison.Ordinal) < 0)
+                    normalized = JoinStyles("background-color:#FFFF00", normalized);
+                if (normalized != style)
+                    element.SetAttribute("style", normalized);
+            }
         }
 
         private void RewriteChildren(IElement parent, int listLevel)

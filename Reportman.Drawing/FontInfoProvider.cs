@@ -131,6 +131,14 @@ namespace Reportman.Drawing
         /// Whether an explicit color is set for the glyph.
         /// </summary>
         public bool HasColor;
+        /// <summary>
+        /// Color behind the glyph (HTML text), as a packed BGR value.
+        /// </summary>
+        public int BackColor;
+        /// <summary>
+        /// Whether the glyph has a color behind it.
+        /// </summary>
+        public bool HasBackColor;
     }
     /// <summary>
     /// Describes a font as used by the rendering engine: the base PDF font type, platform-specific

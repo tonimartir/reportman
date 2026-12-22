@@ -14,6 +14,7 @@ function describeRuns(html: string): string {
       if (run.fontFamily !== 'Def') format.push('f=' + String(run.fontFamily));
       if (run.hasFontSize) format.push('z=' + String(Math.round(run.fontSize * 100) / 100));
       if (run.hasColor) format.push('c=' + run.color.toString(16).toUpperCase().padStart(6, '0'));
+      if (run.hasBackColor) format.push('b=' + run.backColor.toString(16).toUpperCase().padStart(6, '0'));
       return '[' + run.text.replaceAll('\n', '\\n') + (format.length > 0 ? '{' + format.join(' ') + '}' : '') + ']';
     })
     .join('');

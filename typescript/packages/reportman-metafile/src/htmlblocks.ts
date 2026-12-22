@@ -4,7 +4,7 @@
 // row of a table is a line with its cells one after another.
 
 import type { HtmlElement, HtmlNode, HtmlText } from './htmltext.js';
-import { removeUnknownFormat } from './htmlstyle.js';
+import { normalizeBackground, removeUnknownFormat } from './htmlstyle.js';
 
 const CELL_SEPARATOR = ' | ';
 const NBSP = '\u00a0';
@@ -66,11 +66,26 @@ function joinStyles(first: string, second: string): string {
   return first.length === 0 || second.length === 0 ? first + second : first + ';' + second;
 }
 
+function setStyle(e: HtmlElement, style: string): void {
+  e.attrs = [...e.attrs.filter((a) => a[0] !== 'style'), ['style', style]];
+}
+
 // The style of the container goes first: the last declaration is the one in force
 function inheritStyle(e: HtmlElement, containerStyle: string): void {
-  if (containerStyle.length === 0) return;
-  const style = joinStyles(containerStyle, styleOf(e));
-  e.attrs = [...e.attrs.filter((a) => a[0] !== 'style'), ['style', style]];
+  if (containerStyle.length > 0) setStyle(e, joinStyles(containerStyle, styleOf(e)));
+}
+
+// The formats that the library of CSS of the C# engine does not keep as they are written, before it
+// reads them (NormalizeFormat)
+function normalizeFormat(parent: HtmlElement): void {
+  for (const element of elementsOf(parent)) {
+    const style = styleOf(element);
+    let normalized = style;
+    if (/background/i.test(style)) normalized = normalizeBackground(normalized);
+    if (element.name === 'mark' && !normalized.includes('background-color:#')) normalized = joinStyles('background-color:#FFFF00', normalized);
+    if (normalized !== style) setStyle(element, normalized);
+    normalizeFormat(element);
+  }
 }
 
 function collapseBlanks(e: HtmlElement): void {
@@ -288,5 +303,6 @@ class BlockRewriter {
 
 /** Rewrites the unsupported elements of the body of a document, in place. */
 export function rewriteBlocks(body: HtmlElement): void {
+  normalizeFormat(body);
   new BlockRewriter().rewriteChildren(body, 0, null);
 }

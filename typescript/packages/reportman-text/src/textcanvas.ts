@@ -11,7 +11,7 @@ import type { LineInfo, Rectangle } from '@reportman/metafile';
 import { PDFFont } from './pdffont.js';
 import { getStdLineSpacing, pdfNameOf } from './stdfonts.js';
 import type { StdLineSpacing } from './stdfonts.js';
-import type { FontInfoProvider } from './fonts/ttfontdata.js';
+import type { FontInfoProvider, TGlyphPos } from './fonts/ttfontdata.js';
 import { TTFontData } from './fonts/ttfontdata.js';
 import { CultureSortedMap } from './fonts/culturemap.js';
 import {
@@ -228,6 +228,61 @@ export class TextCanvas {
     if (this.pdfConformance === PDFConformanceType.PDF_A_3) return; // GetTTFontData reports it
     if (this.fFont.name === PDFFontType.Linked || this.fFont.name === PDFFontType.Embedded)
       this.fFont.name = PDFFontType.Helvetica;
+  }
+
+  /**
+   * The colors behind the texts of an HTML line (DrawTextBackgrounds of PDFCanvas): one rectangle for
+   * each stretch with the same color, blanks included, as high as the letters of its fonts over the
+   * baseline. X is the left edge of the line and Y its baseline.
+   */
+  protected textBackgrounds(X: number, Y: number, glyphs: readonly TGlyphPos[]): { left: number; top: number; right: number; bottom: number; color: number }[] {
+    const rects: { left: number; top: number; right: number; bottom: number; color: number }[] = [];
+    if (!glyphs.some((g) => g.hasBackColor)) return rects;
+    const font = this.fFont;
+    const family = font.getFontFamily();
+    const { wFontName, lFontName, bold, italic, style } = font;
+    const pointUnits = this.fResolution / CONS_PDFRES;
+    let left = X;
+    let index = 0;
+    while (index < glyphs.length) {
+      const first = glyphs[index] as TGlyphPos;
+      let right = left;
+      let ascent = 0;
+      let descent = 0;
+      for (; index < glyphs.length; index++) {
+        const g = glyphs[index] as TGlyphPos;
+        if (g.hasBackColor !== first.hasBackColor || g.backColor !== first.backColor) break;
+        right = (right + g.xAdvance) | 0;
+        if (!g.hasBackColor) continue;
+        // The font of the glyph, as the shaped output selects it
+        font.wFontName = font.lFontName = g.fontFamily === null || g.fontFamily === '' ? family : g.fontFamily;
+        font.bold = bold || g.bold;
+        font.italic = italic || g.italic;
+        font.style = (font.bold ? 1 : 0) + (font.italic ? 2 : 0) + (font.underline ? 4 : 0) + (font.strikeOut ? 8 : 0);
+        let adata = this.getTTFontData();
+        if (adata !== null && g.faceKey !== null && g.faceKey !== '' && g.faceKey !== adata.faceKey) adata = this.dataForFace(g.faceKey) ?? adata;
+        const size = (g.hasFontSize ? g.fontSize : font.size) * pointUnits;
+        ascent = Math.max(ascent, adata === null ? size : (adata.ascent / 1000.0) * size);
+        descent = Math.max(descent, adata === null ? 0 : (Math.abs(adata.descent) / 1000.0) * size);
+      }
+      if (first.hasBackColor) {
+        rects.push({
+          left,
+          top: (Y - toInt32(roundHalfEven(ascent))) | 0,
+          right,
+          bottom: (Y + toInt32(roundHalfEven(descent))) | 0,
+          color: first.backColor,
+        });
+      }
+      left = right;
+    }
+    font.wFontName = wFontName;
+    font.lFontName = lFontName;
+    font.bold = bold;
+    font.italic = italic;
+    font.style = style;
+    this.getTTFontData();
+    return rects;
   }
 
   /**

@@ -388,6 +388,20 @@ export class PreviewCanvas extends TextCanvas {
     [this.brushColor, this.brushStyle, this.penStyle, this.penColor] = previous;
   }
 
+  /** The colors behind the texts of an HTML line, before its text: they are only decoration. */
+  private drawTextBackgrounds(X: number, Y: number, lInfo: LineInfo): void {
+    const rects = this.textBackgrounds(X, Y, (lInfo.glyphs ?? []) as TGlyphPos[]);
+    if (rects.length === 0) return;
+    const previous = [this.brushColor, this.brushStyle, this.penStyle, this.penColor] as const;
+    this.penStyle = 5;
+    this.brushStyle = 0;
+    for (const r of rects) {
+      this.penColor = this.brushColor = r.color;
+      this.rectangle(r.left, r.top, r.right, r.bottom);
+    }
+    [this.brushColor, this.brushStyle, this.penStyle, this.penColor] = previous;
+  }
+
   /**
    * One line of text (TextOut): Y is the top of the line, the leading of the font is added. The
    * standard fonts are drawn character by character at the positions their widths give in the PDF,
@@ -410,6 +424,7 @@ export class PreviewCanvas extends TextCanvas {
       (this.forceComplexShaping && lInfo.glyphs !== null && lInfo.glyphs.length > 0);
     if (shapedOutput && this.infoProvider === null)
       throw new ShaperNotSupportedError(rightToLeft ? 'Right to left text' : isHtml ? 'HTML text' : 'Shaped text');
+    if (isHtml) this.drawTextBackgrounds(X, Y, lInfo);
     if (shapedOutput) this.drawShapedLine(adata, X, Y, fnt.size, lInfo);
     else if (adata === null) this.drawStandardText(X, (Y + fnt.size * TWIPS_PER_POINT), text);
     // A TrueType font drawn without the shaper takes its glyphs from the widths of the PDF, which

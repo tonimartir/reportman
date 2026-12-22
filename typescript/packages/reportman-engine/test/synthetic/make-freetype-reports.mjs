@@ -340,6 +340,40 @@ const LOREM =
   });
 }
 
+// The colors behind the texts of an HTML text (background-color): aligned, wrapped, rotated, right to
+// left, clipped, with several fonts and sizes in a line, and in the blocks that print as lines.
+{
+  const c = [];
+  const html = { ISHTML: true, WIDTH: 5000, HEIGHT: 300 };
+  const dark = (text) => `<span style="background-color:#1f4e9e;color:#ffffff">${text}</span>`;
+  const mix = 'one ' + dark('two <b>three</b> four') + ' five <mark>six</mark>, <span style="background:#e0ffe0">seven</span>';
+  [0, 4, 2].forEach((ALIGNMENT, i) => c.push(label(mix, { ...html, POSY: i * 350, ALIGNMENT, TYPE1FONT: i === 1 ? 4 : 0 })));
+  c.push(label('White paper ' + '<span style="background-color:#ffffff">white</span> <span style="background-color:#000000;color:#ffff00">black</span>', {
+    ...html, POSX: 5400, TRANSPARENT: false, BACKCOLOR: 14737632,
+  }));
+  c.push(label('small ' + dark('A <span style="font-size:20pt">Bg</span> <i style="font-family:Times New Roman">cy</i>') + ' end', { ...html, POSX: 5400, POSY: 350, HEIGHT: 600 }));
+  c.push(label('A long text ' + dark('with its background in several lines, the blanks between its words too, up to here') + ' and the rest <mark>marked</mark> without it.', {
+    ...html, POSY: 1200, WIDTH: 3000, HEIGHT: 1300, WORDWRAP: true,
+  }));
+  c.push(label('Centered ' + dark('with its background in several lines, the blanks between its words too') + ' and the rest.', {
+    ...html, POSX: 3400, POSY: 1200, WIDTH: 3000, HEIGHT: 1300, WORDWRAP: true, ALIGNMENT: 4, VALIGNMENT: 32,
+  }));
+  c.push(label('Clipped ' + dark('with its background in several lines, out of its box'), { ...html, POSX: 6900, POSY: 1200, WIDTH: 1500, HEIGHT: 420, WORDWRAP: true, CUTTEXT: true }));
+  c.push(label('rotated ' + dark('ninety') + ' <mark>x</mark>', { ...html, POSX: 9000, POSY: 2700, WIDTH: 2000, FONTROTATION: 900 }));
+  c.push(label('rotated ' + dark('thirty') + ' <mark>x</mark>', { ...html, POSX: 9400, POSY: 2700, WIDTH: 2000, FONTROTATION: 300 }));
+  c.push(label('سعر ' + dark('زيت الزيتون') + ' <mark>10</mark> يورو', { ...html, POSY: 2700, BIDIMODE: 1, ALIGNMENT: 2 }));
+  c.push(label('שלום ' + dark('עולם ABC') + ' <mark>10</mark>', { ...html, POSX: 5400, POSY: 2700, WIDTH: 3000, BIDIMODE: 1 }));
+  c.push(label(
+    '<h2 style="background-color:#ffe0c0">Title</h2><p style="background-color:#e0e0ff">A paragraph</p><p>and another</p>' +
+      '<ul style="background-color:#ffffc0"><li>first</li><li style="background-color:#c0ffc0">second</li></ul>' +
+      '<table><tr style="background-color:#1f4e9e;color:white"><th>Item</th><th>Units</th></tr><tr><td>Lemons</td><td style="background-color:yellow">12</td></tr></table>',
+    { ...html, POSY: 3200, HEIGHT: 2600, WORDWRAP: true },
+  ));
+  c.push(label('0 opacity: <span style="background-color:yellow">a <span style="background-color:transparent">b</span> <span style="background-color:#ff000000">c</span></span>', { ...html, POSX: 5400, POSY: 3200 }));
+  c.push(label('<u>under</u> ' + dark('<u>line</u> <s>strike</s>'), { ...html, POSX: 5400, POSY: 3600, FONTSTYLE: 3 }));
+  sheet('ft-html-background.rep', c, { height: 6000 });
+}
+
 // Right to left and complex scripts: Arabic and Hebrew paragraphs, numbers and Latin inside them,
 // brackets, alignments, a right to left object without letters, Devanagari, Thai, Japanese, emoji.
 {

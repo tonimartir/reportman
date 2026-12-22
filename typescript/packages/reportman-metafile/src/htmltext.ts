@@ -13,6 +13,7 @@
 
 import { rewriteBlocks } from './htmlblocks.js';
 import {
+  BACKGROUND_PROPERTY,
   COLOR_ATTRIBUTE,
   COLOR_PROPERTY,
   decodeHtmlEntities,
@@ -21,6 +22,7 @@ import {
   FONT_FAMILY_PROPERTY,
   FONT_SIZE_PROPERTY,
   getValue,
+  parseBackground,
   parseColor,
   parseFontFamily,
   parseFontSize,
@@ -41,6 +43,9 @@ export interface HtmlFormatRun {
   /** Color as BGR (TColor), meaningful when hasColor. */
   color: number;
   hasColor: boolean;
+  /** Color behind the text as BGR, meaningful when hasBackColor. */
+  backColor: number;
+  hasBackColor: boolean;
 }
 
 function cloneRun(r: HtmlFormatRun): HtmlFormatRun {
@@ -543,7 +548,7 @@ function innerHtml(el: HtmlElement): string {
 
 const ALLOWED_TAGS = new Set(['b', 'strong', 'i', 'em', 'u', 's', 'del', 'strike', 'span', 'font', 'br', 'p', 'div', 'table', 'tbody', 'thead', 'tfoot', 'tr', 'td', 'th']);
 const ALLOWED_ATTRIBUTES = new Set(['style', 'face', 'size', 'color', 'colspan', 'rowspan']);
-const ALLOWED_CSS = new Set(['color', 'font-family', 'font-size']);
+const ALLOWED_CSS = new Set(['color', 'background-color', 'font-family', 'font-size']);
 
 /** A CSS color as AngleSharp.Css writes it (rgba), null when it is not one. */
 function cssColor(value: string): string | null {
@@ -622,7 +627,7 @@ function sanitizeStyle(style: string): string {
     }
     if (!ALLOWED_CSS.has(prop)) continue;
     let written: string | null = null;
-    if (prop === 'color') written = cssColor(value);
+    if (prop === 'color' || prop === 'background-color') written = cssColor(value);
     else if (prop === 'font-family') written = cssFontFamily(value);
     else written = cssFontSize(value);
     if (written === null) continue;
@@ -781,6 +786,11 @@ function applyFormat(run: HtmlFormatRun, tagName: string, attributes: string): v
     run.color = color;
     run.hasColor = true;
   }
+  const backColor = parseBackground(getValue(BACKGROUND_PROPERTY, style));
+  if (backColor !== null) {
+    run.backColor = backColor;
+    run.hasBackColor = true;
+  }
 }
 
 function mergeRuns(runs: HtmlFormatRun[]): HtmlFormatRun[] {
@@ -798,7 +808,9 @@ function mergeRuns(runs: HtmlFormatRun[]): HtmlFormatRun[] {
       current.fontSize === next.fontSize &&
       current.hasFontSize === next.hasFontSize &&
       current.color === next.color &&
-      current.hasColor === next.hasColor
+      current.hasColor === next.hasColor &&
+      current.backColor === next.backColor &&
+      current.hasBackColor === next.hasBackColor
     )
       current.text += next.text;
     else {
@@ -816,7 +828,7 @@ export const HtmlTextParser = {
 
   /**
    * The styled runs of an HTML fragment (Parse): b/strong, i/em, u, s/del/strike, the family, size
-   * and color of the style of any tag, the legacy font (face, size 1-7 or in points, color), line
+   * color and background of the style of any tag, the legacy font (face, size 1-7 or in points, color), line
    * breaks for br and the end of p and div; lists, headings, links and tables as lines of text;
    * consecutive runs with the same style merged. An empty list for an empty text.
    */
@@ -836,6 +848,8 @@ export const HtmlTextParser = {
       hasFontSize: false,
       color: 0,
       hasColor: false,
+      backColor: 0,
+      hasBackColor: false,
     };
     let lastIndex = 0;
     // The format outside each open tag, to go back to it when the tag closes

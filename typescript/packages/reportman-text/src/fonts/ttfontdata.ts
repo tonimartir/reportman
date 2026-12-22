@@ -38,6 +38,9 @@ export interface TGlyphPos {
   hasFontSize: boolean;
   color: number;
   hasColor: boolean;
+  /** Color behind the glyph (HTML text). */
+  backColor: number;
+  hasBackColor: boolean;
 }
 
 /** A new TGlyphPos (the default of the C# struct). */
@@ -61,6 +64,8 @@ export function newGlyphPos(): TGlyphPos {
     hasFontSize: false,
     color: 0,
     hasColor: false,
+    backColor: 0,
+    hasBackColor: false,
   };
 }
 

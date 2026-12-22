@@ -533,6 +533,7 @@ export class PDFCanvas extends TextCanvas {
     if (shapedOutput && this.infoProvider === null)
       throw new ShaperNotSupportedError(rightToLeft ? 'Right to left text' : isHtml ? 'HTML text' : 'Shaped text');
     this.file.checkPrinting();
+    if (isHtml) this.drawTextBackgrounds(X, Y, lInfo);
     if (rotation !== 0) this.saveGraph();
     try {
       this.writePenColor(fnt.color);
@@ -845,6 +846,20 @@ export class PDFCanvas extends TextCanvas {
     this.penStyle = previousPenStyle;
     this.brushColor = previousBrushColor;
     this.brushStyle = previousBrushStyle;
+  }
+
+  /** The colors behind the texts of an HTML line, before its text: they are only decoration. */
+  private drawTextBackgrounds(X: number, Y: number, lInfo: LineInfo): void {
+    const rects = this.textBackgrounds(X, Y, (lInfo.glyphs ?? []) as TGlyphPos[]);
+    if (rects.length === 0) return;
+    const previous = [this.brushColor, this.brushStyle, this.penStyle, this.penColor] as const;
+    this.penStyle = 5;
+    this.brushStyle = 0;
+    for (const r of rects) {
+      this.penColor = this.brushColor = r.color;
+      this.rectangle(r.left, r.top, r.right, r.bottom);
+    }
+    [this.brushColor, this.brushStyle, this.penStyle, this.penColor] = previous;
   }
 
   /**

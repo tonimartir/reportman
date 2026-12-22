@@ -972,6 +972,9 @@ namespace Reportman.Drawing
                 || (ForceComplexShaping && lInfo.Glyphs != null && lInfo.Glyphs.Count > 0);
 
             File.CheckPrinting();
+            // Before the text of the line and outside its marked content: they are only decoration
+            if (isHtml && lInfo.Glyphs != null)
+                DrawTextBackgrounds(X, Y, lInfo.Glyphs);
             if (Rotation != 0)
             {
                 SaveGraph();
@@ -1181,6 +1184,63 @@ namespace Reportman.Drawing
                     Line(PosLineX1, PosLineY1, PosLineX2, PosLineY2);
                 }
             }
+        }
+        /// <summary>
+        /// Paints the colors behind the texts of an HTML line: one rectangle for each stretch with the same
+        /// color, blanks included, as high as the letters of its fonts over the baseline.
+        /// </summary>
+        /// <param name="X">Left edge of the line in resolution units.</param>
+        /// <param name="Y">Baseline of the line in resolution units.</param>
+        /// <param name="glyphs">The shaped glyphs of the line, from left to right.</param>
+        private void DrawTextBackgrounds(int X, int Y, List<TGlyphPos> glyphs)
+        {
+            if (!glyphs.Exists(g => g.HasBackColor))
+                return;
+            string wfontname = FFont.WFontName, lfontname = FFont.LFontName, family = FFont.GetFontFamily();
+            bool bold = FFont.Bold, italic = FFont.Italic;
+            int style = FFont.Style, oldPenStyle = PenStyle, oldPenColor = PenColor, oldBrushStyle = BrushStyle, oldBrushColor = BrushColor;
+            double pointUnits = (double)FResolution / PDFFile.CONS_PDFRES;
+            int left = X;
+            int index = 0;
+            while (index < glyphs.Count)
+            {
+                TGlyphPos first = glyphs[index];
+                int right = left;
+                double ascent = 0, descent = 0;
+                for (; index < glyphs.Count && glyphs[index].HasBackColor == first.HasBackColor && glyphs[index].BackColor == first.BackColor; index++)
+                {
+                    TGlyphPos g = glyphs[index];
+                    right += g.XAdvance;
+                    if (!g.HasBackColor)
+                        continue;
+                    // The font of the glyph, as PDFCompatibleTextShaping selects it
+                    FFont.WFontName = FFont.LFontName = string.IsNullOrEmpty(g.FontFamily) ? family : g.FontFamily;
+                    FFont.Bold = bold || g.Bold;
+                    FFont.Italic = italic || g.Italic;
+                    FFont.Style = (FFont.Bold ? 1 : 0) + (FFont.Italic ? 2 : 0) + (FFont.Underline ? 4 : 0) + (FFont.StrikeOut ? 8 : 0);
+                    TTFontData adata = GetTTFontData();
+                    if (adata != null && !string.IsNullOrEmpty(g.FaceKey) && g.FaceKey != adata.FaceKey)
+                        adata = DataForFace(g.FaceKey) ?? adata;
+                    double size = (g.HasFontSize ? g.FontSize : FFont.Size) * pointUnits;
+                    ascent = Math.Max(ascent, adata == null ? size : adata.Ascent / 1000.0 * size);
+                    descent = Math.Max(descent, adata == null ? 0 : Math.Abs(adata.Descent) / 1000.0 * size);
+                }
+                if (first.HasBackColor)
+                {
+                    PenStyle = 5;
+                    BrushStyle = 0;
+                    PenColor = BrushColor = first.BackColor;
+                    Rectangle(left, Y - (int)Math.Round(ascent), right, Y + (int)Math.Round(descent));
+                }
+                left = right;
+            }
+            PenStyle = oldPenStyle; PenColor = oldPenColor; BrushStyle = oldBrushStyle; BrushColor = oldBrushColor;
+            FFont.WFontName = wfontname;
+            FFont.LFontName = lfontname;
+            FFont.Bold = bold;
+            FFont.Italic = italic;
+            FFont.Style = style;
+            GetTTFontData();
         }
         /// <summary>
         /// Returns the four-digit hexadecimal code of a character.

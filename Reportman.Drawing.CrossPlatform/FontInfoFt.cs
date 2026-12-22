@@ -2590,6 +2590,8 @@ namespace Reportman.Drawing
                                     positions[k].HasFontSize = Seg.HasFontSize;
                                     positions[k].Color = Seg.Color;
                                     positions[k].HasColor = Seg.HasColor;
+                                    positions[k].BackColor = Seg.BackColor;
+                                    positions[k].HasBackColor = Seg.HasBackColor;
                                 }
 
                                 if (runWidth <= remaining || !wordwrap)
