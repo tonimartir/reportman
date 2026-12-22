@@ -1032,6 +1032,12 @@ namespace Reportman.Drawing
         private static extern bool RestoreDC(IntPtr hdc, int nSavedDC);
 
         [DllImport("gdi32.dll")]
+        private static extern int SetGraphicsMode(IntPtr hdc, int mode);
+
+        [DllImport("gdi32.dll")]
+        private static extern bool SetWorldTransform(IntPtr hdc, float[] xform);
+
+        [DllImport("gdi32.dll")]
         private static extern int IntersectClipRect(IntPtr hdc, int left, int top, int right, int bottom);
 
         private const int LOGPIXELSY = 90;
@@ -1119,6 +1125,17 @@ namespace Reportman.Drawing
             float baseFontSizePt = Scale > 0 ? nfont.Size / Scale : nfont.Size;
             int ascent = 0;
 
+            // The rotation of the text is in the Graphics, and its DC does not have it
+            const int GM_ADVANCED = 2;
+            float[] transform = null;
+            if (atext.FontRotation != 0)
+            {
+                using (System.Drawing.Drawing2D.Matrix matrix = gr.Transform)
+                    transform = matrix.Elements;
+            }
+            int rotatedDC = 0;
+            int graphicsMode = 0;
+
             // Get GDI DC for ExtTextOutW
             IntPtr hdc = gr.GetHdc();
             int savedDC = 0;
@@ -1134,7 +1151,16 @@ namespace Reportman.Drawing
                     int clipTop = (int)Math.Round(arect.Top * intdpiy / 1440 * Scale);
                     int clipRight = (int)Math.Round(arect.Right * intdpix / 1440 * Scale);
                     int clipBottom = (int)Math.Round(arect.Bottom * intdpiy / 1440 * Scale);
-                    IntersectClipRect(hdc, clipLeft, clipTop, clipRight, clipBottom);
+                    // The box is not turned, as in the PDF
+                    int turnX = transform == null ? 0 : (int)Math.Round(transform[4]);
+                    int turnY = transform == null ? 0 : (int)Math.Round(transform[5]);
+                    IntersectClipRect(hdc, turnX + clipLeft, turnY + clipTop, turnX + clipRight, turnY + clipBottom);
+                }
+                if (transform != null)
+                {
+                    rotatedDC = SaveDC(hdc);
+                    graphicsMode = SetGraphicsMode(hdc, GM_ADVANCED);
+                    SetWorldTransform(hdc, transform);
                 }
 
                 for (int i = 0; i < linfos.Count; i++)
@@ -1155,6 +1181,11 @@ namespace Reportman.Drawing
             }
             finally
             {
+                if (rotatedDC != 0)
+                {
+                    RestoreDC(hdc, rotatedDC);
+                    SetGraphicsMode(hdc, graphicsMode);
+                }
                 if (atext.CutText && savedDC != 0)
                     RestoreDC(hdc, savedDC);
                 gr.ReleaseHdc(hdc);
