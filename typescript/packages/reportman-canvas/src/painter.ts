@@ -9,7 +9,7 @@
 import { AlignmentFlags, PDFFontType, TWIPS_PER_INCH, convertToInt32, intDiv, lineAlignment, roundHalfEven, toInt32 } from '@reportman/metafile';
 import type { LineInfo, Rectangle } from '@reportman/metafile';
 import { CONS_STRIKEOUTPOS, CONS_UNDERLINEPOS, CONS_UNDERLINEWIDTH } from '@reportman/pdf';
-import { CONS_PDFRES, ShaperNotSupportedError, TextCanvas, unicodeToWin1252 } from '@reportman/text';
+import { CONS_PDFRES, ShaperNotSupportedError, TextCanvas, glyphFontStyle, unicodeToWin1252 } from '@reportman/text';
 import type { FontInfoProvider, LogFontFt, TGlyphPos, TTFontData } from '@reportman/text';
 import { cssColor } from './color.js';
 import type { CanvasContext, CanvasImage } from './context.js';
@@ -583,8 +583,9 @@ export class PreviewCanvas extends TextCanvas {
     try {
       for (const g of glyphs) {
         const newFontFamily = g.fontFamily === null || g.fontFamily === '' ? originalFontFamily : g.fontFamily;
-        const newBold = originalBold || g.bold;
-        const newItalic = originalItalic || g.italic;
+        const newStyle = glyphFontStyle(g, originalBold, originalItalic);
+        const newBold = (newStyle & 1) > 0;
+        const newItalic = (newStyle & 2) > 0;
         const newFontSize = g.hasFontSize ? g.fontSize : originalFontSize;
         if (actualFontFamily !== newFontFamily || actualBold !== newBold || actualItalic !== newItalic || actualFontSize !== newFontSize) {
           font.wFontName = newFontFamily;

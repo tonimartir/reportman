@@ -39,7 +39,7 @@ import {
   fillPossibleLineBreaksString,
   isWhiteSpaceNet,
 } from './htmllayout.js';
-import { SortedNumberMap, TTFontData, newGlyphPos, type FontInfoProvider, type GlyphInfo, type TGlyphPos } from './ttfontdata.js';
+import { FACE_STYLES, SortedNumberMap, TTFontData, newGlyphPos, type FontInfoProvider, type GlyphInfo, type TGlyphPos } from './ttfontdata.js';
 
 /** String.ToUpper of .NET for the names of fonts: no change of length. */
 export function toUpperNet(s: string): string {
@@ -714,12 +714,13 @@ export class FontInfoFt implements FontInfoProvider {
     let bestCover = 0;
     let bestIdiomatic = false;
     const keys = lib.keys();
-    for (let pass = 0; pass < 2; pass++) {
+    // One pass for each style, its own first: a bold italic text whose letters the italics do not have
+    // goes to the bold
+    for (const style of FACE_STYLES[(bold ? 1 : 0) | (italic ? 2 : 0)] as readonly number[]) {
       for (const key of keys) {
         const candidate = lib.fontlist.get(key);
         if (candidate === undefined || candidate === null) continue;
-        const sameStyle = candidate.bold === bold && candidate.italic === italic;
-        if ((pass === 0) !== sameStyle) continue;
+        if (candidate.bold !== (style & 1) > 0 || candidate.italic !== (style & 2) > 0) continue;
         if (!candidate.scalable || candidate.type1) continue;
         const cover = coverageOf(candidate, missing);
         if (cover === 0) continue;
@@ -1120,16 +1121,21 @@ export class FontInfoFt implements FontInfoProvider {
                 byName.name = fallbackFont.name;
                 byName.size = fallbackFont.size;
                 byName.color = fallbackFont.color;
-                byName.bold = fallbackFont.bold;
-                byName.italic = fallbackFont.italic;
-                byName.style = fallbackFont.style;
                 byName.wFontName = found.familyname;
                 byName.lFontName = found.familyname;
-                this.selectFont(byName);
-                const back = this.currentfont as LogFontFt | null;
-                if (back === null || back.filename !== found.filename || back.faceIndex !== found.faceIndex) return null;
-                const fb = this.dataFor(byName);
-                return { font: byName, data: fb.data, family: found.familyname };
+                // The style is part of the name: the font that has the letters can be another face of its
+                // family (Arial has Arabic, Arial Italic does not)
+                for (const style of FACE_STYLES[fallbackFont.style & 3] as readonly number[]) {
+                  byName.bold = (style & 1) > 0;
+                  byName.italic = (style & 2) > 0;
+                  byName.style = (fallbackFont.style & ~3) | style;
+                  this.selectFont(byName);
+                  const back = this.currentfont as LogFontFt | null;
+                  if (back === null || back.filename !== found.filename || back.faceIndex !== found.faceIndex) continue;
+                  const fb = this.dataFor(byName);
+                  return { font: byName, data: fb.data, family: found.familyname };
+                }
+                return null;
               };
               const accumulated: TGlyphPos[] = [];
               for (const stretch of this.stretchesByCoverage(chunkText, runFont, rToL)) {
@@ -1149,6 +1155,10 @@ export class FontInfoFt implements FontInfoProvider {
                   p.cluster += stretch.start;
                   p.fontFamily = family;
                   p.faceKey = fallback !== null ? fallback.data.faceKey : tempAdata.faceKey;
+                  if (fallback !== null && ((fallback.font.style ^ tempFont.style) & 3) !== 0) {
+                    p.faceStyle = fallback.font.style & 3;
+                    p.hasFaceStyle = true;
+                  }
                 }
                 accumulated.push(...pos);
               }

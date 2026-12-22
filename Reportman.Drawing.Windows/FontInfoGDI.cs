@@ -823,6 +823,36 @@ namespace Reportman.Drawing
             }
         }
 
+        // The face GDI gives for each family and style (GdiFaceKey)
+        private static readonly Dictionary<string, uint>[] gdiFaceKeys =
+        {
+            new Dictionary<string, uint>(), new Dictionary<string, uint>(), new Dictionary<string, uint>(), new Dictionary<string, uint>()
+        };
+
+        /// <summary>
+        /// The key of the face (<see cref="FontUtils.GetFaceKey"/>) that GDI selects for a family and a
+        /// style, bold (1) and italic (2), and 0 when DirectWrite has no font for them.
+        /// </summary>
+        private static uint GdiFaceKey(SharpDX.DirectWrite.Factory factory, string family, int style)
+        {
+            Dictionary<string, uint> keys = gdiFaceKeys[style & 3];
+            uint key;
+            lock (gdiFaceKeys)
+            {
+                if (keys.TryGetValue(family, out key))
+                    return key;
+            }
+            using (SharpDX.DirectWrite.Font font = DWriteFontForGdiName(factory, family, (style & 1) > 0, (style & 2) > 0))
+            {
+                if (font != null)
+                    using (var face = new SharpDX.DirectWrite.FontFace(font))
+                        key = FontUtils.GetFaceKey(face);
+            }
+            lock (gdiFaceKeys)
+                keys[family] = key;
+            return key;
+        }
+
         /// <summary>The English (else the first) family name of a DirectWrite font.</summary>
         private static string FamilyNameOf(SharpDX.DirectWrite.Font font)
         {
@@ -996,6 +1026,8 @@ namespace Reportman.Drawing
             try
             {
                 renderer._fontFace = fontFace;
+                renderer.RequestedStyle = (pdfFont.Bold ? 1 : 0) | (pdfFont.Italic ? 2 : 0);
+                renderer.GdiFaceKey = (family, style) => GdiFaceKey(factory, family, style);
                 textLayout.Draw(null, renderer, 0, 0);
 
                 var dwriteMetrics = isHtml ? textLayout.GetLineMetrics() : null;

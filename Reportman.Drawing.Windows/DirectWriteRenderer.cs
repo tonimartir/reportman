@@ -12,8 +12,8 @@ namespace Reportman.Drawing.Windows
 {
 
     /// <summary>
-    /// Holds the positioned glyphs that share a single text baseline, tracking the
-    /// line's reading direction and the most recent run for correct RTL/LTR ordering.
+    /// Holds the positioned glyphs that share a single text baseline, from left to right,
+    /// and the reading direction of the line.
     /// </summary>
     public class TGlyphLine
     {
@@ -29,18 +29,8 @@ namespace Reportman.Drawing.Windows
         /// Indicates if the line text layout is Right-to-Left.
         /// </summary>
         public bool IsRTL;
-        /// <summary>
-        /// Tracks if the last processed run was Left-to-Right.
-        /// </summary>
-        public bool LastRunIsLTR;
-        /// <summary>
-        /// Length of the last processed run.
-        /// </summary>
-        public int LastRunLength;
-        /// <summary>
-        /// Count of runs on the line.
-        /// </summary>
-        public int RunCount;
+        // The left edge of each run and how many glyphs it has, from left to right
+        private readonly List<KeyValuePair<float, int>> _runs = new List<KeyValuePair<float, int>>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="TGlyphLine"/> class with a baseline and RTL flag.
@@ -51,6 +41,27 @@ namespace Reportman.Drawing.Windows
         {
             BaselineY = baselineY;
             IsRTL = isRTL;
+        }
+
+        /// <summary>
+        /// Adds a run BY ITS POSITION, NOT IN THE ORDER IT COMES. DirectWrite gives the runs of a line in
+        /// reading order: of an Arabic phrase inside an English text split in several runs (some words in
+        /// bold, or in a fallback font), the first word is the one on the right. Added one after another,
+        /// the words of the phrase came out in the opposite order.
+        /// </summary>
+        /// <param name="left">The left edge of the run.</param>
+        /// <param name="glyphs">The glyphs of the run, from left to right.</param>
+        internal void AddRun(float left, List<TGlyphPos> glyphs)
+        {
+            // Of the sum of the widths of the glyphs of a run, in DIPs
+            const float TOLERANCE = 0.05f;
+            int index = 0;
+            int i = 0;
+            // A run without width goes after the one in its place in a left to right line
+            while (i < _runs.Count && (_runs[i].Key < left - TOLERANCE || (!IsRTL && _runs[i].Key <= left + TOLERANCE)))
+                index += _runs[i++].Value;
+            _runs.Insert(i, new KeyValuePair<float, int>(left, glyphs.Count));
+            Glyphs.InsertRange(index, glyphs);
         }
     }
 
@@ -77,6 +88,16 @@ namespace Reportman.Drawing.Windows
         public FontFace _fontFace;
         private TFontFaceCache _fontFamilyCache = new TFontFaceCache();
         private List<HtmlFormatRun> _htmlRuns;
+        private readonly Dictionary<IntPtr, uint> _faceKeys = new Dictionary<IntPtr, uint>();
+        /// <summary>
+        /// The key of the face (<see cref="FontUtils.GetFaceKey"/>) that GDI selects for a family and a
+        /// style, bold (1) and italic (2).
+        /// </summary>
+        internal Func<string, int, uint> GdiFaceKey;
+        /// <summary>
+        /// The style the text was asked for with: bold (1) and italic (2).
+        /// </summary>
+        internal int RequestedStyle;
         private bool _paragraphIsRTL;
         private bool _paragraphDirectionDetected = false;
 
@@ -101,22 +122,15 @@ namespace Reportman.Drawing.Windows
             _htmlRuns = htmlRuns;
         }
 
-        private TGlyphLine GetLineByBaseline(float baselineY, bool firstRunIsRTL)
+        private TGlyphLine GetLineByBaseline(float baselineY)
         {
             foreach (var line in Lines)
             {
                 if (Math.Abs(line.BaselineY - baselineY) < 0.01f)
-                {
-                    line.RunCount++;
                     return line;
-                }
             }
 
-            var newLine = new TGlyphLine(baselineY, _paragraphIsRTL)
-            {
-                LastRunIsLTR = !firstRunIsRTL,
-                RunCount = 1
-            };
+            var newLine = new TGlyphLine(baselineY, _paragraphIsRTL);
             Lines.Add(newLine);
             return newLine;
         }
@@ -132,6 +146,32 @@ namespace Reportman.Drawing.Windows
             string familyName = FontUtils.GetFontFamilyFromFontFace(fontFace);
             _fontFamilyCache[ptr] = familyName;
             return familyName;
+        }
+
+        /// <summary>
+        /// THE STYLE THAT GIVES THE FACE OF A GLYPH. DirectWrite takes the letters a font does not have
+        /// from another one, and the PDF and GDI ask for it again by its name with the style of the text,
+        /// which can be another font: Arial Italic has no Arabic, Arial does, and its glyphs were drawn
+        /// with Arial Italic, as other letters (as rpinfoprovgdi.pas SetGlyphFace).
+        /// </summary>
+        /// <param name="pos">The glyph.</param>
+        /// <param name="faceKey">The key of the face DirectWrite took for it.</param>
+        private void SetGlyphFace(ref TGlyphPos pos, uint faceKey)
+        {
+            if (GdiFaceKey == null || faceKey == 0 || string.IsNullOrEmpty(pos.FontFamily))
+                return;
+            int style = (RequestedStyle | (pos.Bold ? 1 : 0) | (pos.Italic ? 2 : 0)) & 3;
+            foreach (int faceStyle in TGlyphPos.FaceStyles[style])
+            {
+                if (GdiFaceKey(pos.FontFamily, faceStyle) != faceKey)
+                    continue;
+                if (faceStyle != style)
+                {
+                    pos.FaceStyle = faceStyle;
+                    pos.HasFaceStyle = true;
+                }
+                return;
+            }
         }
 
         /// <summary>
@@ -163,7 +203,7 @@ namespace Reportman.Drawing.Windows
                 _paragraphDirectionDetected = true;
             }
 
-            var line = GetLineByBaseline(baselineOriginY, runIsRTL);
+            var line = GetLineByBaseline(baselineOriginY);
 
             var glyphList = new List<TGlyphPos>();
             int glyphCount = glyphRun.Indices.Length;
@@ -182,6 +222,12 @@ namespace Reportman.Drawing.Windows
                     clusterDic.Add(firstGlyph, i);
             }
             int currentCluster = 0;
+            IntPtr facePointer = glyphRun.FontFace.NativePointer;
+            if (!_faceKeys.TryGetValue(facePointer, out uint faceKey))
+            {
+                faceKey = FontUtils.GetFaceKey(glyphRun.FontFace);
+                _faceKeys[facePointer] = faceKey;
+            }
             for (int i = 0; i < glyphCount; i++)
             {
                 if (clusterDic.ContainsKey(i))
@@ -251,29 +297,21 @@ namespace Reportman.Drawing.Windows
                     }
                 }
 
+                SetGlyphFace(ref pos, faceKey);
                 glyphList.Add(pos);
                 GlyphPositions.Add(pos);
             }
 
-            // Invertir run si es RTL
+            // The origin of a right to left run is its right edge
+            float left = baselineOriginX;
             if (runIsRTL)
+            {
                 glyphList.Reverse();
-
-            // Insertar según dirección dominante de la línea
-            if (line.IsRTL)
-            {
-                if (line.LastRunIsLTR && !runIsRTL)
-                    line.Glyphs.InsertRange(line.LastRunLength, glyphList);
-                else
-                    line.Glyphs.InsertRange(0, glyphList);
+                if (glyphRun.Advances != null)
+                    foreach (float advance in glyphRun.Advances)
+                        left -= advance;
             }
-            else
-            {
-                line.Glyphs.AddRange(glyphList);
-            }
-
-            line.LastRunIsLTR = !runIsRTL;
-            line.LastRunLength = line.LastRunIsLTR ? line.LastRunLength + glyphList.Count : 0;
+            line.AddRun(left, glyphList);
 
             return Result.Ok;
         }
@@ -364,6 +402,39 @@ namespace Reportman.Drawing.Windows
     public static class FontUtils
     {
         private const uint NAME_TABLE_TAG = 0x656D616E; // 'eman' en little endian invertido
+        private const uint HEAD_TABLE_TAG = 0x64616568; // 'head'
+
+        /// <summary>
+        /// Identifies the font file of a face: two faces of a family (Arial and Arial Italic) have
+        /// different keys, and the instances of a variable font the same one, whose glyphs are the same.
+        /// </summary>
+        /// <param name="fontFace">The DirectWrite FontFace.</param>
+        /// <returns>The key, 0 when the font has no head table.</returns>
+        public static uint GetFaceKey(FontFace fontFace)
+        {
+            if (fontFace == null)
+                return 0;
+            if (!fontFace.TryGetFontTable((int)HEAD_TABLE_TAG, out var tableData, out IntPtr tableContext) || tableData.Pointer == IntPtr.Zero)
+                return 0;
+            try
+            {
+                // FNV-1a of the table, which has the checksum of the whole font
+                byte[] head = new byte[tableData.Size];
+                Marshal.Copy(tableData.Pointer, head, 0, head.Length);
+                uint hash = 2166136261;
+                unchecked
+                {
+                    foreach (byte b in head)
+                        hash = (hash ^ b) * 16777619;
+                    hash = (hash ^ (uint)(fontFace.Index & 0xFF)) * 16777619;
+                }
+                return hash;
+            }
+            finally
+            {
+                fontFace.ReleaseFontTable(tableContext);
+            }
+        }
 
         private static ushort SwapWord(ushort value) => (ushort)(((value & 0xFF) << 8) | (value >> 8));
 

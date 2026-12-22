@@ -12,6 +12,7 @@
   { "name": "year-over-year", "report": "../../../../samples/year-over-year.rep" },
   { "name": "ft-fonts", "report": "fixtures/freetype/ft-fonts.rep" },
   { "name": "ft-fallback", "report": "fixtures/freetype/ft-fallback.rep" },
+  { "name": "ft-fallback-styles", "report": "fixtures/freetype/ft-fallback-styles.rep" },
   { "name": "ft-html", "report": "fixtures/freetype/ft-html.rep" },
   { "name": "ft-html-multipage", "report": "fixtures/freetype/ft-html-multipage.rep" },
   { "name": "ft-html-background", "report": "fixtures/freetype/ft-html-background.rep" },

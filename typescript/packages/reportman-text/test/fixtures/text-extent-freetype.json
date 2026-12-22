@@ -18822,18 +18822,18 @@
       "alignment": 4
     },
     "extent": [
-      3936,
+      4064,
       181
     ],
     "lineExtent": [
-      3936,
+      4064,
       181
     ],
     "lines": [
       {
         "position": 0,
         "size": 41,
-        "width": 3936,
+        "width": 4064,
         "height": 181,
         "topPos": 133,
         "lastLine": true,
@@ -19047,7 +19047,7 @@
       {
         "position": 35,
         "size": 6,
-        "width": 469,
+        "width": 647,
         "height": 220,
         "topPos": 611,
         "lastLine": true,
@@ -19138,7 +19138,7 @@
       {
         "position": 39,
         "size": 2,
-        "width": 290,
+        "width": 440,
         "height": 258,
         "topPos": 1757,
         "lastLine": true,
@@ -19271,7 +19271,7 @@
       {
         "position": 35,
         "size": 6,
-        "width": 607,
+        "width": 971,
         "height": 281,
         "topPos": 1071,
         "lastLine": true,
@@ -19291,18 +19291,18 @@
       "alignment": 1024
     },
     "extent": [
-      5868,
+      6018,
       345
     ],
     "lineExtent": [
-      5868,
+      6018,
       345
     ],
     "lines": [
       {
         "position": 0,
         "size": 41,
-        "width": 5868,
+        "width": 6018,
         "height": 345,
         "topPos": 281,
         "lastLine": true,
@@ -19394,18 +19394,18 @@
       "alignment": 4
     },
     "extent": [
-      2896,
+      3138,
       188
     ],
     "lineExtent": [
-      2896,
+      3138,
       188
     ],
     "lines": [
       {
         "position": 0,
         "size": 41,
-        "width": 2896,
+        "width": 3138,
         "height": 188,
         "topPos": 152,
         "lastLine": true,
@@ -19619,7 +19619,7 @@
       {
         "position": 35,
         "size": 6,
-        "width": 590,
+        "width": 718,
         "height": 239,
         "topPos": 672,
         "lastLine": true,
@@ -27131,153 +27131,83 @@
       "alignment": 1024
     },
     "extent": [
-      750,
-      3220
+      771,
+      1610
     ],
     "lineExtent": [
-      750,
-      3220
+      771,
+      1610
     ],
     "lines": [
       {
         "position": 0,
-        "size": 5,
-        "width": 750,
+        "size": 9,
+        "width": 694,
         "height": 230,
         "topPos": 188,
         "lastLine": false,
         "lineHeight": 230.0,
-        "text": "يُعصر"
+        "text": "يُعصر زيت"
       },
       {
-        "position": 6,
-        "size": 3,
-        "width": 450,
+        "position": 10,
+        "size": 7,
+        "width": 483,
         "height": 230,
         "topPos": 418,
         "lastLine": false,
         "lineHeight": 230.0,
-        "text": "زيت"
-      },
-      {
-        "position": 10,
-        "size": 5,
-        "width": 750,
-        "height": 230,
-        "topPos": 648,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "الزيت"
-      },
-      {
-        "position": 15,
-        "size": 2,
-        "width": 300,
-        "height": 230,
-        "topPos": 878,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "ون"
+        "text": "الزيتون"
       },
       {
         "position": 18,
         "size": 5,
-        "width": 750,
+        "width": 303,
         "height": 230,
-        "topPos": 1108,
+        "topPos": 648,
         "lastLine": false,
         "lineHeight": 230.0,
         "text": "البكر"
       },
       {
         "position": 24,
-        "size": 5,
-        "width": 750,
+        "size": 13,
+        "width": 771,
+        "height": 230,
+        "topPos": 878,
+        "lastLine": false,
+        "lineHeight": 230.0,
+        "text": "الممتاز لدينا"
+      },
+      {
+        "position": 38,
+        "size": 10,
+        "width": 669,
+        "height": 230,
+        "topPos": 1108,
+        "lastLine": false,
+        "lineHeight": 230.0,
+        "text": "على البارد"
+      },
+      {
+        "position": 49,
+        "size": 8,
+        "width": 640,
         "height": 230,
         "topPos": 1338,
         "lastLine": false,
         "lineHeight": 230.0,
-        "text": "الممت"
-      },
-      {
-        "position": 29,
-        "size": 2,
-        "width": 300,
-        "height": 230,
-        "topPos": 1568,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "از"
-      },
-      {
-        "position": 32,
-        "size": 5,
-        "width": 750,
-        "height": 230,
-        "topPos": 1798,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "لدينا"
-      },
-      {
-        "position": 38,
-        "size": 3,
-        "width": 450,
-        "height": 230,
-        "topPos": 2028,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "على"
-      },
-      {
-        "position": 42,
-        "size": 5,
-        "width": 750,
-        "height": 230,
-        "topPos": 2258,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "البار"
-      },
-      {
-        "position": 47,
-        "size": 4,
-        "width": 506,
-        "height": 230,
-        "topPos": 2488,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "د من"
-      },
-      {
-        "position": 52,
-        "size": 5,
-        "width": 750,
-        "height": 230,
-        "topPos": 2718,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "زيتون"
+        "text": "من زيتون"
       },
       {
         "position": 58,
-        "size": 5,
-        "width": 750,
+        "size": 8,
+        "width": 465,
         "height": 230,
-        "topPos": 2948,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "أربيك"
-      },
-      {
-        "position": 63,
-        "size": 3,
-        "width": 450,
-        "height": 230,
-        "topPos": 3178,
+        "topPos": 1568,
         "lastLine": true,
         "lineHeight": 230.0,
-        "text": "ينا"
+        "text": "أربيكينا"
       }
     ]
   },
@@ -27354,113 +27284,43 @@
       "alignment": 4
     },
     "extent": [
-      1440,
-      2190
+      1465,
+      657
     ],
     "lineExtent": [
-      1440,
-      2190
+      1465,
+      657
     ],
     "lines": [
       {
         "position": 0,
-        "size": 5,
-        "width": 900,
+        "size": 23,
+        "width": 1465,
         "height": 219,
         "topPos": 181,
         "lastLine": false,
         "lineHeight": 219.0,
-        "text": "يُعصر"
+        "text": "يُعصر زيت الزيتون البكر"
       },
       {
-        "position": 6,
-        "size": 3,
-        "width": 540,
+        "position": 24,
+        "size": 24,
+        "width": 1312,
         "height": 219,
         "topPos": 400,
         "lastLine": false,
         "lineHeight": 219.0,
-        "text": "زيت"
-      },
-      {
-        "position": 10,
-        "size": 7,
-        "width": 1260,
-        "height": 219,
-        "topPos": 619,
-        "lastLine": false,
-        "lineHeight": 219.0,
-        "text": "الزيتون"
-      },
-      {
-        "position": 18,
-        "size": 5,
-        "width": 900,
-        "height": 219,
-        "topPos": 838,
-        "lastLine": false,
-        "lineHeight": 219.0,
-        "text": "البكر"
-      },
-      {
-        "position": 24,
-        "size": 7,
-        "width": 1260,
-        "height": 219,
-        "topPos": 1057,
-        "lastLine": false,
-        "lineHeight": 219.0,
-        "text": "الممتاز"
-      },
-      {
-        "position": 32,
-        "size": 5,
-        "width": 900,
-        "height": 219,
-        "topPos": 1276,
-        "lastLine": false,
-        "lineHeight": 219.0,
-        "text": "لدينا"
-      },
-      {
-        "position": 38,
-        "size": 3,
-        "width": 540,
-        "height": 219,
-        "topPos": 1495,
-        "lastLine": false,
-        "lineHeight": 219.0,
-        "text": "على"
-      },
-      {
-        "position": 42,
-        "size": 6,
-        "width": 1080,
-        "height": 219,
-        "topPos": 1714,
-        "lastLine": false,
-        "lineHeight": 219.0,
-        "text": "البارد"
+        "text": "الممتاز لدينا على البارد"
       },
       {
         "position": 49,
-        "size": 8,
-        "width": 1323,
+        "size": 17,
+        "width": 1028,
         "height": 219,
-        "topPos": 1933,
-        "lastLine": false,
-        "lineHeight": 219.0,
-        "text": "من زيتون"
-      },
-      {
-        "position": 58,
-        "size": 8,
-        "width": 1440,
-        "height": 219,
-        "topPos": 2152,
+        "topPos": 619,
         "lastLine": true,
         "lineHeight": 219.0,
-        "text": "أربيكينا"
+        "text": "من زيتون أربيكينا"
       }
     ]
   },
@@ -27678,18 +27538,18 @@
       "alignment": 4
     },
     "extent": [
-      1317,
-      2248
+      1276,
+      1405
     ],
     "lineExtent": [
-      1317,
-      2248
+      1276,
+      1405
     ],
     "lines": [
       {
         "position": 0,
         "size": 9,
-        "width": 1317,
+        "width": 888,
         "height": 281,
         "topPos": 228,
         "lastLine": false,
@@ -27698,70 +27558,40 @@
       },
       {
         "position": 10,
-        "size": 7,
-        "width": 1106,
+        "size": 13,
+        "width": 1003,
         "height": 281,
         "topPos": 509,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "الزيتون"
+        "text": "الزيتون البكر"
       },
       {
-        "position": 18,
-        "size": 5,
-        "width": 790,
+        "position": 24,
+        "size": 17,
+        "width": 1276,
         "height": 281,
         "topPos": 790,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "البكر"
+        "text": "الممتاز لدينا على"
       },
       {
-        "position": 24,
-        "size": 7,
-        "width": 1106,
+        "position": 42,
+        "size": 15,
+        "width": 1232,
         "height": 281,
         "topPos": 1071,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "الممتاز"
-      },
-      {
-        "position": 32,
-        "size": 9,
-        "width": 1317,
-        "height": 281,
-        "topPos": 1352,
-        "lastLine": false,
-        "lineHeight": 281.0,
-        "text": "لدينا على"
-      },
-      {
-        "position": 42,
-        "size": 9,
-        "width": 1317,
-        "height": 281,
-        "topPos": 1633,
-        "lastLine": false,
-        "lineHeight": 281.0,
-        "text": "البارد من"
-      },
-      {
-        "position": 52,
-        "size": 5,
-        "width": 790,
-        "height": 281,
-        "topPos": 1914,
-        "lastLine": false,
-        "lineHeight": 281.0,
-        "text": "زيتون"
+        "text": "البارد من زيتون"
       },
       {
         "position": 58,
         "size": 8,
-        "width": 1264,
+        "width": 553,
         "height": 281,
-        "topPos": 2195,
+        "topPos": 1352,
         "lastLine": true,
         "lineHeight": 281.0,
         "text": "أربيكينا"
@@ -27779,18 +27609,18 @@
       "alignment": 1024
     },
     "extent": [
-      17560,
+      6525,
       341
     ],
     "lineExtent": [
-      17560,
+      6525,
       341
     ],
     "lines": [
       {
         "position": 0,
         "size": 66,
-        "width": 17560,
+        "width": 6525,
         "height": 341,
         "topPos": 275,
         "lastLine": true,
@@ -27913,40 +27743,30 @@
       "alignment": 1024
     },
     "extent": [
-      770,
-      2808
+      771,
+      1638
     ],
     "lineExtent": [
-      770,
-      2808
+      771,
+      1638
     ],
     "lines": [
       {
         "position": 0,
-        "size": 5,
-        "width": 550,
+        "size": 9,
+        "width": 694,
         "height": 234,
         "topPos": 184,
         "lastLine": false,
         "lineHeight": 234.0,
-        "text": "يُعصر"
-      },
-      {
-        "position": 6,
-        "size": 3,
-        "width": 330,
-        "height": 234,
-        "topPos": 418,
-        "lastLine": false,
-        "lineHeight": 234.0,
-        "text": "زيت"
+        "text": "يُعصر زيت"
       },
       {
         "position": 10,
         "size": 7,
-        "width": 770,
+        "width": 483,
         "height": 234,
-        "topPos": 652,
+        "topPos": 418,
         "lastLine": false,
         "lineHeight": 234.0,
         "text": "الزيتون"
@@ -27954,92 +27774,52 @@
       {
         "position": 18,
         "size": 5,
-        "width": 550,
+        "width": 303,
         "height": 234,
-        "topPos": 886,
+        "topPos": 652,
         "lastLine": false,
         "lineHeight": 234.0,
         "text": "البكر"
       },
       {
         "position": 24,
-        "size": 7,
-        "width": 770,
+        "size": 13,
+        "width": 771,
+        "height": 234,
+        "topPos": 886,
+        "lastLine": false,
+        "lineHeight": 234.0,
+        "text": "الممتاز لدينا"
+      },
+      {
+        "position": 38,
+        "size": 10,
+        "width": 669,
         "height": 234,
         "topPos": 1120,
         "lastLine": false,
         "lineHeight": 234.0,
-        "text": "الممتاز"
+        "text": "على البارد"
       },
       {
-        "position": 32,
-        "size": 5,
-        "width": 550,
+        "position": 49,
+        "size": 8,
+        "width": 640,
         "height": 234,
         "topPos": 1354,
         "lastLine": false,
         "lineHeight": 234.0,
-        "text": "لدينا"
-      },
-      {
-        "position": 38,
-        "size": 3,
-        "width": 330,
-        "height": 234,
-        "topPos": 1588,
-        "lastLine": false,
-        "lineHeight": 234.0,
-        "text": "على"
-      },
-      {
-        "position": 42,
-        "size": 6,
-        "width": 660,
-        "height": 234,
-        "topPos": 1822,
-        "lastLine": false,
-        "lineHeight": 234.0,
-        "text": "البارد"
-      },
-      {
-        "position": 49,
-        "size": 2,
-        "width": 220,
-        "height": 234,
-        "topPos": 2056,
-        "lastLine": false,
-        "lineHeight": 234.0,
-        "text": "من"
-      },
-      {
-        "position": 52,
-        "size": 5,
-        "width": 550,
-        "height": 234,
-        "topPos": 2290,
-        "lastLine": false,
-        "lineHeight": 234.0,
-        "text": "زيتون"
+        "text": "من زيتون"
       },
       {
         "position": 58,
-        "size": 7,
-        "width": 770,
+        "size": 8,
+        "width": 465,
         "height": 234,
-        "topPos": 2524,
-        "lastLine": false,
-        "lineHeight": 234.0,
-        "text": "أربيكين"
-      },
-      {
-        "position": 65,
-        "size": 1,
-        "width": 110,
-        "height": 234,
-        "topPos": 2758,
+        "topPos": 1588,
         "lastLine": true,
         "lineHeight": 234.0,
-        "text": "ا"
+        "text": "أربيكينا"
       }
     ]
   },
@@ -28116,93 +27896,43 @@
       "alignment": 4
     },
     "extent": [
-      1491,
-      2304
+      1465,
+      864
     ],
     "lineExtent": [
-      1491,
-      2304
+      1465,
+      864
     ],
     "lines": [
       {
         "position": 0,
-        "size": 9,
-        "width": 1491,
+        "size": 23,
+        "width": 1465,
         "height": 288,
         "topPos": 248,
         "lastLine": false,
         "lineHeight": 288.0,
-        "text": "يُعصر زيت"
+        "text": "يُعصر زيت الزيتون البكر"
       },
       {
-        "position": 10,
-        "size": 7,
-        "width": 1260,
+        "position": 24,
+        "size": 24,
+        "width": 1312,
         "height": 288,
         "topPos": 536,
         "lastLine": false,
         "lineHeight": 288.0,
-        "text": "الزيتون"
+        "text": "الممتاز لدينا على البارد"
       },
       {
-        "position": 18,
-        "size": 5,
-        "width": 900,
+        "position": 49,
+        "size": 17,
+        "width": 1028,
         "height": 288,
         "topPos": 824,
-        "lastLine": false,
-        "lineHeight": 288.0,
-        "text": "البكر"
-      },
-      {
-        "position": 24,
-        "size": 7,
-        "width": 1260,
-        "height": 288,
-        "topPos": 1112,
-        "lastLine": false,
-        "lineHeight": 288.0,
-        "text": "الممتاز"
-      },
-      {
-        "position": 32,
-        "size": 9,
-        "width": 1491,
-        "height": 288,
-        "topPos": 1400,
-        "lastLine": false,
-        "lineHeight": 288.0,
-        "text": "لدينا على"
-      },
-      {
-        "position": 42,
-        "size": 9,
-        "width": 1491,
-        "height": 288,
-        "topPos": 1688,
-        "lastLine": false,
-        "lineHeight": 288.0,
-        "text": "البارد من"
-      },
-      {
-        "position": 52,
-        "size": 5,
-        "width": 900,
-        "height": 288,
-        "topPos": 1976,
-        "lastLine": false,
-        "lineHeight": 288.0,
-        "text": "زيتون"
-      },
-      {
-        "position": 58,
-        "size": 8,
-        "width": 1440,
-        "height": 288,
-        "topPos": 2264,
         "lastLine": true,
         "lineHeight": 288.0,
-        "text": "أربيكينا"
+        "text": "من زيتون أربيكينا"
       }
     ]
   },
@@ -28217,233 +27947,93 @@
       "alignment": 1024
     },
     "extent": [
-      660,
-      4840
+      763,
+      1760
     ],
     "lineExtent": [
-      660,
-      4840
+      763,
+      1760
     ],
     "lines": [
       {
         "position": 0,
-        "size": 3,
-        "width": 660,
+        "size": 9,
+        "width": 763,
         "height": 220,
         "topPos": 189,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "يُع"
+        "text": "يُعصر زيت"
       },
       {
-        "position": 3,
-        "size": 2,
-        "width": 440,
+        "position": 10,
+        "size": 7,
+        "width": 533,
         "height": 220,
         "topPos": 409,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "صر"
+        "text": "الزيتون"
       },
       {
-        "position": 6,
-        "size": 3,
-        "width": 660,
+        "position": 18,
+        "size": 5,
+        "width": 334,
         "height": 220,
         "topPos": 629,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "زيت"
+        "text": "البكر"
       },
       {
-        "position": 10,
-        "size": 3,
-        "width": 660,
+        "position": 24,
+        "size": 7,
+        "width": 489,
         "height": 220,
         "topPos": 849,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "الز"
+        "text": "الممتاز"
       },
       {
-        "position": 13,
-        "size": 3,
-        "width": 660,
+        "position": 32,
+        "size": 9,
+        "width": 653,
         "height": 220,
         "topPos": 1069,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "يتو"
+        "text": "لدينا على"
       },
       {
-        "position": 16,
-        "size": 1,
-        "width": 220,
+        "position": 42,
+        "size": 9,
+        "width": 653,
         "height": 220,
         "topPos": 1289,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "ن"
+        "text": "البارد من"
       },
       {
-        "position": 18,
-        "size": 3,
-        "width": 660,
+        "position": 52,
+        "size": 5,
+        "width": 433,
         "height": 220,
         "topPos": 1509,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "الب"
-      },
-      {
-        "position": 21,
-        "size": 2,
-        "width": 440,
-        "height": 220,
-        "topPos": 1729,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "كر"
-      },
-      {
-        "position": 24,
-        "size": 3,
-        "width": 660,
-        "height": 220,
-        "topPos": 1949,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "الم"
-      },
-      {
-        "position": 27,
-        "size": 3,
-        "width": 660,
-        "height": 220,
-        "topPos": 2169,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "متا"
-      },
-      {
-        "position": 30,
-        "size": 1,
-        "width": 220,
-        "height": 220,
-        "topPos": 2389,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "ز"
-      },
-      {
-        "position": 32,
-        "size": 3,
-        "width": 660,
-        "height": 220,
-        "topPos": 2609,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "لدي"
-      },
-      {
-        "position": 35,
-        "size": 2,
-        "width": 440,
-        "height": 220,
-        "topPos": 2829,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "نا"
-      },
-      {
-        "position": 38,
-        "size": 3,
-        "width": 660,
-        "height": 220,
-        "topPos": 3049,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "على"
-      },
-      {
-        "position": 42,
-        "size": 3,
-        "width": 660,
-        "height": 220,
-        "topPos": 3269,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "الب"
-      },
-      {
-        "position": 45,
-        "size": 3,
-        "width": 660,
-        "height": 220,
-        "topPos": 3489,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "ارد"
-      },
-      {
-        "position": 49,
-        "size": 2,
-        "width": 440,
-        "height": 220,
-        "topPos": 3709,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "من"
-      },
-      {
-        "position": 52,
-        "size": 3,
-        "width": 660,
-        "height": 220,
-        "topPos": 3929,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "زيت"
-      },
-      {
-        "position": 55,
-        "size": 2,
-        "width": 440,
-        "height": 220,
-        "topPos": 4149,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "ون"
+        "text": "زيتون"
       },
       {
         "position": 58,
-        "size": 3,
-        "width": 660,
+        "size": 8,
+        "width": 514,
         "height": 220,
-        "topPos": 4369,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "أرب"
-      },
-      {
-        "position": 61,
-        "size": 3,
-        "width": 660,
-        "height": 220,
-        "topPos": 4589,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "يكي"
-      },
-      {
-        "position": 64,
-        "size": 2,
-        "width": 440,
-        "height": 220,
-        "topPos": 4809,
+        "topPos": 1729,
         "lastLine": true,
         "lineHeight": 220.0,
-        "text": "نا"
+        "text": "أربيكينا"
       }
     ]
   },
@@ -28530,11 +28120,11 @@
       "alignment": 4
     },
     "extent": [
-      1446,
+      1458,
       1104
     ],
     "lineExtent": [
-      1446,
+      1458,
       1104
     ],
     "lines": [
@@ -28550,23 +28140,23 @@
       },
       {
         "position": 13,
-        "size": 7,
-        "width": 1260,
+        "size": 15,
+        "width": 1458,
         "height": 276,
         "topPos": 501,
         "lastLine": false,
         "lineHeight": 276.0,
-        "text": "العربية"
+        "text": "العربية 123 and"
       },
       {
-        "position": 21,
-        "size": 12,
-        "width": 1446,
+        "position": 29,
+        "size": 4,
+        "width": 508,
         "height": 276,
         "topPos": 777,
         "lastLine": false,
         "lineHeight": 276.0,
-        "text": "123 and back"
+        "text": "back"
       },
       {
         "position": 34,
@@ -28591,18 +28181,18 @@
       "alignment": 1024
     },
     "extent": [
-      6756,
+      5793,
       345
     ],
     "lineExtent": [
-      6756,
+      5793,
       345
     ],
     "lines": [
       {
         "position": 0,
         "size": 48,
-        "width": 6756,
+        "width": 5793,
         "height": 345,
         "topPos": 280,
         "lastLine": true,
@@ -28725,12 +28315,12 @@
       "alignment": 1024
     },
     "extent": [
-      774,
-      2128
+      769,
+      1862
     ],
     "lineExtent": [
-      774,
-      2128
+      769,
+      1862
     ],
     "lines": [
       {
@@ -28755,40 +28345,30 @@
       },
       {
         "position": 13,
-        "size": 6,
-        "width": 774,
+        "size": 7,
+        "width": 440,
         "height": 266,
         "topPos": 748,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "العربي"
+        "text": "العربية"
       },
       {
-        "position": 19,
-        "size": 5,
-        "width": 529,
+        "position": 21,
+        "size": 7,
+        "width": 758,
         "height": 266,
         "topPos": 1014,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "ة 123"
-      },
-      {
-        "position": 25,
-        "size": 3,
-        "width": 358,
-        "height": 266,
-        "topPos": 1280,
-        "lastLine": false,
-        "lineHeight": 266.0,
-        "text": "and"
+        "text": "123 and"
       },
       {
         "position": 29,
         "size": 4,
         "width": 438,
         "height": 266,
-        "topPos": 1546,
+        "topPos": 1280,
         "lastLine": false,
         "lineHeight": 266.0,
         "text": "back"
@@ -28798,7 +28378,7 @@
         "size": 8,
         "width": 769,
         "height": 266,
-        "topPos": 1812,
+        "topPos": 1546,
         "lastLine": false,
         "lineHeight": 266.0,
         "text": "(bracket"
@@ -28808,7 +28388,7 @@
         "size": 6,
         "width": 475,
         "height": 266,
-        "topPos": 2078,
+        "topPos": 1812,
         "lastLine": true,
         "lineHeight": 266.0,
         "text": "s) [x]"
@@ -28888,40 +28468,30 @@
       "alignment": 4
     },
     "extent": [
-      1260,
-      816
+      1491,
+      612
     ],
     "lineExtent": [
-      1260,
-      816
+      1491,
+      612
     ],
     "lines": [
       {
         "position": 0,
-        "size": 12,
-        "width": 1009,
+        "size": 21,
+        "width": 1491,
         "height": 204,
         "topPos": 165,
         "lastLine": false,
         "lineHeight": 204.0,
-        "text": "English then"
-      },
-      {
-        "position": 13,
-        "size": 7,
-        "width": 1260,
-        "height": 204,
-        "topPos": 369,
-        "lastLine": false,
-        "lineHeight": 204.0,
-        "text": "العربية"
+        "text": "English then العربية "
       },
       {
         "position": 21,
         "size": 12,
         "width": 1056,
         "height": 204,
-        "topPos": 573,
+        "topPos": 369,
         "lastLine": false,
         "lineHeight": 204.0,
         "text": "123 and back"
@@ -28931,7 +28501,7 @@
         "size": 14,
         "width": 1094,
         "height": 204,
-        "topPos": 777,
+        "topPos": 573,
         "lastLine": true,
         "lineHeight": 204.0,
         "text": "(brackets) [x]"
@@ -28949,11 +28519,11 @@
       "alignment": 1024
     },
     "extent": [
-      792,
+      788,
       3720
     ],
     "lineExtent": [
-      792,
+      788,
       3720
     ],
     "lines": [
@@ -28979,23 +28549,23 @@
       },
       {
         "position": 13,
-        "size": 6,
-        "width": 792,
+        "size": 7,
+        "width": 485,
         "height": 465,
         "topPos": 1232,
         "lastLine": false,
         "lineHeight": 465.0,
-        "text": "العربي"
+        "text": "العربية"
       },
       {
-        "position": 19,
-        "size": 5,
-        "width": 564,
+        "position": 21,
+        "size": 3,
+        "width": 375,
         "height": 465,
         "topPos": 1697,
         "lastLine": false,
         "lineHeight": 465.0,
-        "text": "ة 123"
+        "text": "123"
       },
       {
         "position": 25,
@@ -29122,11 +28692,11 @@
       "alignment": 4
     },
     "extent": [
-      1452,
+      1320,
       1686
     ],
     "lineExtent": [
-      1452,
+      1320,
       1686
     ],
     "lines": [
@@ -29142,33 +28712,33 @@
       },
       {
         "position": 8,
-        "size": 4,
-        "width": 528,
+        "size": 13,
+        "width": 1247,
         "height": 281,
         "topPos": 502,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "then"
+        "text": "then العربية "
       },
       {
-        "position": 13,
-        "size": 11,
-        "width": 1452,
+        "position": 21,
+        "size": 7,
+        "width": 924,
         "height": 281,
         "topPos": 783,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "العربية 123"
+        "text": "123 and"
       },
       {
-        "position": 25,
-        "size": 8,
-        "width": 1056,
+        "position": 29,
+        "size": 4,
+        "width": 528,
         "height": 281,
         "topPos": 1064,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "and back"
+        "text": "back"
       },
       {
         "position": 34,
@@ -29203,18 +28773,18 @@
       "alignment": 1024
     },
     "extent": [
-      6906,
+      6063,
       360
     ],
     "lineExtent": [
-      6906,
+      6063,
       360
     ],
     "lines": [
       {
         "position": 0,
         "size": 48,
-        "width": 6906,
+        "width": 6063,
         "height": 360,
         "topPos": 298,
         "lastLine": true,
@@ -29306,18 +28876,18 @@
       "alignment": 4
     },
     "extent": [
-      4400,
+      3590,
       160
     ],
     "lineExtent": [
-      4400,
+      3590,
       160
     ],
     "lines": [
       {
         "position": 0,
         "size": 48,
-        "width": 4400,
+        "width": 3590,
         "height": 160,
         "topPos": 137,
         "lastLine": true,
@@ -29338,11 +28908,11 @@
     },
     "extent": [
       776,
-      2128
+      1862
     ],
     "lineExtent": [
       776,
-      2128
+      1862
     ],
     "lines": [
       {
@@ -29367,40 +28937,30 @@
       },
       {
         "position": 13,
-        "size": 6,
-        "width": 774,
+        "size": 7,
+        "width": 440,
         "height": 266,
         "topPos": 748,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "العربي"
+        "text": "العربية"
       },
       {
-        "position": 19,
-        "size": 5,
-        "width": 529,
+        "position": 21,
+        "size": 7,
+        "width": 753,
         "height": 266,
         "topPos": 1014,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "ة 123"
-      },
-      {
-        "position": 25,
-        "size": 3,
-        "width": 353,
-        "height": 266,
-        "topPos": 1280,
-        "lastLine": false,
-        "lineHeight": 266.0,
-        "text": "and"
+        "text": "123 and"
       },
       {
         "position": 29,
         "size": 4,
         "width": 437,
         "height": 266,
-        "topPos": 1546,
+        "topPos": 1280,
         "lastLine": false,
         "lineHeight": 266.0,
         "text": "back"
@@ -29410,7 +28970,7 @@
         "size": 8,
         "width": 776,
         "height": 266,
-        "topPos": 1812,
+        "topPos": 1546,
         "lastLine": false,
         "lineHeight": 266.0,
         "text": "(bracket"
@@ -29420,7 +28980,7 @@
         "size": 6,
         "width": 476,
         "height": 266,
-        "topPos": 2078,
+        "topPos": 1812,
         "lastLine": true,
         "lineHeight": 266.0,
         "text": "s) [x]"
@@ -30450,18 +30010,18 @@
       "alignment": 4
     },
     "extent": [
-      6144,
+      3634,
       181
     ],
     "lineExtent": [
-      6144,
+      3634,
       181
     ],
     "lines": [
       {
         "position": 0,
         "size": 64,
-        "width": 6144,
+        "width": 3634,
         "height": 181,
         "topPos": 133,
         "lastLine": true,
@@ -30481,183 +30041,103 @@
       "alignment": 1024
     },
     "extent": [
-      800,
-      4131
+      728,
+      2187
     ],
     "lineExtent": [
-      800,
-      4131
+      728,
+      2187
     ],
     "lines": [
       {
         "position": 0,
-        "size": 4,
-        "width": 800,
+        "size": 5,
+        "width": 501,
         "height": 243,
         "topPos": 201,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "हमार"
+        "text": "हमारा"
       },
       {
-        "position": 3,
-        "size": 2,
-        "width": 200,
+        "position": 6,
+        "size": 9,
+        "width": 513,
         "height": 243,
         "topPos": 444,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "रा"
+        "text": "एक्स्ट्रा"
       },
       {
-        "position": 6,
-        "size": 4,
-        "width": 800,
+        "position": 16,
+        "size": 6,
+        "width": 488,
         "height": 243,
         "topPos": 687,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "एक्स"
+        "text": "वर्जिन"
       },
       {
-        "position": 9,
-        "size": 5,
-        "width": 800,
+        "position": 23,
+        "size": 8,
+        "width": 728,
         "height": 243,
         "topPos": 930,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "स्ट्र"
-      },
-      {
-        "position": 13,
-        "size": 2,
-        "width": 200,
-        "height": 243,
-        "topPos": 1173,
-        "lastLine": false,
-        "lineHeight": 243.0,
-        "text": "रा"
-      },
-      {
-        "position": 16,
-        "size": 4,
-        "width": 800,
-        "height": 243,
-        "topPos": 1416,
-        "lastLine": false,
-        "lineHeight": 243.0,
-        "text": "वर्ज"
-      },
-      {
-        "position": 19,
-        "size": 3,
-        "width": 400,
-        "height": 243,
-        "topPos": 1659,
-        "lastLine": false,
-        "lineHeight": 243.0,
-        "text": "जिन"
-      },
-      {
-        "position": 23,
-        "size": 4,
-        "width": 800,
-        "height": 243,
-        "topPos": 1902,
-        "lastLine": false,
-        "lineHeight": 243.0,
-        "text": "जैतू"
-      },
-      {
-        "position": 27,
-        "size": 4,
-        "width": 668,
-        "height": 243,
-        "topPos": 2145,
-        "lastLine": false,
-        "lineHeight": 243.0,
-        "text": "न का"
+        "text": "जैतून का"
       },
       {
         "position": 32,
         "size": 3,
-        "width": 600,
+        "width": 284,
         "height": 243,
-        "topPos": 2388,
+        "topPos": 1173,
         "lastLine": false,
         "lineHeight": 243.0,
         "text": "तेल"
       },
       {
         "position": 36,
-        "size": 4,
-        "width": 800,
+        "size": 7,
+        "width": 652,
         "height": 243,
-        "topPos": 2631,
+        "topPos": 1416,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "अक्ट"
-      },
-      {
-        "position": 39,
-        "size": 4,
-        "width": 600,
-        "height": 243,
-        "topPos": 2874,
-        "lastLine": false,
-        "lineHeight": 243.0,
-        "text": "टूबर"
+        "text": "अक्टूबर"
       },
       {
         "position": 44,
-        "size": 3,
-        "width": 600,
+        "size": 9,
+        "width": 539,
         "height": 243,
-        "topPos": 3117,
+        "topPos": 1659,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "में"
+        "text": "में तोड़े"
       },
       {
-        "position": 48,
-        "size": 3,
-        "width": 800,
+        "position": 54,
+        "size": 2,
+        "width": 261,
         "height": 243,
-        "topPos": 3360,
+        "topPos": 1902,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "तोड"
-      },
-      {
-        "position": 50,
-        "size": 6,
-        "width": 668,
-        "height": 243,
-        "topPos": 3603,
-        "lastLine": false,
-        "lineHeight": 243.0,
-        "text": "ड़े गए"
+        "text": "गए"
       },
       {
         "position": 57,
-        "size": 4,
-        "width": 800,
+        "size": 7,
+        "width": 492,
         "height": 243,
-        "topPos": 3846,
-        "lastLine": false,
-        "lineHeight": 243.0,
-        "text": "जैतू"
-      },
-      {
-        "position": 61,
-        "size": 3,
-        "width": 600,
-        "height": 243,
-        "topPos": 4089,
+        "topPos": 2145,
         "lastLine": true,
         "lineHeight": 243.0,
-        "text": "नों"
+        "text": "जैतूनों"
       }
     ]
   },
@@ -30734,53 +30214,43 @@
       "alignment": 4
     },
     "extent": [
-      1356,
-      880
+      1491,
+      660
     ],
     "lineExtent": [
-      1356,
-      880
+      1491,
+      660
     ],
     "lines": [
       {
         "position": 0,
-        "size": 15,
-        "width": 1315,
+        "size": 22,
+        "width": 1321,
         "height": 220,
         "topPos": 171,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "हमारा एक्स्ट्रा"
+        "text": "हमारा एक्स्ट्रा वर्जिन"
       },
       {
-        "position": 16,
-        "size": 15,
-        "width": 1265,
+        "position": 23,
+        "size": 20,
+        "width": 1491,
         "height": 220,
         "topPos": 391,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "वर्जिन जैतून का"
+        "text": "जैतून का तेल अक्टूबर"
       },
       {
-        "position": 32,
-        "size": 15,
-        "width": 1265,
+        "position": 44,
+        "size": 20,
+        "width": 1170,
         "height": 220,
         "topPos": 611,
-        "lastLine": false,
-        "lineHeight": 220.0,
-        "text": "तेल अक्टूबर में"
-      },
-      {
-        "position": 48,
-        "size": 16,
-        "width": 1356,
-        "height": 220,
-        "topPos": 831,
         "lastLine": true,
         "lineHeight": 220.0,
-        "text": "तोड़े गए जैतूनों"
+        "text": "में तोड़े गए जैतूनों"
       }
     ]
   },
@@ -30795,18 +30265,18 @@
       "alignment": 1024
     },
     "extent": [
-      774,
-      3354
+      717,
+      2322
     ],
     "lineExtent": [
-      774,
-      3354
+      717,
+      2322
     ],
     "lines": [
       {
         "position": 0,
         "size": 5,
-        "width": 725,
+        "width": 550,
         "height": 258,
         "topPos": 209,
         "lastLine": false,
@@ -30815,50 +30285,30 @@
       },
       {
         "position": 6,
-        "size": 5,
-        "width": 725,
+        "size": 9,
+        "width": 565,
         "height": 258,
         "topPos": 467,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "एक्स्"
+        "text": "एक्स्ट्रा"
       },
       {
-        "position": 11,
-        "size": 4,
-        "width": 580,
+        "position": 16,
+        "size": 6,
+        "width": 537,
         "height": 258,
         "topPos": 725,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "ट्रा"
-      },
-      {
-        "position": 16,
-        "size": 5,
-        "width": 725,
-        "height": 258,
-        "topPos": 983,
-        "lastLine": false,
-        "lineHeight": 258.0,
-        "text": "वर्जि"
-      },
-      {
-        "position": 21,
-        "size": 1,
-        "width": 145,
-        "height": 258,
-        "topPos": 1241,
-        "lastLine": false,
-        "lineHeight": 258.0,
-        "text": "न"
+        "text": "वर्जिन"
       },
       {
         "position": 23,
         "size": 5,
-        "width": 725,
+        "width": 473,
         "height": 258,
-        "topPos": 1499,
+        "topPos": 983,
         "lastLine": false,
         "lineHeight": 258.0,
         "text": "जैतून"
@@ -30866,72 +30316,52 @@
       {
         "position": 29,
         "size": 6,
-        "width": 774,
+        "width": 640,
         "height": 258,
-        "topPos": 1757,
+        "topPos": 1241,
         "lastLine": false,
         "lineHeight": 258.0,
         "text": "का तेल"
       },
       {
         "position": 36,
-        "size": 5,
-        "width": 725,
+        "size": 7,
+        "width": 717,
         "height": 258,
-        "topPos": 2015,
+        "topPos": 1499,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "अक्टू"
+        "text": "अक्टूबर"
       },
       {
-        "position": 41,
-        "size": 6,
-        "width": 774,
+        "position": 44,
+        "size": 9,
+        "width": 593,
         "height": 258,
-        "topPos": 2273,
+        "topPos": 1757,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "बर में"
-      },
-      {
-        "position": 48,
-        "size": 5,
-        "width": 725,
-        "height": 258,
-        "topPos": 2531,
-        "lastLine": false,
-        "lineHeight": 258.0,
-        "text": "तोड़े"
+        "text": "में तोड़े"
       },
       {
         "position": 54,
         "size": 2,
-        "width": 290,
+        "width": 288,
         "height": 258,
-        "topPos": 2789,
+        "topPos": 2015,
         "lastLine": false,
         "lineHeight": 258.0,
         "text": "गए"
       },
       {
         "position": 57,
-        "size": 5,
-        "width": 725,
+        "size": 7,
+        "width": 541,
         "height": 258,
-        "topPos": 3047,
-        "lastLine": false,
-        "lineHeight": 258.0,
-        "text": "जैतून"
-      },
-      {
-        "position": 61,
-        "size": 3,
-        "width": 290,
-        "height": 258,
-        "topPos": 3305,
+        "topPos": 2273,
         "lastLine": true,
         "lineHeight": 258.0,
-        "text": "नों"
+        "text": "जैतूनों"
       }
     ]
   },
@@ -31018,40 +30448,50 @@
       "alignment": 4
     },
     "extent": [
-      1392,
-      843
+      1403,
+      1124
     ],
     "lineExtent": [
-      1392,
-      843
+      1403,
+      1124
     ],
     "lines": [
       {
         "position": 0,
-        "size": 22,
-        "width": 1276,
+        "size": 15,
+        "width": 1167,
         "height": 281,
         "topPos": 228,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "हमारा एक्स्ट्रा वर्जिन"
+        "text": "हमारा एक्स्ट्रा"
       },
       {
-        "position": 23,
-        "size": 24,
-        "width": 1392,
+        "position": 16,
+        "size": 15,
+        "width": 1403,
         "height": 281,
         "topPos": 509,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "जैतून का तेल अक्टूबर में"
+        "text": "वर्जिन जैतून का"
+      },
+      {
+        "position": 32,
+        "size": 15,
+        "width": 1345,
+        "height": 281,
+        "topPos": 790,
+        "lastLine": false,
+        "lineHeight": 281.0,
+        "text": "तेल अक्टूबर में"
       },
       {
         "position": 48,
         "size": 16,
-        "width": 928,
+        "width": 1335,
         "height": 281,
-        "topPos": 790,
+        "topPos": 1071,
         "lastLine": true,
         "lineHeight": 281.0,
         "text": "तोड़े गए जैतूनों"
@@ -31069,18 +30509,18 @@
       "alignment": 1024
     },
     "extent": [
-      12980,
+      7349,
       345
     ],
     "lineExtent": [
-      12980,
+      7349,
       345
     ],
     "lines": [
       {
         "position": 0,
         "size": 64,
-        "width": 12980,
+        "width": 7349,
         "height": 345,
         "topPos": 281,
         "lastLine": true,
@@ -31172,18 +30612,18 @@
       "alignment": 4
     },
     "extent": [
-      2496,
+      3634,
       188
     ],
     "lineExtent": [
-      2496,
+      3634,
       188
     ],
     "lines": [
       {
         "position": 0,
         "size": 64,
-        "width": 2496,
+        "width": 3634,
         "height": 188,
         "topPos": 152,
         "lastLine": true,
@@ -31203,183 +30643,103 @@
       "alignment": 1024
     },
     "extent": [
-      800,
-      5440
+      728,
+      2880
     ],
     "lineExtent": [
-      800,
-      5440
+      728,
+      2880
     ],
     "lines": [
       {
         "position": 0,
-        "size": 4,
-        "width": 800,
+        "size": 5,
+        "width": 501,
         "height": 320,
         "topPos": 276,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "हमार"
+        "text": "हमारा"
       },
       {
-        "position": 3,
-        "size": 2,
-        "width": 200,
+        "position": 6,
+        "size": 9,
+        "width": 513,
         "height": 320,
         "topPos": 596,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "रा"
+        "text": "एक्स्ट्रा"
       },
       {
-        "position": 6,
-        "size": 4,
-        "width": 800,
+        "position": 16,
+        "size": 6,
+        "width": 488,
         "height": 320,
         "topPos": 916,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "एक्स"
+        "text": "वर्जिन"
       },
       {
-        "position": 9,
-        "size": 5,
-        "width": 800,
+        "position": 23,
+        "size": 8,
+        "width": 728,
         "height": 320,
         "topPos": 1236,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "स्ट्र"
-      },
-      {
-        "position": 13,
-        "size": 2,
-        "width": 200,
-        "height": 320,
-        "topPos": 1556,
-        "lastLine": false,
-        "lineHeight": 320.0,
-        "text": "रा"
-      },
-      {
-        "position": 16,
-        "size": 4,
-        "width": 800,
-        "height": 320,
-        "topPos": 1876,
-        "lastLine": false,
-        "lineHeight": 320.0,
-        "text": "वर्ज"
-      },
-      {
-        "position": 19,
-        "size": 3,
-        "width": 400,
-        "height": 320,
-        "topPos": 2196,
-        "lastLine": false,
-        "lineHeight": 320.0,
-        "text": "जिन"
-      },
-      {
-        "position": 23,
-        "size": 4,
-        "width": 800,
-        "height": 320,
-        "topPos": 2516,
-        "lastLine": false,
-        "lineHeight": 320.0,
-        "text": "जैतू"
-      },
-      {
-        "position": 27,
-        "size": 4,
-        "width": 657,
-        "height": 320,
-        "topPos": 2836,
-        "lastLine": false,
-        "lineHeight": 320.0,
-        "text": "न का"
+        "text": "जैतून का"
       },
       {
         "position": 32,
         "size": 3,
-        "width": 600,
+        "width": 284,
         "height": 320,
-        "topPos": 3156,
+        "topPos": 1556,
         "lastLine": false,
         "lineHeight": 320.0,
         "text": "तेल"
       },
       {
         "position": 36,
-        "size": 4,
-        "width": 800,
+        "size": 7,
+        "width": 652,
         "height": 320,
-        "topPos": 3476,
+        "topPos": 1876,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "अक्ट"
-      },
-      {
-        "position": 39,
-        "size": 4,
-        "width": 600,
-        "height": 320,
-        "topPos": 3796,
-        "lastLine": false,
-        "lineHeight": 320.0,
-        "text": "टूबर"
+        "text": "अक्टूबर"
       },
       {
         "position": 44,
-        "size": 3,
-        "width": 600,
+        "size": 9,
+        "width": 539,
         "height": 320,
-        "topPos": 4116,
+        "topPos": 2196,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "में"
+        "text": "में तोड़े"
       },
       {
-        "position": 48,
-        "size": 3,
-        "width": 800,
+        "position": 54,
+        "size": 2,
+        "width": 261,
         "height": 320,
-        "topPos": 4436,
+        "topPos": 2516,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "तोड"
-      },
-      {
-        "position": 50,
-        "size": 6,
-        "width": 657,
-        "height": 320,
-        "topPos": 4756,
-        "lastLine": false,
-        "lineHeight": 320.0,
-        "text": "ड़े गए"
+        "text": "गए"
       },
       {
         "position": 57,
-        "size": 4,
-        "width": 800,
+        "size": 7,
+        "width": 492,
         "height": 320,
-        "topPos": 5076,
-        "lastLine": false,
-        "lineHeight": 320.0,
-        "text": "जैतू"
-      },
-      {
-        "position": 61,
-        "size": 3,
-        "width": 600,
-        "height": 320,
-        "topPos": 5396,
+        "topPos": 2836,
         "lastLine": true,
         "lineHeight": 320.0,
-        "text": "नों"
+        "text": "जैतूनों"
       }
     ]
   },
@@ -31456,73 +30816,43 @@
       "alignment": 4
     },
     "extent": [
-      1490,
-      1434
+      1491,
+      717
     ],
     "lineExtent": [
-      1490,
-      1434
+      1491,
+      717
     ],
     "lines": [
       {
         "position": 0,
-        "size": 5,
-        "width": 580,
+        "size": 22,
+        "width": 1321,
         "height": 239,
         "topPos": 194,
         "lastLine": false,
         "lineHeight": 239.0,
-        "text": "हमारा"
+        "text": "हमारा एक्स्ट्रा वर्जिन"
       },
       {
-        "position": 6,
-        "size": 9,
-        "width": 1044,
+        "position": 23,
+        "size": 20,
+        "width": 1491,
         "height": 239,
         "topPos": 433,
         "lastLine": false,
         "lineHeight": 239.0,
-        "text": "एक्स्ट्रा"
-      },
-      {
-        "position": 16,
-        "size": 12,
-        "width": 1325,
-        "height": 239,
-        "topPos": 672,
-        "lastLine": false,
-        "lineHeight": 239.0,
-        "text": "वर्जिन जैतून"
-      },
-      {
-        "position": 29,
-        "size": 14,
-        "width": 1490,
-        "height": 239,
-        "topPos": 911,
-        "lastLine": false,
-        "lineHeight": 239.0,
-        "text": "का तेल अक्टूबर"
+        "text": "जैतून का तेल अक्टूबर"
       },
       {
         "position": 44,
-        "size": 12,
-        "width": 1258,
+        "size": 20,
+        "width": 1170,
         "height": 239,
-        "topPos": 1150,
-        "lastLine": false,
-        "lineHeight": 239.0,
-        "text": "में तोड़े गए"
-      },
-      {
-        "position": 57,
-        "size": 7,
-        "width": 812,
-        "height": 239,
-        "topPos": 1389,
+        "topPos": 672,
         "lastLine": true,
         "lineHeight": 239.0,
-        "text": "जैतूनों"
+        "text": "में तोड़े गए जैतूनों"
       }
     ]
   },
@@ -31537,163 +30867,93 @@
       "alignment": 1024
     },
     "extent": [
-      660,
-      3795
+      798,
+      2024
     ],
     "lineExtent": [
-      660,
-      3795
+      798,
+      2024
     ],
     "lines": [
       {
         "position": 0,
-        "size": 3,
-        "width": 660,
+        "size": 8,
+        "width": 798,
         "height": 253,
         "topPos": 206,
         "lastLine": false,
         "lineHeight": 253.0,
-        "text": "น้ำ"
+        "text": "น้ำมันมะ"
       },
       {
-        "position": 3,
-        "size": 4,
-        "width": 660,
+        "position": 8,
+        "size": 6,
+        "width": 792,
         "height": 253,
         "topPos": 459,
         "lastLine": false,
         "lineHeight": 253.0,
-        "text": "มันม"
+        "text": "กอกของ"
       },
       {
-        "position": 7,
-        "size": 4,
-        "width": 660,
+        "position": 14,
+        "size": 8,
+        "width": 775,
         "height": 253,
         "topPos": 712,
         "lastLine": false,
         "lineHeight": 253.0,
-        "text": "ะกอก"
+        "text": "เราสกัดเ"
       },
       {
-        "position": 11,
-        "size": 4,
-        "width": 660,
+        "position": 22,
+        "size": 6,
+        "width": 666,
         "height": 253,
         "topPos": 965,
         "lastLine": false,
         "lineHeight": 253.0,
-        "text": "ของเ"
+        "text": "ย็นจาก"
       },
       {
-        "position": 15,
-        "size": 4,
-        "width": 660,
+        "position": 28,
+        "size": 8,
+        "width": 784,
         "height": 253,
         "topPos": 1218,
         "lastLine": false,
         "lineHeight": 253.0,
-        "text": "ราสก"
+        "text": "มะกอกที่"
       },
       {
-        "position": 18,
-        "size": 5,
-        "width": 660,
+        "position": 36,
+        "size": 10,
+        "width": 791,
         "height": 253,
         "topPos": 1471,
         "lastLine": false,
         "lineHeight": 253.0,
-        "text": "กัดเย"
+        "text": "เก็บเกี่ยว"
       },
       {
-        "position": 22,
-        "size": 5,
-        "width": 660,
+        "position": 46,
+        "size": 7,
+        "width": 754,
         "height": 253,
         "topPos": 1724,
         "lastLine": false,
         "lineHeight": 253.0,
-        "text": "ย็นจา"
+        "text": "ในเดือน"
       },
       {
-        "position": 27,
-        "size": 4,
-        "width": 660,
+        "position": 53,
+        "size": 6,
+        "width": 679,
         "height": 253,
         "topPos": 1977,
-        "lastLine": false,
-        "lineHeight": 253.0,
-        "text": "กมะก"
-      },
-      {
-        "position": 31,
-        "size": 3,
-        "width": 660,
-        "height": 253,
-        "topPos": 2230,
-        "lastLine": false,
-        "lineHeight": 253.0,
-        "text": "อกท"
-      },
-      {
-        "position": 33,
-        "size": 6,
-        "width": 660,
-        "height": 253,
-        "topPos": 2483,
-        "lastLine": false,
-        "lineHeight": 253.0,
-        "text": "ที่เก็"
-      },
-      {
-        "position": 39,
-        "size": 3,
-        "width": 660,
-        "height": 253,
-        "topPos": 2736,
-        "lastLine": false,
-        "lineHeight": 253.0,
-        "text": "บเก"
-      },
-      {
-        "position": 41,
-        "size": 6,
-        "width": 660,
-        "height": 253,
-        "topPos": 2989,
-        "lastLine": false,
-        "lineHeight": 253.0,
-        "text": "กี่ยวใ"
-      },
-      {
-        "position": 47,
-        "size": 4,
-        "width": 660,
-        "height": 253,
-        "topPos": 3242,
-        "lastLine": false,
-        "lineHeight": 253.0,
-        "text": "นเดื"
-      },
-      {
-        "position": 51,
-        "size": 4,
-        "width": 660,
-        "height": 253,
-        "topPos": 3495,
-        "lastLine": false,
-        "lineHeight": 253.0,
-        "text": "อนตุ"
-      },
-      {
-        "position": 55,
-        "size": 4,
-        "width": 660,
-        "height": 253,
-        "topPos": 3748,
         "lastLine": true,
         "lineHeight": 253.0,
-        "text": "ลาคม"
+        "text": "ตุลาคม"
       }
     ]
   },
@@ -31780,113 +31040,53 @@
       "alignment": 4
     },
     "extent": [
-      1440,
-      2920
+      1472,
+      1168
     ],
     "lineExtent": [
-      1440,
-      2920
+      1472,
+      1168
     ],
     "lines": [
       {
         "position": 0,
-        "size": 5,
-        "width": 1440,
+        "size": 13,
+        "width": 1420,
         "height": 292,
         "topPos": 241,
         "lastLine": false,
         "lineHeight": 292.0,
-        "text": "น้ำมั"
+        "text": "น้ำมันมะกอกขอ"
       },
       {
-        "position": 5,
-        "size": 6,
-        "width": 1440,
+        "position": 13,
+        "size": 15,
+        "width": 1472,
         "height": 292,
         "topPos": 533,
         "lastLine": false,
         "lineHeight": 292.0,
-        "text": "นมะกอก"
+        "text": "งเราสกัดเย็นจาก"
       },
       {
-        "position": 11,
-        "size": 6,
-        "width": 1440,
+        "position": 28,
+        "size": 17,
+        "width": 1429,
         "height": 292,
         "topPos": 825,
         "lastLine": false,
         "lineHeight": 292.0,
-        "text": "ของเรา"
+        "text": "มะกอกที่เก็บเกี่ย"
       },
       {
-        "position": 17,
-        "size": 6,
-        "width": 1440,
+        "position": 45,
+        "size": 14,
+        "width": 1465,
         "height": 292,
         "topPos": 1117,
-        "lastLine": false,
-        "lineHeight": 292.0,
-        "text": "สกัดเย"
-      },
-      {
-        "position": 22,
-        "size": 7,
-        "width": 1440,
-        "height": 292,
-        "topPos": 1409,
-        "lastLine": false,
-        "lineHeight": 292.0,
-        "text": "ย็นจากม"
-      },
-      {
-        "position": 29,
-        "size": 5,
-        "width": 1440,
-        "height": 292,
-        "topPos": 1701,
-        "lastLine": false,
-        "lineHeight": 292.0,
-        "text": "ะกอกท"
-      },
-      {
-        "position": 33,
-        "size": 8,
-        "width": 1440,
-        "height": 292,
-        "topPos": 1993,
-        "lastLine": false,
-        "lineHeight": 292.0,
-        "text": "ที่เก็บเ"
-      },
-      {
-        "position": 41,
-        "size": 6,
-        "width": 1440,
-        "height": 292,
-        "topPos": 2285,
-        "lastLine": false,
-        "lineHeight": 292.0,
-        "text": "กี่ยวใ"
-      },
-      {
-        "position": 47,
-        "size": 6,
-        "width": 1440,
-        "height": 292,
-        "topPos": 2577,
-        "lastLine": false,
-        "lineHeight": 292.0,
-        "text": "นเดือน"
-      },
-      {
-        "position": 53,
-        "size": 6,
-        "width": 1440,
-        "height": 292,
-        "topPos": 2869,
         "lastLine": true,
         "lineHeight": 292.0,
-        "text": "ตุลาคม"
+        "text": "วในเดือนตุลาคม"
       }
     ]
   },
@@ -32014,18 +31214,18 @@
       "alignment": 4
     },
     "extent": [
-      6300,
+      3860,
       188
     ],
     "lineExtent": [
-      6300,
+      3860,
       188
     ],
     "lines": [
       {
         "position": 0,
         "size": 59,
-        "width": 6300,
+        "width": 3860,
         "height": 188,
         "topPos": 152,
         "lastLine": true,
@@ -32045,163 +31245,93 @@
       "alignment": 1024
     },
     "extent": [
-      800,
-      3405
+      777,
+      1816
     ],
     "lineExtent": [
-      800,
-      3405
+      777,
+      1816
     ],
     "lines": [
       {
         "position": 0,
-        "size": 3,
-        "width": 800,
+        "size": 8,
+        "width": 726,
         "height": 227,
         "topPos": 183,
         "lastLine": false,
         "lineHeight": 227.0,
-        "text": "น้ำ"
+        "text": "น้ำมันมะ"
       },
       {
-        "position": 3,
-        "size": 4,
-        "width": 800,
+        "position": 8,
+        "size": 7,
+        "width": 777,
         "height": 227,
         "topPos": 410,
         "lastLine": false,
         "lineHeight": 227.0,
-        "text": "มันม"
+        "text": "กอกของเ"
       },
       {
-        "position": 7,
-        "size": 4,
-        "width": 800,
+        "position": 15,
+        "size": 9,
+        "width": 767,
         "height": 227,
         "topPos": 637,
         "lastLine": false,
         "lineHeight": 227.0,
-        "text": "ะกอก"
+        "text": "ราสกัดเย็"
       },
       {
-        "position": 11,
-        "size": 4,
-        "width": 800,
+        "position": 24,
+        "size": 6,
+        "width": 694,
         "height": 227,
         "topPos": 864,
         "lastLine": false,
         "lineHeight": 227.0,
-        "text": "ของเ"
+        "text": "นจากมะ"
       },
       {
-        "position": 15,
-        "size": 4,
-        "width": 800,
+        "position": 30,
+        "size": 9,
+        "width": 692,
         "height": 227,
         "topPos": 1091,
         "lastLine": false,
         "lineHeight": 227.0,
-        "text": "ราสก"
+        "text": "กอกที่เก็"
       },
       {
-        "position": 18,
-        "size": 5,
-        "width": 800,
+        "position": 39,
+        "size": 9,
+        "width": 772,
         "height": 227,
         "topPos": 1318,
         "lastLine": false,
         "lineHeight": 227.0,
-        "text": "กัดเย"
+        "text": "บเกี่ยวใน"
       },
       {
-        "position": 22,
-        "size": 5,
-        "width": 800,
+        "position": 48,
+        "size": 8,
+        "width": 699,
         "height": 227,
         "topPos": 1545,
         "lastLine": false,
         "lineHeight": 227.0,
-        "text": "ย็นจา"
+        "text": "เดือนตุล"
       },
       {
-        "position": 27,
-        "size": 4,
-        "width": 800,
+        "position": 56,
+        "size": 3,
+        "width": 365,
         "height": 227,
         "topPos": 1772,
-        "lastLine": false,
-        "lineHeight": 227.0,
-        "text": "กมะก"
-      },
-      {
-        "position": 31,
-        "size": 3,
-        "width": 800,
-        "height": 227,
-        "topPos": 1999,
-        "lastLine": false,
-        "lineHeight": 227.0,
-        "text": "อกท"
-      },
-      {
-        "position": 33,
-        "size": 6,
-        "width": 800,
-        "height": 227,
-        "topPos": 2226,
-        "lastLine": false,
-        "lineHeight": 227.0,
-        "text": "ที่เก็"
-      },
-      {
-        "position": 39,
-        "size": 3,
-        "width": 800,
-        "height": 227,
-        "topPos": 2453,
-        "lastLine": false,
-        "lineHeight": 227.0,
-        "text": "บเก"
-      },
-      {
-        "position": 41,
-        "size": 6,
-        "width": 800,
-        "height": 227,
-        "topPos": 2680,
-        "lastLine": false,
-        "lineHeight": 227.0,
-        "text": "กี่ยวใ"
-      },
-      {
-        "position": 47,
-        "size": 4,
-        "width": 800,
-        "height": 227,
-        "topPos": 2907,
-        "lastLine": false,
-        "lineHeight": 227.0,
-        "text": "นเดื"
-      },
-      {
-        "position": 51,
-        "size": 4,
-        "width": 800,
-        "height": 227,
-        "topPos": 3134,
-        "lastLine": false,
-        "lineHeight": 227.0,
-        "text": "อนตุ"
-      },
-      {
-        "position": 55,
-        "size": 4,
-        "width": 800,
-        "height": 227,
-        "topPos": 3361,
         "lastLine": true,
         "lineHeight": 227.0,
-        "text": "ลาคม"
+        "text": "าคม"
       }
     ]
   },
@@ -32278,73 +31408,43 @@
       "alignment": 4
     },
     "extent": [
-      1485,
-      1242
+      1454,
+      621
     ],
     "lineExtent": [
-      1485,
-      1242
+      1454,
+      621
     ],
     "lines": [
       {
         "position": 0,
-        "size": 10,
-        "width": 1485,
+        "size": 18,
+        "width": 1437,
         "height": 207,
         "topPos": 169,
         "lastLine": false,
         "lineHeight": 207.0,
-        "text": "น้ำมันมะกอ"
+        "text": "น้ำมันมะกอกของเราส"
       },
       {
-        "position": 10,
-        "size": 11,
-        "width": 1485,
+        "position": 18,
+        "size": 21,
+        "width": 1454,
         "height": 207,
         "topPos": 376,
         "lastLine": false,
         "lineHeight": 207.0,
-        "text": "กของเราสกัด"
+        "text": "กัดเย็นจากมะกอกที่เก็"
       },
       {
-        "position": 21,
-        "size": 11,
-        "width": 1485,
+        "position": 39,
+        "size": 20,
+        "width": 1448,
         "height": 207,
         "topPos": 583,
-        "lastLine": false,
-        "lineHeight": 207.0,
-        "text": "เย็นจากมะกอ"
-      },
-      {
-        "position": 32,
-        "size": 10,
-        "width": 1485,
-        "height": 207,
-        "topPos": 790,
-        "lastLine": false,
-        "lineHeight": 207.0,
-        "text": "กที่เก็บเก"
-      },
-      {
-        "position": 41,
-        "size": 13,
-        "width": 1485,
-        "height": 207,
-        "topPos": 997,
-        "lastLine": false,
-        "lineHeight": 207.0,
-        "text": "กี่ยวในเดือนต"
-      },
-      {
-        "position": 53,
-        "size": 6,
-        "width": 675,
-        "height": 207,
-        "topPos": 1204,
         "lastLine": true,
         "lineHeight": 207.0,
-        "text": "ตุลาคม"
+        "text": "บเกี่ยวในเดือนตุลาคม"
       }
     ]
   },
@@ -32359,110 +31459,90 @@
       "alignment": 1024
     },
     "extent": [
-      726,
-      2580
+      798,
+      2064
     ],
     "lineExtent": [
-      726,
-      2580
+      798,
+      2064
     ],
     "lines": [
       {
         "position": 0,
-        "size": 5,
-        "width": 726,
+        "size": 8,
+        "width": 798,
         "height": 258,
         "topPos": 202,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "น้ำมั"
+        "text": "น้ำมันมะ"
       },
       {
-        "position": 5,
+        "position": 8,
         "size": 6,
-        "width": 726,
+        "width": 792,
         "height": 258,
         "topPos": 460,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "นมะกอก"
+        "text": "กอกของ"
       },
       {
-        "position": 11,
-        "size": 6,
-        "width": 726,
+        "position": 14,
+        "size": 8,
+        "width": 775,
         "height": 258,
         "topPos": 718,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "ของเรา"
+        "text": "เราสกัดเ"
       },
       {
-        "position": 17,
+        "position": 22,
         "size": 6,
-        "width": 726,
+        "width": 666,
         "height": 258,
         "topPos": 976,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "สกัดเย"
+        "text": "ย็นจาก"
       },
       {
-        "position": 22,
-        "size": 7,
-        "width": 726,
+        "position": 28,
+        "size": 8,
+        "width": 784,
         "height": 258,
         "topPos": 1234,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "ย็นจากม"
+        "text": "มะกอกที่"
       },
       {
-        "position": 29,
-        "size": 5,
-        "width": 726,
+        "position": 36,
+        "size": 10,
+        "width": 791,
         "height": 258,
         "topPos": 1492,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "ะกอกท"
+        "text": "เก็บเกี่ยว"
       },
       {
-        "position": 33,
-        "size": 8,
-        "width": 726,
+        "position": 46,
+        "size": 7,
+        "width": 754,
         "height": 258,
         "topPos": 1750,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "ที่เก็บเ"
-      },
-      {
-        "position": 41,
-        "size": 6,
-        "width": 726,
-        "height": 258,
-        "topPos": 2008,
-        "lastLine": false,
-        "lineHeight": 258.0,
-        "text": "กี่ยวใ"
-      },
-      {
-        "position": 47,
-        "size": 6,
-        "width": 726,
-        "height": 258,
-        "topPos": 2266,
-        "lastLine": false,
-        "lineHeight": 258.0,
-        "text": "นเดือน"
+        "text": "ในเดือน"
       },
       {
         "position": 53,
         "size": 6,
-        "width": 726,
+        "width": 679,
         "height": 258,
-        "topPos": 2524,
+        "topPos": 2008,
         "lastLine": true,
         "lineHeight": 258.0,
         "text": "ตุลาคม"
@@ -32552,113 +31632,53 @@
       "alignment": 4
     },
     "extent": [
-      1440,
-      3840
+      1472,
+      1536
     ],
     "lineExtent": [
-      1440,
-      3840
+      1472,
+      1536
     ],
     "lines": [
       {
         "position": 0,
-        "size": 5,
-        "width": 1440,
+        "size": 13,
+        "width": 1420,
         "height": 384,
         "topPos": 331,
         "lastLine": false,
         "lineHeight": 384.0,
-        "text": "น้ำมั"
+        "text": "น้ำมันมะกอกขอ"
       },
       {
-        "position": 5,
-        "size": 6,
-        "width": 1440,
+        "position": 13,
+        "size": 15,
+        "width": 1472,
         "height": 384,
         "topPos": 715,
         "lastLine": false,
         "lineHeight": 384.0,
-        "text": "นมะกอก"
+        "text": "งเราสกัดเย็นจาก"
       },
       {
-        "position": 11,
-        "size": 6,
-        "width": 1440,
+        "position": 28,
+        "size": 17,
+        "width": 1429,
         "height": 384,
         "topPos": 1099,
         "lastLine": false,
         "lineHeight": 384.0,
-        "text": "ของเรา"
+        "text": "มะกอกที่เก็บเกี่ย"
       },
       {
-        "position": 17,
-        "size": 6,
-        "width": 1440,
+        "position": 45,
+        "size": 14,
+        "width": 1465,
         "height": 384,
         "topPos": 1483,
-        "lastLine": false,
-        "lineHeight": 384.0,
-        "text": "สกัดเย"
-      },
-      {
-        "position": 22,
-        "size": 7,
-        "width": 1440,
-        "height": 384,
-        "topPos": 1867,
-        "lastLine": false,
-        "lineHeight": 384.0,
-        "text": "ย็นจากม"
-      },
-      {
-        "position": 29,
-        "size": 5,
-        "width": 1440,
-        "height": 384,
-        "topPos": 2251,
-        "lastLine": false,
-        "lineHeight": 384.0,
-        "text": "ะกอกท"
-      },
-      {
-        "position": 33,
-        "size": 8,
-        "width": 1440,
-        "height": 384,
-        "topPos": 2635,
-        "lastLine": false,
-        "lineHeight": 384.0,
-        "text": "ที่เก็บเ"
-      },
-      {
-        "position": 41,
-        "size": 6,
-        "width": 1440,
-        "height": 384,
-        "topPos": 3019,
-        "lastLine": false,
-        "lineHeight": 384.0,
-        "text": "กี่ยวใ"
-      },
-      {
-        "position": 47,
-        "size": 6,
-        "width": 1440,
-        "height": 384,
-        "topPos": 3403,
-        "lastLine": false,
-        "lineHeight": 384.0,
-        "text": "นเดือน"
-      },
-      {
-        "position": 53,
-        "size": 6,
-        "width": 1440,
-        "height": 384,
-        "topPos": 3787,
         "lastLine": true,
         "lineHeight": 384.0,
-        "text": "ตุลาคม"
+        "text": "วในเดือนตุลาคม"
       }
     ]
   },
@@ -32673,18 +31693,18 @@
       "alignment": 1024
     },
     "extent": [
-      18000,
+      8234,
       300
     ],
     "lineExtent": [
-      18000,
+      8234,
       300
     ],
     "lines": [
       {
         "position": 0,
         "size": 59,
-        "width": 18000,
+        "width": 8234,
         "height": 300,
         "topPos": 258,
         "lastLine": true,
@@ -32817,18 +31837,18 @@
       "alignment": 1024
     },
     "extent": [
-      800,
-      2070
+      766,
+      1840
     ],
     "lineExtent": [
-      800,
-      2070
+      766,
+      1840
     ],
     "lines": [
       {
         "position": 0,
         "size": 4,
-        "width": 800,
+        "width": 716,
         "height": 230,
         "topPos": 187,
         "lastLine": false,
@@ -32837,83 +31857,73 @@
       },
       {
         "position": 4,
-        "size": 4,
-        "width": 800,
+        "size": 5,
+        "width": 732,
         "height": 230,
         "topPos": 417,
         "lastLine": false,
         "lineHeight": 230.0,
-        "text": "りがとう"
+        "text": "りがとうご"
       },
       {
-        "position": 8,
-        "size": 4,
-        "width": 800,
+        "position": 9,
+        "size": 5,
+        "width": 766,
         "height": 230,
         "topPos": 647,
         "lastLine": false,
         "lineHeight": 230.0,
-        "text": "ございま"
+        "text": "ざいます。"
       },
       {
-        "position": 12,
+        "position": 14,
         "size": 4,
-        "width": 800,
+        "width": 724,
         "height": 230,
         "topPos": 877,
         "lastLine": false,
         "lineHeight": 230.0,
-        "text": "す。当店"
+        "text": "当店のオ"
       },
       {
-        "position": 16,
-        "size": 4,
-        "width": 800,
+        "position": 18,
+        "size": 5,
+        "width": 731,
         "height": 230,
         "topPos": 1107,
         "lastLine": false,
         "lineHeight": 230.0,
-        "text": "のオリー"
+        "text": "リーブオイ"
       },
       {
-        "position": 20,
+        "position": 23,
         "size": 4,
-        "width": 800,
+        "width": 745,
         "height": 230,
         "topPos": 1337,
         "lastLine": false,
         "lineHeight": 230.0,
-        "text": "ブオイル"
+        "text": "ルは低温"
       },
       {
-        "position": 24,
+        "position": 27,
         "size": 4,
-        "width": 800,
+        "width": 697,
         "height": 230,
         "topPos": 1567,
         "lastLine": false,
         "lineHeight": 230.0,
-        "text": "は低温圧"
+        "text": "圧搾して"
       },
       {
-        "position": 28,
+        "position": 31,
         "size": 4,
-        "width": 800,
+        "width": 622,
         "height": 230,
         "topPos": 1797,
-        "lastLine": false,
-        "lineHeight": 230.0,
-        "text": "搾してい"
-      },
-      {
-        "position": 32,
-        "size": 3,
-        "width": 600,
-        "height": 230,
-        "topPos": 2027,
         "lastLine": true,
         "lineHeight": 230.0,
-        "text": "ます。"
+        "text": "います。"
       }
     ]
   },
@@ -33061,133 +32071,103 @@
       "alignment": 1024
     },
     "extent": [
-      660,
-      3516
+      787,
+      2637
     ],
     "lineExtent": [
-      660,
-      3516
+      787,
+      2637
     ],
     "lines": [
       {
         "position": 0,
-        "size": 3,
-        "width": 660,
+        "size": 4,
+        "width": 787,
         "height": 293,
         "topPos": 237,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "ご注文"
+        "text": "ご注文あ"
       },
       {
-        "position": 3,
-        "size": 3,
-        "width": 660,
+        "position": 4,
+        "size": 4,
+        "width": 653,
         "height": 293,
         "topPos": 530,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "ありが"
+        "text": "りがとう"
       },
       {
-        "position": 6,
-        "size": 3,
-        "width": 660,
+        "position": 8,
+        "size": 4,
+        "width": 665,
         "height": 293,
         "topPos": 823,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "とうご"
+        "text": "ございま"
       },
       {
-        "position": 9,
-        "size": 3,
-        "width": 660,
+        "position": 12,
+        "size": 4,
+        "width": 769,
         "height": 293,
         "topPos": 1116,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "ざいま"
+        "text": "す。当店"
       },
       {
-        "position": 12,
-        "size": 3,
+        "position": 16,
+        "size": 4,
         "width": 660,
         "height": 293,
         "topPos": 1409,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "す。当"
+        "text": "のオリー"
       },
       {
-        "position": 15,
-        "size": 3,
-        "width": 660,
+        "position": 20,
+        "size": 4,
+        "width": 686,
         "height": 293,
         "topPos": 1702,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "店のオ"
-      },
-      {
-        "position": 18,
-        "size": 3,
-        "width": 660,
-        "height": 293,
-        "topPos": 1995,
-        "lastLine": false,
-        "lineHeight": 293.0,
-        "text": "リーブ"
-      },
-      {
-        "position": 21,
-        "size": 3,
-        "width": 660,
-        "height": 293,
-        "topPos": 2288,
-        "lastLine": false,
-        "lineHeight": 293.0,
-        "text": "オイル"
+        "text": "ブオイル"
       },
       {
         "position": 24,
         "size": 3,
-        "width": 660,
+        "width": 633,
         "height": 293,
-        "topPos": 2581,
+        "topPos": 1995,
         "lastLine": false,
         "lineHeight": 293.0,
         "text": "は低温"
       },
       {
         "position": 27,
-        "size": 3,
-        "width": 660,
+        "size": 4,
+        "width": 766,
         "height": 293,
-        "topPos": 2874,
+        "topPos": 2288,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "圧搾し"
+        "text": "圧搾して"
       },
       {
-        "position": 30,
-        "size": 3,
-        "width": 660,
+        "position": 31,
+        "size": 4,
+        "width": 683,
         "height": 293,
-        "topPos": 3167,
-        "lastLine": false,
-        "lineHeight": 293.0,
-        "text": "ていま"
-      },
-      {
-        "position": 33,
-        "size": 2,
-        "width": 440,
-        "height": 293,
-        "topPos": 3460,
+        "topPos": 2581,
         "lastLine": true,
         "lineHeight": 293.0,
-        "text": "す。"
+        "text": "います。"
       }
     ]
   },
@@ -33355,18 +32335,18 @@
       "alignment": 1024
     },
     "extent": [
-      10500,
+      8598,
       634
     ],
     "lineExtent": [
-      10500,
+      8598,
       634
     ],
     "lines": [
       {
         "position": 0,
         "size": 35,
-        "width": 10500,
+        "width": 8598,
         "height": 634,
         "topPos": 412,
         "lastLine": true,
@@ -33499,18 +32479,18 @@
       "alignment": 1024
     },
     "extent": [
-      800,
-      2160
+      766,
+      1920
     ],
     "lineExtent": [
-      800,
-      2160
+      766,
+      1920
     ],
     "lines": [
       {
         "position": 0,
         "size": 4,
-        "width": 800,
+        "width": 716,
         "height": 240,
         "topPos": 199,
         "lastLine": false,
@@ -33519,83 +32499,73 @@
       },
       {
         "position": 4,
-        "size": 4,
-        "width": 800,
+        "size": 5,
+        "width": 732,
         "height": 240,
         "topPos": 439,
         "lastLine": false,
         "lineHeight": 240.0,
-        "text": "りがとう"
+        "text": "りがとうご"
       },
       {
-        "position": 8,
-        "size": 4,
-        "width": 800,
+        "position": 9,
+        "size": 5,
+        "width": 766,
         "height": 240,
         "topPos": 679,
         "lastLine": false,
         "lineHeight": 240.0,
-        "text": "ございま"
+        "text": "ざいます。"
       },
       {
-        "position": 12,
+        "position": 14,
         "size": 4,
-        "width": 800,
+        "width": 724,
         "height": 240,
         "topPos": 919,
         "lastLine": false,
         "lineHeight": 240.0,
-        "text": "す。当店"
+        "text": "当店のオ"
       },
       {
-        "position": 16,
-        "size": 4,
-        "width": 800,
+        "position": 18,
+        "size": 5,
+        "width": 731,
         "height": 240,
         "topPos": 1159,
         "lastLine": false,
         "lineHeight": 240.0,
-        "text": "のオリー"
+        "text": "リーブオイ"
       },
       {
-        "position": 20,
+        "position": 23,
         "size": 4,
-        "width": 800,
+        "width": 745,
         "height": 240,
         "topPos": 1399,
         "lastLine": false,
         "lineHeight": 240.0,
-        "text": "ブオイル"
+        "text": "ルは低温"
       },
       {
-        "position": 24,
+        "position": 27,
         "size": 4,
-        "width": 800,
+        "width": 697,
         "height": 240,
         "topPos": 1639,
         "lastLine": false,
         "lineHeight": 240.0,
-        "text": "は低温圧"
+        "text": "圧搾して"
       },
       {
-        "position": 28,
+        "position": 31,
         "size": 4,
-        "width": 800,
+        "width": 622,
         "height": 240,
         "topPos": 1879,
-        "lastLine": false,
-        "lineHeight": 240.0,
-        "text": "搾してい"
-      },
-      {
-        "position": 32,
-        "size": 3,
-        "width": 600,
-        "height": 240,
-        "topPos": 2119,
         "lastLine": true,
         "lineHeight": 240.0,
-        "text": "ます。"
+        "text": "います。"
       }
     ]
   },
@@ -33743,133 +32713,103 @@
       "alignment": 1024
     },
     "extent": [
-      660,
-      3516
+      787,
+      2637
     ],
     "lineExtent": [
-      660,
-      3516
+      787,
+      2637
     ],
     "lines": [
       {
         "position": 0,
-        "size": 3,
-        "width": 660,
+        "size": 4,
+        "width": 787,
         "height": 293,
         "topPos": 237,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "ご注文"
+        "text": "ご注文あ"
       },
       {
-        "position": 3,
-        "size": 3,
-        "width": 660,
+        "position": 4,
+        "size": 4,
+        "width": 653,
         "height": 293,
         "topPos": 530,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "ありが"
+        "text": "りがとう"
       },
       {
-        "position": 6,
-        "size": 3,
-        "width": 660,
+        "position": 8,
+        "size": 4,
+        "width": 665,
         "height": 293,
         "topPos": 823,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "とうご"
+        "text": "ございま"
       },
       {
-        "position": 9,
-        "size": 3,
-        "width": 660,
+        "position": 12,
+        "size": 4,
+        "width": 769,
         "height": 293,
         "topPos": 1116,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "ざいま"
+        "text": "す。当店"
       },
       {
-        "position": 12,
-        "size": 3,
+        "position": 16,
+        "size": 4,
         "width": 660,
         "height": 293,
         "topPos": 1409,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "す。当"
+        "text": "のオリー"
       },
       {
-        "position": 15,
-        "size": 3,
-        "width": 660,
+        "position": 20,
+        "size": 4,
+        "width": 686,
         "height": 293,
         "topPos": 1702,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "店のオ"
-      },
-      {
-        "position": 18,
-        "size": 3,
-        "width": 660,
-        "height": 293,
-        "topPos": 1995,
-        "lastLine": false,
-        "lineHeight": 293.0,
-        "text": "リーブ"
-      },
-      {
-        "position": 21,
-        "size": 3,
-        "width": 660,
-        "height": 293,
-        "topPos": 2288,
-        "lastLine": false,
-        "lineHeight": 293.0,
-        "text": "オイル"
+        "text": "ブオイル"
       },
       {
         "position": 24,
         "size": 3,
-        "width": 660,
+        "width": 633,
         "height": 293,
-        "topPos": 2581,
+        "topPos": 1995,
         "lastLine": false,
         "lineHeight": 293.0,
         "text": "は低温"
       },
       {
         "position": 27,
-        "size": 3,
-        "width": 660,
+        "size": 4,
+        "width": 766,
         "height": 293,
-        "topPos": 2874,
+        "topPos": 2288,
         "lastLine": false,
         "lineHeight": 293.0,
-        "text": "圧搾し"
+        "text": "圧搾して"
       },
       {
-        "position": 30,
-        "size": 3,
-        "width": 660,
+        "position": 31,
+        "size": 4,
+        "width": 683,
         "height": 293,
-        "topPos": 3167,
-        "lastLine": false,
-        "lineHeight": 293.0,
-        "text": "ていま"
-      },
-      {
-        "position": 33,
-        "size": 2,
-        "width": 440,
-        "height": 293,
-        "topPos": 3460,
+        "topPos": 2581,
         "lastLine": true,
         "lineHeight": 293.0,
-        "text": "す。"
+        "text": "います。"
       }
     ]
   },
@@ -33956,30 +32896,40 @@
       "alignment": 4
     },
     "extent": [
-      1429,
-      828
+      1284,
+      1104
     ],
     "lineExtent": [
-      1429,
-      828
+      1284,
+      1104
     ],
     "lines": [
       {
         "position": 0,
-        "size": 9,
-        "width": 1429,
+        "size": 3,
+        "width": 720,
         "height": 276,
         "topPos": 224,
         "lastLine": false,
         "lineHeight": 276.0,
-        "text": "한국어 텍스트 줄"
+        "text": "한국어"
+      },
+      {
+        "position": 4,
+        "size": 5,
+        "width": 1044,
+        "height": 276,
+        "topPos": 500,
+        "lastLine": false,
+        "lineHeight": 276.0,
+        "text": "텍스트 줄"
       },
       {
         "position": 10,
         "size": 6,
-        "width": 995,
+        "width": 1284,
         "height": 276,
-        "topPos": 500,
+        "topPos": 776,
         "lastLine": false,
         "lineHeight": 276.0,
         "text": "바꿈 테스트"
@@ -33987,9 +32937,9 @@
       {
         "position": 17,
         "size": 5,
-        "width": 935,
+        "width": 1200,
         "height": 276,
-        "topPos": 776,
+        "topPos": 1052,
         "lastLine": true,
         "lineHeight": 276.0,
         "text": "문장입니다"
@@ -34007,18 +32957,18 @@
       "alignment": 1024
     },
     "extent": [
-      3960,
+      5625,
       340
     ],
     "lineExtent": [
-      3960,
+      5625,
       340
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 3960,
+        "width": 5625,
         "height": 340,
         "topPos": 250,
         "lastLine": true,
@@ -34110,18 +33060,18 @@
       "alignment": 4
     },
     "extent": [
-      1971,
+      3000,
       213
     ],
     "lineExtent": [
-      1971,
+      3000,
       213
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 1971,
+        "width": 3000,
         "height": 213,
         "topPos": 173,
         "lastLine": true,
@@ -34141,43 +33091,73 @@
       "alignment": 1024
     },
     "extent": [
-      797,
-      732
+      800,
+      1464
     ],
     "lineExtent": [
-      797,
-      732
+      800,
+      1464
     ],
     "lines": [
       {
         "position": 0,
-        "size": 9,
-        "width": 797,
+        "size": 3,
+        "width": 600,
         "height": 244,
         "topPos": 190,
         "lastLine": false,
         "lineHeight": 244.0,
-        "text": "한국어 텍스트 줄"
+        "text": "한국어"
       },
       {
-        "position": 10,
-        "size": 6,
-        "width": 550,
+        "position": 4,
+        "size": 3,
+        "width": 600,
         "height": 244,
         "topPos": 434,
         "lastLine": false,
         "lineHeight": 244.0,
-        "text": "바꿈 테스트"
+        "text": "텍스트"
+      },
+      {
+        "position": 8,
+        "size": 4,
+        "width": 670,
+        "height": 244,
+        "topPos": 678,
+        "lastLine": false,
+        "lineHeight": 244.0,
+        "text": "줄 바꿈"
+      },
+      {
+        "position": 13,
+        "size": 3,
+        "width": 600,
+        "height": 244,
+        "topPos": 922,
+        "lastLine": false,
+        "lineHeight": 244.0,
+        "text": "테스트"
       },
       {
         "position": 17,
-        "size": 5,
-        "width": 505,
+        "size": 4,
+        "width": 800,
         "height": 244,
-        "topPos": 678,
+        "topPos": 1166,
+        "lastLine": false,
+        "lineHeight": 244.0,
+        "text": "문장입니"
+      },
+      {
+        "position": 21,
+        "size": 1,
+        "width": 200,
+        "height": 244,
+        "topPos": 1410,
         "lastLine": true,
         "lineHeight": 244.0,
-        "text": "문장입니다"
+        "text": "다"
       }
     ]
   },
@@ -34254,30 +33234,40 @@
       "alignment": 4
     },
     "extent": [
-      1484,
-      760
+      1386,
+      1140
     ],
     "lineExtent": [
-      1484,
-      760
+      1386,
+      1140
     ],
     "lines": [
       {
         "position": 0,
-        "size": 16,
-        "width": 1484,
+        "size": 9,
+        "width": 1386,
         "height": 380,
         "topPos": 247,
         "lastLine": false,
         "lineHeight": 380.0,
-        "text": "한국어 텍스트 줄 바꿈 테스트"
+        "text": "한국어 텍스트 줄"
+      },
+      {
+        "position": 10,
+        "size": 6,
+        "width": 963,
+        "height": 380,
+        "topPos": 627,
+        "lastLine": false,
+        "lineHeight": 380.0,
+        "text": "바꿈 테스트"
       },
       {
         "position": 17,
         "size": 5,
-        "width": 540,
+        "width": 900,
         "height": 380,
-        "topPos": 627,
+        "topPos": 1007,
         "lastLine": true,
         "lineHeight": 380.0,
         "text": "문장입니다"
@@ -34295,33 +33285,73 @@
       "alignment": 1024
     },
     "extent": [
-      636,
-      516
+      737,
+      1548
     ],
     "lineExtent": [
-      636,
-      516
+      737,
+      1548
     ],
     "lines": [
       {
         "position": 0,
-        "size": 12,
-        "width": 636,
+        "size": 3,
+        "width": 660,
         "height": 258,
         "topPos": 209,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "한국어 텍스트 줄 바꿈"
+        "text": "한국어"
+      },
+      {
+        "position": 4,
+        "size": 3,
+        "width": 660,
+        "height": 258,
+        "topPos": 467,
+        "lastLine": false,
+        "lineHeight": 258.0,
+        "text": "텍스트"
+      },
+      {
+        "position": 8,
+        "size": 4,
+        "width": 737,
+        "height": 258,
+        "topPos": 725,
+        "lastLine": false,
+        "lineHeight": 258.0,
+        "text": "줄 바꿈"
       },
       {
         "position": 13,
-        "size": 9,
-        "width": 477,
+        "size": 3,
+        "width": 660,
         "height": 258,
-        "topPos": 467,
+        "topPos": 983,
+        "lastLine": false,
+        "lineHeight": 258.0,
+        "text": "테스트"
+      },
+      {
+        "position": 17,
+        "size": 3,
+        "width": 660,
+        "height": 258,
+        "topPos": 1241,
+        "lastLine": false,
+        "lineHeight": 258.0,
+        "text": "문장입"
+      },
+      {
+        "position": 20,
+        "size": 2,
+        "width": 440,
+        "height": 258,
+        "topPos": 1499,
         "lastLine": true,
         "lineHeight": 258.0,
-        "text": "테스트 문장입니다"
+        "text": "니다"
       }
     ]
   },
@@ -34408,30 +33438,40 @@
       "alignment": 4
     },
     "extent": [
-      1332,
-      864
+      1284,
+      1152
     ],
     "lineExtent": [
-      1332,
-      864
+      1284,
+      1152
     ],
     "lines": [
       {
         "position": 0,
-        "size": 9,
-        "width": 1332,
+        "size": 3,
+        "width": 720,
         "height": 288,
         "topPos": 239,
         "lastLine": false,
         "lineHeight": 288.0,
-        "text": "한국어 텍스트 줄"
+        "text": "한국어"
+      },
+      {
+        "position": 4,
+        "size": 5,
+        "width": 1044,
+        "height": 288,
+        "topPos": 527,
+        "lastLine": false,
+        "lineHeight": 288.0,
+        "text": "텍스트 줄"
       },
       {
         "position": 10,
         "size": 6,
-        "width": 924,
+        "width": 1284,
         "height": 288,
-        "topPos": 527,
+        "topPos": 815,
         "lastLine": false,
         "lineHeight": 288.0,
         "text": "바꿈 테스트"
@@ -34439,9 +33479,9 @@
       {
         "position": 17,
         "size": 5,
-        "width": 860,
+        "width": 1200,
         "height": 288,
-        "topPos": 815,
+        "topPos": 1103,
         "lastLine": true,
         "lineHeight": 288.0,
         "text": "문장입니다"
@@ -34459,18 +33499,18 @@
       "alignment": 1024
     },
     "extent": [
-      1606,
+      5625,
       352
     ],
     "lineExtent": [
-      1606,
+      5625,
       352
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 1606,
+        "width": 5625,
         "height": 352,
         "topPos": 285,
         "lastLine": true,
@@ -34562,18 +33602,18 @@
       "alignment": 4
     },
     "extent": [
-      1971,
+      3000,
       213
     ],
     "lineExtent": [
-      1971,
+      3000,
       213
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 1971,
+        "width": 3000,
         "height": 213,
         "topPos": 173,
         "lastLine": true,
@@ -34593,18 +33633,18 @@
       "alignment": 1024
     },
     "extent": [
-      700,
-      1064
+      800,
+      1596
     ],
     "lineExtent": [
-      700,
-      1064
+      800,
+      1596
     ],
     "lines": [
       {
         "position": 0,
         "size": 3,
-        "width": 387,
+        "width": 600,
         "height": 266,
         "topPos": 216,
         "lastLine": false,
@@ -34613,33 +33653,53 @@
       },
       {
         "position": 4,
-        "size": 5,
-        "width": 571,
+        "size": 3,
+        "width": 600,
         "height": 266,
         "topPos": 482,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "텍스트 줄"
+        "text": "텍스트"
       },
       {
-        "position": 10,
-        "size": 6,
-        "width": 700,
+        "position": 8,
+        "size": 4,
+        "width": 670,
         "height": 266,
         "topPos": 748,
         "lastLine": false,
         "lineHeight": 266.0,
-        "text": "바꿈 테스트"
+        "text": "줄 바꿈"
+      },
+      {
+        "position": 13,
+        "size": 3,
+        "width": 600,
+        "height": 266,
+        "topPos": 1014,
+        "lastLine": false,
+        "lineHeight": 266.0,
+        "text": "테스트"
       },
       {
         "position": 17,
-        "size": 5,
-        "width": 645,
+        "size": 4,
+        "width": 800,
         "height": 266,
-        "topPos": 1014,
+        "topPos": 1280,
+        "lastLine": false,
+        "lineHeight": 266.0,
+        "text": "문장입니"
+      },
+      {
+        "position": 21,
+        "size": 1,
+        "width": 200,
+        "height": 266,
+        "topPos": 1546,
         "lastLine": true,
         "lineHeight": 266.0,
-        "text": "문장입니다"
+        "text": "다"
       }
     ]
   }

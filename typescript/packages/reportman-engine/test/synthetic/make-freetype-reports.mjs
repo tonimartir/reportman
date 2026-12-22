@@ -286,6 +286,29 @@ const LOREM =
   sheet('ft-fallback.rep', c, { height: 6000 });
 }
 
+// Fallback of a text with a style: the font that has the letters can be another face of the same
+// family (Arial Italic has no Arabic or Hebrew, Arial does), or a family without that style.
+{
+  const c = [];
+  const texts = ['Arabic مرحبا بالعالم', 'Hebrew שלום עולם', 'Japanese 日本語テキスト', 'Greek Ευχαριστούμε', 'Hindi नमस्ते Thai ภาษาไทย'];
+  const styles = [['', ''], ['<b>', '</b>'], ['<i>', '</i>'], ['<b><i>', '</i></b>']];
+  let y = 0;
+  for (const family of ['Arial', 'Times New Roman', 'Calibri']) {
+    for (const t of texts) {
+      for (let s = 0; s < 4; s++) {
+        const o = { POSX: s * 2700, WIDTH: 2650, HEIGHT: 300, WFONTNAME: family };
+        c.push(label(t, { ...o, POSY: y, FONTSTYLE: s }));
+        c.push(label(styles[s][0] + t + styles[s][1], { ...o, POSY: y + 300, ISHTML: true }));
+      }
+      y += 620;
+    }
+  }
+  // A phrase right to left with a part in another style or font, inside a text left to right
+  c.push(label('One مرحبا <b>بالعالم</b> الجميل two, three שלום <i>עולם</i> יפה four', { POSY: y, WIDTH: 5200, ISHTML: true }));
+  c.push(label('مرحبا <b>بالعالم</b> الجميل one <i>two</i> three', { POSX: 5400, POSY: y, WIDTH: 5200, ISHTML: true, BIDIMODE: 1 }));
+  sheet('ft-fallback-styles.rep', c, { height: y + 500 });
+}
+
 // HTML text: tags, attributes, colours, sizes, families, entities, paragraphs, tables, malformed
 // markup and the placeholders of the expressions.
 {

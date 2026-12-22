@@ -16,7 +16,7 @@ export { memoryFontFile } from './fonts/sources.js';
 export type { FontFileSource, FontPlatform } from './fonts/sources.js';
 export { FontLibrary, FontInfoFt, LogFontFt, detectScript, faceKeyOf, toUpperNet } from './fonts/fontinfoft.js';
 export type { FontLibraryOptions, ProviderTextExtent } from './fonts/fontinfoft.js';
-export { TTFontData, SortedNumberMap, newGlyphPos } from './fonts/ttfontdata.js';
+export { TTFontData, SortedNumberMap, glyphFontStyle, newGlyphPos } from './fonts/ttfontdata.js';
 export type { FontInfoProvider, GlyphInfo, TGlyphPos } from './fonts/ttfontdata.js';
 export { CultureSortedMap, compareCulture } from './fonts/culturemap.js';
 export { sfntGlyphCount, sfntIsCFF, sfntCFFTable, cffGlyphsAreCIDs } from './fonts/sfnt.js';

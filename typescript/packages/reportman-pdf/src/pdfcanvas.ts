@@ -6,6 +6,7 @@ import {
   CONS_PDFRES,
   ShaperNotSupportedError,
   TextCanvas,
+  glyphFontStyle,
   sfntGlyphCount,
   type1FontToPdfFontName,
   unicodeToWin1252,
@@ -442,8 +443,9 @@ export class PDFCanvas extends TextCanvas {
     for (let i = 0; i < glyphs.length; i++) {
       const g = glyphs[i] as TGlyphPos;
       const newFontFamily = g.fontFamily === null || g.fontFamily === '' ? originalFontFamily : g.fontFamily;
-      const newBold = originalBold || g.bold;
-      const newItalic = originalItalic || g.italic;
+      const newStyle = glyphFontStyle(g, originalBold, originalItalic);
+      const newBold = (newStyle & 1) > 0;
+      const newItalic = (newStyle & 2) > 0;
       const newFontSize = g.hasFontSize ? g.fontSize : originalFontSize;
       if (actualFontFamily !== newFontFamily || actualBold !== newBold || actualItalic !== newItalic || actualFontSize !== newFontSize) {
         font.wFontName = newFontFamily;

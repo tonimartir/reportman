@@ -139,6 +139,34 @@ namespace Reportman.Drawing
         /// Whether the glyph has a color behind it.
         /// </summary>
         public bool HasBackColor;
+        /// <summary>
+        /// The bold (1) and the italic (2) to ask <see cref="FontFamily"/> with to get the face of the
+        /// glyph, when they are not the ones of the text: the font that has the letters can be another
+        /// face of its family (Arial has Arabic, Arial Italic does not).
+        /// </summary>
+        public int FaceStyle;
+        /// <summary>
+        /// Whether <see cref="FaceStyle"/> is set.
+        /// </summary>
+        public bool HasFaceStyle;
+        /// <summary>
+        /// The bold (1) and the italic (2) to select the font of the glyph with, in a text with the
+        /// style given.
+        /// </summary>
+        /// <param name="baseBold">Whether the text is bold.</param>
+        /// <param name="baseItalic">Whether the text is italic.</param>
+        /// <returns>The style of the face of the glyph.</returns>
+        public int GetFontStyle(bool baseBold, bool baseItalic)
+        {
+            if (HasFaceStyle)
+                return FaceStyle & 3;
+            return (baseBold || Bold ? 1 : 0) | (baseItalic || Italic ? 2 : 0);
+        }
+        /// <summary>
+        /// The styles to try to find a face by its family, for each style: first its own, then without
+        /// the italic, the bold.
+        /// </summary>
+        public static readonly int[][] FaceStyles = { new[] { 0, 1, 2, 3 }, new[] { 1, 0, 3, 2 }, new[] { 2, 0, 3, 1 }, new[] { 3, 1, 2, 0 } };
     }
     /// <summary>
     /// Describes a font as used by the rendering engine: the base PDF font type, platform-specific

@@ -1208,14 +1208,14 @@ namespace Reportman.Drawing
                 LogFontFt mejor = null;
                 int mejorcubre = 0;
                 bool mejoridiomatica = false;
-                // Dos vueltas: primero las del mismo estilo, para que un texto en negrita no acabe
-                // en redonda solo porque la redonda va antes en la lista.
-                for (int vuelta = 0; vuelta < 2; vuelta++)
+                // Una vuelta por estilo: primero las del mismo, para que un texto en negrita no acabe
+                // en redonda solo porque la redonda va antes en la lista, y uno en negrita cursiva
+                // acabe en la negrita cuando la cursiva no lleva esas letras.
+                foreach (int estilo in TGlyphPos.FaceStyles[(bold ? 1 : 0) | (italic ? 2 : 0)])
                 {
                     foreach (LogFontFt candidata in fontlist.Values)
                     {
-                        bool mismoestilo = (candidata.bold == bold) && (candidata.italic == italic);
-                        if ((vuelta == 0) != mismoestilo)
+                        if (candidata.bold != ((estilo & 1) > 0) || candidata.italic != ((estilo & 2) > 0))
                             continue;
                         if ((!candidata.scalable) || candidata.type1)
                             continue;
@@ -2451,6 +2451,11 @@ namespace Reportman.Drawing
                                     // reserva: se dibuja como antes -con sus huecos- en vez de
                                     // escribir los glifos de una fuente bajo el recurso de otra, que
                                     // es basura silenciosa y peor que un hueco.
+                                    //
+                                    // The style is part of the name: the font that has the letters can be
+                                    // another face of its family (Arial has Arabic, Arial Italic does not),
+                                    // and asked for with the style of the text it was never found and the
+                                    // text was left blank.
                                     Func<string, Tuple<PDFFont, TTFontData, string>> reservaPara = texto =>
                                     {
                                         var fallbackFont = new PDFFont();
@@ -2496,20 +2501,27 @@ namespace Reportman.Drawing
                                         porNombre.Name = fallbackFont.Name;
                                         porNombre.Size = fallbackFont.Size;
                                         porNombre.Color = fallbackFont.Color;
-                                        porNombre.Bold = fallbackFont.Bold;
-                                        porNombre.Italic = fallbackFont.Italic;
-                                        porNombre.Style = fallbackFont.Style;
                                         porNombre.WFontName = encontrada.familyname;
                                         porNombre.LFontName = encontrada.familyname;
 
-                                        LogFontFt deVuelta = null;
-                                        lock (flag)
+                                        bool vuelve = false;
+                                        foreach (int estilo in TGlyphPos.FaceStyles[fallbackFont.Style & 3])
                                         {
-                                            SelectFont(porNombre);
-                                            deVuelta = currentfont;
+                                            porNombre.Bold = (estilo & 1) > 0;
+                                            porNombre.Italic = (estilo & 2) > 0;
+                                            porNombre.Style = (fallbackFont.Style & ~3) | estilo;
+                                            LogFontFt deVuelta = null;
+                                            lock (flag)
+                                            {
+                                                SelectFont(porNombre);
+                                                deVuelta = currentfont;
+                                            }
+                                            vuelve = deVuelta != null && deVuelta.filename == encontrada.filename
+                                                && deVuelta.faceIndex == encontrada.faceIndex;
+                                            if (vuelve)
+                                                break;
                                         }
-                                        if (deVuelta == null || deVuelta.filename != encontrada.filename
-                                            || deVuelta.faceIndex != encontrada.faceIndex)
+                                        if (!vuelve)
                                             return null;
                                         // La misma caché que las variantes del texto (fontDataCache), con
                                         // la misma clave: rellenar las métricas de la reserva lee su
@@ -2564,6 +2576,11 @@ namespace Reportman.Drawing
                                             // Y LA CARA, que es lo que de verdad la identifica: el nombre
                                             // puede no volver al mismo fichero (ver TGlyphPos.FaceKey).
                                             pos[k].FaceKey = reserva != null ? reserva.Item2.FaceKey : tempAdata.FaceKey;
+                                            if (reserva != null && ((reserva.Item1.Style ^ TempFont.Style) & 3) != 0)
+                                            {
+                                                pos[k].FaceStyle = reserva.Item1.Style & 3;
+                                                pos[k].HasFaceStyle = true;
+                                            }
                                         }
                                         acumuladas.AddRange(pos);
                                     }

@@ -41,7 +41,34 @@ export interface TGlyphPos {
   /** Color behind the glyph (HTML text). */
   backColor: number;
   hasBackColor: boolean;
+  /**
+   * The bold (1) and the italic (2) to ask fontFamily with to get the face of the glyph, when they are
+   * not the ones of the text: the font that has the letters can be another face of its family (Arial
+   * has Arabic, Arial Italic does not).
+   */
+  faceStyle: number;
+  hasFaceStyle: boolean;
 }
+
+/**
+ * The bold (1) and the italic (2) to select the font of a glyph with, in a text with the style given
+ * (TGlyphPos.GetFontStyle).
+ */
+export function glyphFontStyle(g: TGlyphPos, baseBold: boolean, baseItalic: boolean): number {
+  if (g.hasFaceStyle) return g.faceStyle & 3;
+  return (baseBold || g.bold ? 1 : 0) | (baseItalic || g.italic ? 2 : 0);
+}
+
+/**
+ * The styles to try to find a face by its family, for each style: first its own, then without the
+ * italic, the bold (TGlyphPos.FaceStyles).
+ */
+export const FACE_STYLES: readonly (readonly number[])[] = [
+  [0, 1, 2, 3],
+  [1, 0, 3, 2],
+  [2, 0, 3, 1],
+  [3, 1, 2, 0],
+];
 
 /** A new TGlyphPos (the default of the C# struct). */
 export function newGlyphPos(): TGlyphPos {
@@ -66,6 +93,8 @@ export function newGlyphPos(): TGlyphPos {
     hasColor: false,
     backColor: 0,
     hasBackColor: false,
+    faceStyle: 0,
+    hasFaceStyle: false,
   };
 }
 

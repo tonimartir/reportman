@@ -1273,8 +1273,8 @@ namespace Reportman.Drawing
                     if (!g.HasBackColor)
                         continue;
                     currentFont = EnsureFont(hdc, ref curFontFamily, ref curFontSize, ref curStyle, ref curTmAscent,
-                        g.FontFamily ?? baseFontName, g.HasFontSize ? g.FontSize : baseFontSizePt, (g.Bold ? 1 : 0) | (g.Italic ? 2 : 0),
-                        baseBold, baseItalic, false, false, intdpiy, Scale, currentFont);
+                        g.FontFamily ?? baseFontName, g.HasFontSize ? g.FontSize : baseFontSizePt, g.GetFontStyle(baseBold, baseItalic),
+                        false, false, false, false, intdpiy, Scale, currentFont);
                     GetTextMetricsW(hdc, out TEXTMETRIC tm);
                     rect.Top = Math.Min(rect.Top, baseline - tm.tmAscent);
                     rect.Bottom = Math.Max(rect.Bottom, baseline + tm.tmDescent);
@@ -1301,7 +1301,9 @@ namespace Reportman.Drawing
             bool baseBold, bool baseItalic, bool baseUnderline, bool baseStrikeOut, float intdpiy, float intdpix)
         {
             int glyphCount = linfo.Glyphs.Count;
-            int runStyle = (linfo.Glyphs[0].Bold ? 1 : 0) | (linfo.Glyphs[0].Italic ? 2 : 0) | (linfo.Glyphs[0].Underline ? 4 : 0) | (linfo.Glyphs[0].StrikeOut ? 8 : 0);
+            // The style of a glyph: the bold and italic of its face, the lines of its text
+            int RunStyleOf(TGlyphPos g) => g.GetFontStyle(baseBold, baseItalic) | (g.Underline ? 4 : 0) | (g.StrikeOut ? 8 : 0);
+            int runStyle = RunStyleOf(linfo.Glyphs[0]);
             string runFontFamily = linfo.Glyphs[0].FontFamily ?? nfont.FontFamily.Name;
             float runFontSize = linfo.Glyphs[0].HasFontSize ? linfo.Glyphs[0].FontSize : baseFontSizePt;
             int runColor = linfo.Glyphs[0].Color;
@@ -1333,7 +1335,7 @@ namespace Reportman.Drawing
             {
                 int style = withoutLines ? runStyle & ~(4 | 8) : runStyle;
                 currentFont = EnsureFont(hdc, ref curFontFamily, ref curFontSize, ref curStyle, ref curTmAscent,
-                    runFontFamily, runFontSize, style, baseBold, baseItalic,
+                    runFontFamily, runFontSize, style, false, false,
                     !withoutLines && baseUnderline, !withoutLines && baseStrikeOut,
                     intdpiy, Scale, currentFont);
                 if (runHasColor)
@@ -1357,7 +1359,7 @@ namespace Reportman.Drawing
             for (int k = 0; k < glyphCount; k++)
             {
                 var g = linfo.Glyphs[k];
-                int glyphStyle = (g.Bold ? 1 : 0) | (g.Italic ? 2 : 0) | (g.Underline ? 4 : 0) | (g.StrikeOut ? 8 : 0);
+                int glyphStyle = RunStyleOf(g);
                 string gFontFamily = g.FontFamily ?? origFontName;
                 float gFontSize = g.HasFontSize ? g.FontSize : baseFontSizePt;
                 int gColor = g.Color;

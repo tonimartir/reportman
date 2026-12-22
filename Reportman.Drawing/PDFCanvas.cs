@@ -1247,8 +1247,9 @@ namespace Reportman.Drawing
                         continue;
                     // The font of the glyph, as PDFCompatibleTextShaping selects it
                     FFont.WFontName = FFont.LFontName = string.IsNullOrEmpty(g.FontFamily) ? family : g.FontFamily;
-                    FFont.Bold = bold || g.Bold;
-                    FFont.Italic = italic || g.Italic;
+                    int glyphStyle = g.GetFontStyle(bold, italic);
+                    FFont.Bold = (glyphStyle & 1) > 0;
+                    FFont.Italic = (glyphStyle & 2) > 0;
                     FFont.Style = (FFont.Bold ? 1 : 0) + (FFont.Italic ? 2 : 0) + (FFont.Underline ? 4 : 0) + (FFont.StrikeOut ? 8 : 0);
                     TTFontData adata = GetTTFontData();
                     if (adata != null && !string.IsNullOrEmpty(g.FaceKey) && g.FaceKey != adata.FaceKey)
@@ -1812,8 +1813,9 @@ namespace Reportman.Drawing
                 string newFontFamily = string.IsNullOrEmpty(g.FontFamily) ? originalFontFamily : g.FontFamily;
                 // g.Bold/g.Italic pueden traer solo el estilo del tramo HTML (DirectWrite);
                 // los glifos se conformaron con el de la fuente base sumado
-                bool newBold = originalBold || g.Bold;
-                bool newItalic = originalItalic || g.Italic;
+                int newStyle = g.GetFontStyle(originalBold, originalItalic);
+                bool newBold = (newStyle & 1) > 0;
+                bool newItalic = (newStyle & 2) > 0;
                 float newFontSize = g.HasFontSize ? g.FontSize : originalFontSize;
 
                 if (actualFontFamily != newFontFamily || actualBold != newBold || actualItalic != newItalic || actualFontSize != newFontSize)

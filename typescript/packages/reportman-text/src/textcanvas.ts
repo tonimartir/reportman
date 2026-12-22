@@ -12,7 +12,7 @@ import { PDFFont } from './pdffont.js';
 import { getStdLineSpacing, pdfNameOf } from './stdfonts.js';
 import type { StdLineSpacing } from './stdfonts.js';
 import type { FontInfoProvider, TGlyphPos } from './fonts/ttfontdata.js';
-import { TTFontData } from './fonts/ttfontdata.js';
+import { TTFontData, glyphFontStyle } from './fonts/ttfontdata.js';
 import { CultureSortedMap } from './fonts/culturemap.js';
 import {
   DEFAULT_FONT_WIDTH,
@@ -256,8 +256,9 @@ export class TextCanvas {
         if (!g.hasBackColor) continue;
         // The font of the glyph, as the shaped output selects it
         font.wFontName = font.lFontName = g.fontFamily === null || g.fontFamily === '' ? family : g.fontFamily;
-        font.bold = bold || g.bold;
-        font.italic = italic || g.italic;
+        const glyphStyle = glyphFontStyle(g, bold, italic);
+        font.bold = (glyphStyle & 1) > 0;
+        font.italic = (glyphStyle & 2) > 0;
         font.style = (font.bold ? 1 : 0) + (font.italic ? 2 : 0) + (font.underline ? 4 : 0) + (font.strikeOut ? 8 : 0);
         let adata = this.getTTFontData();
         if (adata !== null && g.faceKey !== null && g.faceKey !== '' && g.faceKey !== adata.faceKey) adata = this.dataForFace(g.faceKey) ?? adata;
