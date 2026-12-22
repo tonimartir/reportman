@@ -12,6 +12,8 @@ import type {
 } from '@reportman/lib';
 import {
   AlignmentFlags,
+  decodeHtmlExpression,
+  encodeHtmlValue,
   HtmlTextParser,
   roundHalfEven,
   MetaFile,
@@ -330,36 +332,40 @@ export class PrintItemText extends PrintPosItem {
   }
 
   /**
-   * Replaces the {{expression}} placeholders of an HTML text with their values
-   * (EvaluateHtmlExpressions); a placeholder that fails to evaluate is kept as it is.
+   * Replaces the {{expression}} and {{{expression}}} placeholders of an HTML text with the result of
+   * their expressions (EvaluateHtmlExpressions). Between two braces the result is a text, printed as it
+   * is; between three it is HTML. The expression can be written as an HTML editor saves it (&gt; for >).
+   * A placeholder that fails to evaluate is kept as it is, and the results are not evaluated again.
    */
   protected evaluateHtmlExpressions(text: string): string {
-    if (text === '') return text;
     const ev = this.report.evaluator;
     let sb = '';
     let pos = 0;
     while (pos < text.length) {
       const start = text.indexOf('{{', pos);
-      if (start < 0) {
-        sb += text.substring(pos);
-        break;
-      }
-      const end = text.indexOf('}}', start + 2);
+      if (start < 0) break;
+      const isHtmlValue = text.charAt(start + 2) === '{';
+      const close = isHtmlValue ? '}}}' : '}}';
+      const first = start + close.length;
+      let end = text.indexOf(close, first);
+      if (isHtmlValue && text.substring(first, end).includes('{{')) end = -1; // The end of another one
       if (end < 0) {
-        sb += text.substring(pos);
-        break;
+        if (!isHtmlValue) break;
+        // Without its end it is text, but another placeholder can follow
+        sb += text.substring(pos, first);
+        pos = first;
+        continue;
       }
       sb += text.substring(pos, start);
-      const expr = trimNet(text.substring(start + 2, end));
+      pos = end + close.length;
       try {
-        const result = ev.evaluateText(expr);
-        sb += result.toString(ev.context);
+        const result = ev.evaluateText(trimNet(decodeHtmlExpression(text.substring(first, end)))).toString(ev.context);
+        sb += isHtmlValue ? result : encodeHtmlValue(result);
       } catch {
-        sb += text.substring(start, end + 2);
+        sb += text.substring(start, pos);
       }
-      pos = end + 2;
     }
-    return sb;
+    return sb + text.substring(pos);
   }
 
   protected textObject(text: string): TextObjectStruct {

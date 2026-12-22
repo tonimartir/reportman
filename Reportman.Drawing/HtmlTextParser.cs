@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
@@ -113,6 +114,7 @@ namespace Reportman.Drawing
         private static readonly Regex BackgroundPartRegex = new Regex(@"[^\s(]+(?:\([^)]*\))?", RegexOptions.Compiled);
         private static readonly Regex SizeRegex = new Regex(@"^(\d*\.?\d+)\s*(pt|px)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private static readonly Regex ColorFunctionRegex = new Regex(@"^(rgb|hsl)a?\(([^)]*)\)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex NonBreakingSpaceRegex = new Regex("&(nbsp|#160|#xa0);", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private static readonly Regex MetaCharsetRegex = new Regex(@"<meta\b[^>]*(charset\s*=|http-equiv\s*=\s*[""']?content-type[""']?)[^>]*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         // The sizes of the CSS keywords, in points, for the usual medium size of 16 pixels
@@ -715,12 +717,55 @@ namespace Reportman.Drawing
             if (string.IsNullOrEmpty(text))
                 return text;
 
+            // The ampersand is the last one: the text of "&amp;quot;" is "&quot;", not a quote
             return text.Replace("&nbsp;", " ")
                        .Replace("&lt;", "<")
                        .Replace("&gt;", ">")
-                       .Replace("&amp;", "&")
                        .Replace("&quot;", "\"")
-                       .Replace("&#39;", "'");
+                       .Replace("&#39;", "'")
+                       .Replace("&amp;", "&");
+        }
+
+        /// <summary>
+        /// A text as HTML, for it to be printed as it is. The characters are the same ones in every
+        /// engine, and no others: a library would encode the accented letters too.
+        /// </summary>
+        /// <param name="text">The text.</param>
+        /// <returns>The HTML of the text.</returns>
+        public static string EncodeText(string text)
+        {
+            return (text ?? string.Empty).Replace("&", "&amp;")
+                                         .Replace("<", "&lt;")
+                                         .Replace(">", "&gt;")
+                                         .Replace("\"", "&quot;")
+                                         .Replace("'", "&#39;");
+        }
+
+        /// <summary>
+        /// An expression written in an HTML text without the entities that an HTML editor puts in it
+        /// (&amp;gt; for &gt;). One written by hand, without them, is left as it is. The strings can be
+        /// between double quotes too, which the evaluator does not know.
+        /// </summary>
+        /// <param name="expression">The expression, as it is in the HTML.</param>
+        /// <returns>The expression to evaluate.</returns>
+        public static string DecodeExpression(string expression)
+        {
+            // The non breaking spaces are the blanks that the editor does not want to lose
+            expression = WebUtility.HtmlDecode(NonBreakingSpaceRegex.Replace(expression, " "));
+            if (expression.IndexOf('"') < 0)
+                return expression;
+            var result = new StringBuilder(expression.Length);
+            char quote = '\0';
+            foreach (char c in expression)
+            {
+                bool isQuote = quote == '\0' ? c == '\'' || c == '"' : c == quote;
+                if (isQuote)
+                    quote = quote == '\0' ? c : '\0';
+                else if (c == '\'')
+                    result.Append('\''); // An apostrophe inside double quotes
+                result.Append(isQuote ? '\'' : c);
+            }
+            return result.ToString();
         }
     }
 

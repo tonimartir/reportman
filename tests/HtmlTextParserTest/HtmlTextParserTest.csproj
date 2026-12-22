@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Reportman.Drawing\Reportman.Drawing.csproj" />
+    <ProjectReference Include="..\..\Reportman.Reporting\Reportman.Reporting.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

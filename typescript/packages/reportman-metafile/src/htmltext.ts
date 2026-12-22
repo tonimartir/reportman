@@ -128,6 +128,34 @@ function decodeReferences(text: string): string {
   return out;
 }
 
+/**
+ * A text as HTML, for it to be printed as it is (EncodeText). The characters are the same ones in
+ * every engine, and no others.
+ */
+export function encodeHtmlValue(text: string): string {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+/**
+ * An expression written in an HTML text without the entities that an HTML editor puts in it
+ * (DecodeExpression): &gt; for >. One written by hand, without them, is left as it is. The strings can
+ * be between double quotes too, which the evaluator does not know.
+ */
+export function decodeHtmlExpression(expression: string): string {
+  // The non breaking spaces are the blanks that the editor does not want to lose
+  expression = decodeReferences(expression.replace(/&(nbsp|#160|#xa0);/gi, ' '));
+  if (!expression.includes('"')) return expression;
+  let result = '';
+  let quote = '';
+  for (const c of expression) {
+    const isQuote = quote === '' ? c === "'" || c === '"' : c === quote;
+    if (isQuote) quote = quote === '' ? c : '';
+    else if (c === "'") result += "'"; // An apostrophe inside double quotes
+    result += isQuote ? "'" : c;
+  }
+  return result;
+}
+
 // The numeric references 0x80-0x9F are read as Windows-1252, as HTML parsers do
 const WIN1252_C1: (number | undefined)[] = [
   0x20ac, undefined, 0x201a, 0x0192, 0x201e, 0x2026, 0x2020, 0x2021, 0x02c6, 0x2030, 0x0160, 0x2039, 0x0152, undefined, 0x017d, undefined,

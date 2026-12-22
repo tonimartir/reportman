@@ -50,7 +50,8 @@ export const BACKGROUND_PROPERTY = stylePropertyRegex('background(?:-color)?');
 
 export function decodeHtmlEntities(text: string): string {
   if (text === '') return text;
-  return text.replaceAll('&nbsp;', ' ').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'");
+  // The ampersand is the last one: the text of "&amp;quot;" is "&quot;", not a quote
+  return text.replaceAll('&nbsp;', ' ').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 }
 
 /** The value of an attribute or of a property (GetValue): the last declaration is the one in force, as in CSS. */

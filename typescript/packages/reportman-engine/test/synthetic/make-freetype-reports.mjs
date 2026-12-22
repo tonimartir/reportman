@@ -448,6 +448,41 @@ const LOREM =
   sheet('ft-html-underline.rep', c, { height: 4000 });
 }
 
+// The expressions of an HTML text: the value of {{ }} is a text, whatever characters it has, and the
+// one of {{{ }}} is HTML; the expression can have the entities of an HTML editor. In labels, in the
+// result of an expression, and in one that is split between two pages (its data is not evaluated again).
+{
+  const html = { ISHTML: true, WIDTH: 9000, HEIGHT: 300 };
+  const texts = [
+    '1. {{M.A}} | <b>{{M.A}} bold</b> | {{M.TAGS}} | {{{M.TAGS}}}',
+    '2. {{M.AMP}} | {{M.QUOTES}} | {{M.B + M.AMP}}',
+    '3. {{IIF(M.N&gt;5,\'hi\',\'lo\')}} | {{IIF(M.B=&quot;other&quot;,\'y\',\'n\')}} | {{IIF(M.N>5,\'a\',\'b\')}} | {{IIF(M.N&nbsp;&lt;&nbsp;5,&#39;a&#39;,&#39;b&#39;)}}',
+    '4. <span style="color:{{M.C}}">colored</span> | {{M.MARKS}} | {{NOTHERE}} | {{{M.A}} | {{{NOTHERE}}}',
+    '5. <u>{{M.LINES}}</u> after',
+  ];
+  const c = texts.map((t, i) => label(t, { ...html, POSY: i * 400, HEIGHT: i === 4 ? 600 : 300 }));
+  c.push(expr("'<i>{{M.A}}</i> '+M.TAGS+' {{M.TAGS}} {{{M.TAGS}}}'", { ...html, POSY: 2700 }));
+  report('ft-html-interpolation.rep', {
+    props: { PAGEHEIGHT: 6000, CUSTOMPAGEHEIGHT: 6000, PAGESIZE: 2 },
+    databases: [],
+    data: [],
+    params: [
+      param('A', 0, 'FRUIT MIX <200G>'), param('B', 0, 'other'), param('C', 0, '#0000ff'), param('N', 1, 10),
+      param('TAGS', 0, '<b>bold</b> a</b>b'), param('AMP', 0, 'R&amp;D & Co'), param('QUOTES', 0, '"quoted" \'single\' &quot; &#39;'),
+      param('MARKS', 0, 'x {{M.B}} y {{{M.B}}}'), param('LINES', 0, 'one <1>\ntwo <2>'),
+      param('LONG', 0, 'Lemons & oranges <10 kg> with {{M.B}} in their text. '.repeat(24)),
+    ],
+    subs: [
+      subreport('', [
+        section('detail', { HEIGHT: 3200 }, c),
+        section('detail', { HEIGHT: 300, AUTOEXPAND: true, AUTOCONTRACT: true }, [
+          expr("'<p style=\"text-align:center\">{{M.LONG}}</p><p>End</p>'", { ...html, WIDTH: 5000, WORDWRAP: true, MULTIPAGE: true }),
+        ]),
+      ], { PRINTONLYIFDATAAVAILABLE: false }),
+    ],
+  });
+}
+
 // Right to left and complex scripts: Arabic and Hebrew paragraphs, numbers and Latin inside them,
 // brackets, alignments, a right to left object without letters, Devanagari, Thai, Japanese, emoji.
 {

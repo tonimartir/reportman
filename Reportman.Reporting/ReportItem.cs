@@ -763,8 +763,11 @@ namespace Reportman.Reporting
             }
         }        
         /// <summary>
-        /// Replaces all {{expression}} placeholders in the given text 
-        /// with evaluated results using the report's Evaluator.
+        /// Replaces the {{expression}} and {{{expression}}} placeholders of an HTML text with the
+        /// result of their expressions. Between two braces the result is a text, printed as it is;
+        /// between three it is HTML. The expression can be written as an HTML editor saves it
+        /// (&amp;gt; for &gt;). A placeholder that can not be evaluated is left as it was, and the
+        /// results are not evaluated again.
         /// Only intended to be called when IsHtml is true.
         /// </summary>
         protected string EvaluateHtmlExpressions(string text)
@@ -776,34 +779,42 @@ namespace Reportman.Reporting
             int pos = 0;
             while (pos < text.Length)
             {
-                int start = text.IndexOf("{{", pos);
+                int start = text.IndexOf("{{", pos, StringComparison.Ordinal);
                 if (start < 0)
-                {
-                    sb.Append(text, pos, text.Length - pos);
                     break;
-                }
-                int end = text.IndexOf("}}", start + 2);
+                bool isHtmlValue = start + 2 < text.Length && text[start + 2] == '{';
+                string close = isHtmlValue ? "}}}" : "}}";
+                int first = start + close.Length;
+                int end = text.IndexOf(close, first, StringComparison.Ordinal);
+                if (isHtmlValue && end >= 0 && text.IndexOf("{{", first, end - first, StringComparison.Ordinal) >= 0)
+                    end = -1; // The end of another one
                 if (end < 0)
                 {
-                    sb.Append(text, pos, text.Length - pos);
-                    break;
+                    if (!isHtmlValue)
+                        break;
+                    // Without its end it is text, but another placeholder can follow
+                    sb.Append(text, pos, first - pos);
+                    pos = first;
+                    continue;
                 }
                 // Append text before {{
                 sb.Append(text, pos, start - pos);
                 // Extract and evaluate expression
-                string expr = text.Substring(start + 2, end - start - 2).Trim();
+                pos = end + close.Length;
                 try
                 {
-                    Variant result = Report.Evaluator.EvaluateText(expr);
-                    sb.Append(result.AsString);
+                    string expr = HtmlTextParser.DecodeExpression(text.Substring(first, end - first)).Trim();
+                    string result = Report.Evaluator.EvaluateText(expr).AsString;
+                    sb.Append(isHtmlValue ? result : HtmlTextParser.EncodeText(result));
                 }
                 catch
                 {
                     // On error, keep the original placeholder
-                    sb.Append(text, start, end + 2 - start);
+                    sb.Append(text, start, pos - start);
                 }
-                pos = end + 2;
             }
+            if (pos < text.Length)
+                sb.Append(text, pos, text.Length - pos);
             return sb.ToString();
         }
     }

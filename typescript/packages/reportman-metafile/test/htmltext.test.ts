@@ -21,11 +21,16 @@ function describeRuns(html: string): string {
     .join('');
 }
 
-const lines = readFileSync(CASES, 'utf8').split(/\r?\n/);
 const cases: [string, string][] = [];
-lines.forEach((line, i) => {
-  if (line.startsWith('> ')) cases.push([line.substring(2), (lines[i + 1] as string).substring(2)]);
-});
+const addCases = (file: URL, mark: string): void => {
+  const lines = readFileSync(file, 'utf8').split(/\r?\n/);
+  lines.forEach((line, i) => {
+    if (line.startsWith(mark)) cases.push([line.substring(2), (lines[i + 1] as string).substring(2)]);
+  });
+};
+addCases(CASES, '> ');
+// The HTML that the expressions of a text give (reportman-engine/test/html-interpolation.test.ts)
+addCases(new URL('interpolation.txt', CASES), '= ');
 
 describe('HtmlTextParser, the cases of the C# engine', () => {
   it('has cases', () => {
