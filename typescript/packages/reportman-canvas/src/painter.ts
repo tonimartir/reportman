@@ -317,8 +317,12 @@ export class PreviewCanvas extends TextCanvas {
       let posy = arect.top;
       if ((alignment & AlignmentFlags.AlignBottom) > 0) posy = (arect.top + arect.height - recsize.height) | 0;
       if ((alignment & AlignmentFlags.AlignVCenter) > 0) posy = (arect.top + intDiv(arect.height - recsize.height, 2)) | 0;
+      let linesHeight = 0;
       for (let i = 0; i < lines.length; i++) {
         const li = lines[i] as LineInfo;
+        // The top of the line, for the background: topPos is the baseline of a shaped one
+        const lineTop = (posy + (li.glyphs === null ? li.topPos : linesHeight)) | 0;
+        linesHeight = (linesHeight + li.height) | 0;
         let posx = arect.left;
         const lineFlags = lineAlignment(li, alignment, rightToLeft);
         if ((lineFlags & AlignmentFlags.AlignRight) > 0) posx = (arect.left + arect.width - li.width) | 0;
@@ -360,7 +364,7 @@ export class PreviewCanvas extends TextCanvas {
               currpos = arect.width;
               alinedif = -alinedif;
             } else currpos = posx;
-            if (!font.transparent && lwords.length > 0) this.lineBackground(convertToInt32(currpos), posy, li);
+            if (!font.transparent && lwords.length > 0) this.lineBackground(convertToInt32(currpos), lineTop, li);
             for (index = 0; index < lwords.length; index++) {
               this.textOut(convertToInt32(currpos), (posy + li.topPos) | 0, lwords[index] as string, li.width, rightToLeft, lwordinfos[index] as LineInfo, isHtml);
               currpos = currpos + (lwidths[index] as number) + alinedif;
@@ -368,7 +372,7 @@ export class PreviewCanvas extends TextCanvas {
           } else dojustify = false;
         }
         if (!dojustify) {
-          if (!font.transparent) this.lineBackground(posx, posy, li);
+          if (!font.transparent) this.lineBackground(posx, lineTop, li);
           this.textOut(posx, (posy + li.topPos) | 0, astring, li.width, rightToLeft, li, isHtml);
         }
       }
@@ -379,13 +383,13 @@ export class PreviewCanvas extends TextCanvas {
     }
   }
 
-  private lineBackground(posx: number, posy: number, li: LineInfo): void {
+  private lineBackground(posx: number, top: number, li: LineInfo): void {
     const previous = [this.brushColor, this.brushStyle, this.penStyle, this.penColor] as const;
     this.brushColor = this.font.backColor;
     this.penColor = this.font.backColor;
     this.penStyle = 5;
     this.brushStyle = 0;
-    this.rectangle(posx, (posy + li.topPos) | 0, (posx + li.width) | 0, (posy + li.topPos + li.height) | 0);
+    this.rectangle(posx, top, (posx + li.width) | 0, (top + li.height) | 0);
     [this.brushColor, this.brushStyle, this.penStyle, this.penColor] = previous;
   }
 

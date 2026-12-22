@@ -2370,8 +2370,12 @@ namespace Reportman.Drawing
                     posy = arect.Top + (int)((arect.Height - recsize.Height) / 2);
                 }
                 var Lines = linfo;
+                int linesHeight = 0;
                 for (i = 0; i < Lines.Count; i++)
                 {
+                    // The top of the line, for the background: TopPos is the baseline of a shaped one
+                    int lineTop = posy + (Lines[i].Glyphs == null ? Lines[i].TopPos : linesHeight);
+                    linesHeight += Lines[i].Height;
                     posx = arect.Left;
                     int lineAlignment = Lines[i].GetAlignment(Alignment, RightToLeft);
                     // Aligns horz.
@@ -2464,7 +2468,7 @@ namespace Reportman.Drawing
                                 PenColor = Font.BackColor;
                                 PenStyle = 5;
                                 BrushStyle = 0;
-                                Rectangle(Convert.ToInt32(currpos), posy + Lines[i].TopPos, Convert.ToInt32(currpos) + Lines[i].Width, posy + Lines[i].TopPos + Lines[i].Height);
+                                Rectangle(Convert.ToInt32(currpos), lineTop, Convert.ToInt32(currpos) + Lines[i].Width, lineTop + Lines[i].Height);
                                 PenColor = PreviousPenColor;
                                 PenStyle = PreviousPenStyle;
                                 BrushColor = PreviousBrushColor;
@@ -2495,7 +2499,7 @@ namespace Reportman.Drawing
                             PenColor = Font.BackColor;
                             PenStyle = 5;
                             BrushStyle = 0;
-                            Rectangle(posx, posy + Lines[i].TopPos, posx + Lines[i].Width, posy + Lines[i].TopPos + Lines[i].Height);
+                            Rectangle(posx, lineTop, posx + Lines[i].Width, lineTop + Lines[i].Height);
                             PenColor = PreviousPenColor;
                             PenStyle = PreviousPenStyle;
                             BrushColor = PreviousBrushColor;
