@@ -8,7 +8,24 @@
 // reports: implied html/head/body (the whitespace before the content is dropped), void elements,
 // the paragraphs a block closes, the tbody of a table, raw text of script and style, end tags with
 // no element open ignored (a stray </p> opens an empty one), entities decoded and written again,
-// comments removed.
+// comments removed. Between both, the elements that a run cannot hold (lists, headings, links, tables)
+// are rewritten with the supported ones (htmlblocks.ts).
+
+import { rewriteBlocks } from './htmlblocks.js';
+import {
+  COLOR_ATTRIBUTE,
+  COLOR_PROPERTY,
+  decodeHtmlEntities,
+  extractLegacyFontSize,
+  FACE_ATTRIBUTE,
+  FONT_FAMILY_PROPERTY,
+  FONT_SIZE_PROPERTY,
+  getValue,
+  parseColor,
+  parseFontFamily,
+  parseFontSize,
+  STYLE_ATTRIBUTE,
+} from './htmlstyle.js';
 
 /** A span of text with its format (HtmlFormatRun). */
 export interface HtmlFormatRun {
@@ -110,21 +127,21 @@ const WIN1252_C1: (number | undefined)[] = [
 // ---------------------------------------------------------------------------------------------
 // Tokenizer and tree builder
 
-interface HtmlElement {
+export interface HtmlElement {
   kind: 'element';
   name: string;
   attrs: [string, string][];
   children: HtmlNode[];
 }
-interface HtmlText {
+export interface HtmlText {
   kind: 'text';
   value: string;
 }
-interface HtmlComment {
+export interface HtmlComment {
   kind: 'comment';
   value: string;
 }
-type HtmlNode = HtmlElement | HtmlText | HtmlComment;
+export type HtmlNode = HtmlElement | HtmlText | HtmlComment;
 
 type Token =
   | { type: 'start'; name: string; attrs: [string, string][]; selfClosing: boolean }
@@ -143,6 +160,11 @@ const CLOSES_P = new Set([
   'footer', 'header', 'hgroup', 'main', 'menu', 'nav', 'ol', 'p', 'section', 'summary', 'ul', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre',
   'listing', 'form', 'hr', 'plaintext', 'xmp',
 ]);
+// The format elements (HTML5), open again after the block where they were not closed
+const FORMATTING = new Set(['a', 'b', 'big', 'code', 'em', 'font', 'i', 'nobr', 's', 'small', 'strike', 'strong', 'tt', 'u']);
+const INLINE = new Set([...FORMATTING, 'span', 'del', 'ins']);
+const TABLE_PARTS = new Set(['table', 'tbody', 'thead', 'tfoot', 'tr']);
+const CELLS = new Set(['td', 'th', 'caption']);
 const HEADINGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
 // The elements that bound the scope of an element (the default scope of HTML5)
 const SCOPE = new Set(['applet', 'caption', 'html', 'table', 'td', 'th', 'marquee', 'object', 'template']);
@@ -305,11 +327,15 @@ function parseBody(html: string): HtmlElement {
     }
     return false;
   };
+  // The formats not closed yet, null for each cell of a table around them
+  const formats: (HtmlElement | null)[] = [];
+  const pop = (): HtmlElement => {
+    const e = stack.pop() as HtmlElement;
+    if (CELLS.has(e.name)) while (formats.length > 0 && formats.pop() !== null);
+    return e;
+  };
   const popTo = (name: string): void => {
-    while (stack.length > 1) {
-      const e = stack.pop() as HtmlElement;
-      if (e.name === name) break;
-    }
+    while (stack.length > 1) if (pop().name === name) break;
   };
   const closeP = (): void => {
     if (inScope('p', new Set(['button']))) popTo('p');
@@ -319,6 +345,38 @@ function parseBody(html: string): HtmlElement {
     current().children.push(el);
     if (push) stack.push(el);
     return el;
+  };
+  // Opens again the formats that a block closed: <p><b>a</p><p>b</p>
+  const reopenFormats = (): void => {
+    let first = formats.length;
+    while (first > 0 && formats[first - 1] !== null && !stack.includes(formats[first - 1] as HtmlElement)) first--;
+    for (; first < formats.length; first++) {
+      const format = formats[first] as HtmlElement;
+      formats[first] = insert(format.name, format.attrs, true);
+    }
+  };
+  // Closes a format, also when it is not the last one that was open: <b><i>a</b>b</i>, or <b>a<p>b</b>c</p>
+  const closeFormat = (name: string): void => {
+    let index = formats.length - 1;
+    while (index >= 0 && formats[index] !== null && (formats[index] as HtmlElement).name !== name) index--;
+    const format = formats[index];
+    if (format === undefined || format === null) return;
+    formats.splice(index, 1);
+    const position = stack.indexOf(format);
+    if (position < 0) return;
+    const blockPosition = stack.findIndex((e, k) => k > position && !INLINE.has(e.name));
+    if (blockPosition < 0) {
+      // The formats inside it are still open: the next text opens them again
+      stack.length = position;
+      return;
+    }
+    // The block leaves the format, which stays around what the block has now
+    const block = stack[blockPosition] as HtmlElement;
+    const parent = stack[blockPosition - 1] as HtmlElement;
+    parent.children.splice(parent.children.indexOf(block), 1);
+    (stack[position - 1] as HtmlElement).children.push(block);
+    block.children = [{ kind: 'element', name, attrs: format.attrs, children: block.children }];
+    stack.splice(position, blockPosition - position);
   };
   let skipUntil: string | null = null;
   for (const t of tokenize(html)) {
@@ -356,7 +414,9 @@ function parseBody(html: string): HtmlElement {
       }
     }
     if (t.type === 'text') {
-      if (t.value.length > 0) appendText(t.value);
+      if (t.value.length === 0) continue;
+      if (!TABLE_PARTS.has(current().name)) reopenFormats();
+      appendText(t.value);
       continue;
     }
     if (t.type === 'comment') {
@@ -394,7 +454,7 @@ function parseBody(html: string): HtmlElement {
       if (name === 'tr' && (current().name === 'table' || current().name === 'tbody' || current().name === 'thead' || current().name === 'tfoot')) {
         if (current().name === 'table') insert('tbody', [], true);
       } else if (name === 'tr' && (current().name === 'tr' || current().name === 'td' || current().name === 'th')) {
-        while (stack.length > 1 && !['tbody', 'thead', 'tfoot', 'table'].includes(current().name)) stack.pop();
+        while (stack.length > 1 && !['tbody', 'thead', 'tfoot', 'table'].includes(current().name)) pop();
       }
       if ((name === 'td' || name === 'th') && ['table', 'tbody', 'thead', 'tfoot'].includes(current().name)) {
         if (current().name === 'table') insert('tbody', [], true);
@@ -402,8 +462,10 @@ function parseBody(html: string): HtmlElement {
       } else if ((name === 'td' || name === 'th') && inScope('td', new Set(['table']))) popTo('td');
       else if ((name === 'td' || name === 'th') && inScope('th', new Set(['table']))) popTo('th');
       if ((name === 'tbody' || name === 'thead' || name === 'tfoot') && ['tbody', 'thead', 'tfoot'].includes(current().name)) stack.pop();
-      const isVoid = VOID.has(name);
-      insert(name, t.attrs, !isVoid);
+      if (INLINE.has(name) || name === 'br') reopenFormats();
+      const element = insert(name, t.attrs, !VOID.has(name));
+      if (FORMATTING.has(name)) formats.push(element);
+      else if (CELLS.has(name)) formats.push(null);
       continue;
     }
     // End tags
@@ -419,6 +481,16 @@ function parseBody(html: string): HtmlElement {
       continue;
     }
     if (VOID.has(name)) continue;
+    if (FORMATTING.has(name)) {
+      closeFormat(name);
+      continue;
+    }
+    if (HEADINGS.has(name)) {
+      // Any heading closes the one that is open
+      const open = stack.findLast((e) => HEADINGS.has(e.name));
+      if (open !== undefined && inScope(open.name)) popTo(open.name);
+      continue;
+    }
     const scopeStop = name === 'td' || name === 'th' || name === 'tr' || name === 'tbody' || name === 'thead' || name === 'tfoot' ? new Set(['table']) : undefined;
     if (name === 'table') {
       if (inScope('table')) popTo('table');
@@ -473,42 +545,25 @@ const ALLOWED_TAGS = new Set(['b', 'strong', 'i', 'em', 'u', 's', 'del', 'strike
 const ALLOWED_ATTRIBUTES = new Set(['style', 'face', 'size', 'color', 'colspan', 'rowspan']);
 const ALLOWED_CSS = new Set(['color', 'font-family', 'font-size']);
 
-const CSS_COLORS: Record<string, [number, number, number]> = {
-  black: [0, 0, 0], silver: [192, 192, 192], gray: [128, 128, 128], grey: [128, 128, 128], white: [255, 255, 255], maroon: [128, 0, 0],
-  red: [255, 0, 0], purple: [128, 0, 128], fuchsia: [255, 0, 255], magenta: [255, 0, 255], green: [0, 128, 0], lime: [0, 255, 0],
-  olive: [128, 128, 0], yellow: [255, 255, 0], navy: [0, 0, 128], blue: [0, 0, 255], teal: [0, 128, 128], aqua: [0, 255, 255],
-  cyan: [0, 255, 255], orange: [255, 165, 0], pink: [255, 192, 203], brown: [165, 42, 42], gold: [255, 215, 0],
-  darkred: [139, 0, 0], darkgreen: [0, 100, 0], darkblue: [0, 0, 139], lightgray: [211, 211, 211], lightgrey: [211, 211, 211],
-  darkgray: [169, 169, 169], darkgrey: [169, 169, 169], violet: [238, 130, 238], indigo: [75, 0, 130], coral: [255, 127, 80],
-  salmon: [250, 128, 114], tomato: [255, 99, 71], crimson: [220, 20, 60], orchid: [218, 112, 214], khaki: [240, 230, 140],
-  beige: [245, 245, 220], ivory: [255, 255, 240], tan: [210, 180, 140], chocolate: [210, 105, 30], firebrick: [178, 34, 34],
-};
-
 /** A CSS color as AngleSharp.Css writes it (rgba), null when it is not one. */
 function cssColor(value: string): string | null {
   const v = value.trim().toLowerCase();
-  let rgba: [number, number, number, number] | null = null;
-  const named = CSS_COLORS[v];
-  if (named !== undefined) rgba = [named[0], named[1], named[2], 1];
-  else if (v === 'transparent') rgba = [0, 0, 0, 0];
-  else {
-    const hex = /^#([0-9a-f]{3,8})$/.exec(v);
-    if (hex !== null) {
-      const h = hex[1] as string;
-      if (h.length === 3 || h.length === 4)
-        rgba = [parseInt(h[0]! + h[0]!, 16), parseInt(h[1]! + h[1]!, 16), parseInt(h[2]! + h[2]!, 16), h.length === 4 ? parseInt(h[3]! + h[3]!, 16) / 255 : 1];
-      else if (h.length === 6 || h.length === 8)
-        rgba = [parseInt(h.substring(0, 2), 16), parseInt(h.substring(2, 4), 16), parseInt(h.substring(4, 6), 16), h.length === 8 ? parseInt(h.substring(6, 8), 16) / 255 : 1];
-    } else {
-      const fn = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(v);
-      if (fn !== null) rgba = [Number(fn[1]), Number(fn[2]), Number(fn[3]), fn[4] === undefined ? 1 : Number(fn[4])];
-    }
+  if (v === 'inherit' || v === 'initial' || v === 'unset' || v === 'currentcolor') return v;
+  if (v === 'transparent') return 'rgba(0, 0, 0, 0)';
+  // AngleSharp.Css reads the arguments of a function with commas, and drops the ones with blanks
+  const fn = /^(?:rgb|hsl)a?\(([^)]*)\)$/.exec(v);
+  if (fn !== null && (fn[1] as string).split(',').length < 3) return null;
+  let opacity = 1;
+  const hex = /^#(?:[0-9a-f]{3}([0-9a-f])|[0-9a-f]{6}([0-9a-f]{2}))$/.exec(v);
+  if (hex !== null) opacity = parseInt(hex[1] !== undefined ? hex[1] + hex[1] : (hex[2] as string), 16) / 255;
+  else if (fn !== null) {
+    const fourth = (fn[1] as string).split(',')[3]?.trim();
+    if (fourth !== undefined) opacity = fourth.endsWith('%') ? Number(fourth.slice(0, -1)) / 100 : Number(fourth);
   }
-  if (rgba === null) {
-    if (v === 'inherit' || v === 'initial' || v === 'unset' || v === 'currentcolor') return v;
-    return null;
-  }
-  return 'rgba(' + String(rgba[0]) + ', ' + String(rgba[1]) + ', ' + String(rgba[2]) + ', ' + String(Math.round(rgba[3] * 1000) / 1000) + ')';
+  if (opacity <= 0) return 'rgba(0, 0, 0, 0)';
+  const bgr = parseColor(v);
+  if (bgr === null) return null;
+  return 'rgba(' + String(bgr & 0xff) + ', ' + String((bgr >> 8) & 0xff) + ', ' + String((bgr >> 16) & 0xff) + ', ' + String(Math.round(opacity * 1000) / 1000) + ')';
 }
 
 /** A font-family value as AngleSharp.Css writes it: names as identifiers, strings double quoted. */
@@ -658,7 +713,9 @@ export function normalizeSupportedHtml(htmlText: string): string {
   if (isNullOrWhiteSpace(htmlText) || htmlText.indexOf('<') < 0) return htmlText;
   try {
     const withoutCharset = htmlText.replace(META_CHARSET, '');
-    let normalized = innerHtml(parseBody(withoutCharset));
+    const body = parseBody(withoutCharset);
+    rewriteBlocks(body);
+    let normalized = innerHtml(body);
     if (normalized === '') normalized = htmlText;
     const fragment = parseFragment(normalized);
     sanitizeNode(fragment);
@@ -685,100 +742,44 @@ function parseFragment(html: string): HtmlElement {
 // The runs (HtmlTextParser.Parse)
 
 const TAG_REGEX = /<(\/?)(\w+)([^>]*)>/gi;
-const STYLE_REGEX = /font-family\s*:\s*'?([^';]+)'?/i;
-const SIZE_REGEX = /font-size\s*:\s*'?(\d+)(pt|px)?'?/i;
-const COLOR_REGEX = /(?<![-\w])color\s*[:=]\s*['"]?([^;'"\s>]+)/i;
-
-function decodeHtmlEntities(text: string): string {
-  if (text === '') return text;
-  return text.replaceAll('&nbsp;', ' ').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'");
-}
-
-function extractFontFamily(attributes: string): string {
-  const m = STYLE_REGEX.exec(attributes);
-  return m !== null ? (m[1] as string) : '';
-}
-
-function extractColorValue(attributes: string): number | null {
-  const m = COLOR_REGEX.exec(attributes);
-  if (m === null) return null;
-  let val = (m[1] as string).trim();
-  if (val === '') return null;
-  if (val.startsWith('#')) {
-    val = val.substring(1);
-    const hex = (s: string): number => {
-      if (!/^[0-9a-fA-F]+$/.test(s)) throw new Error('Could not find any recognizable digits.');
-      return parseInt(s, 16);
-    };
-    if (val.length === 6) return hex(val.substring(0, 2)) | (hex(val.substring(2, 4)) << 8) | (hex(val.substring(4, 6)) << 16);
-    if (val.length === 3) return hex(val[0]! + val[0]!) | (hex(val[1]! + val[1]!) << 8) | (hex(val[2]! + val[2]!) << 16);
-    return null;
+/** The format of a tag applied to a run (ApplyFormat). */
+function applyFormat(run: HtmlFormatRun, tagName: string, attributes: string): void {
+  switch (tagName) {
+    case 'b':
+    case 'strong':
+      run.bold = true;
+      break;
+    case 'i':
+    case 'em':
+      run.italic = true;
+      break;
+    case 'u':
+      run.underline = true;
+      break;
+    case 's':
+    case 'del':
+    case 'strike':
+      run.strikeOut = true;
+      break;
   }
-  switch (val.toLowerCase()) {
-    case 'red':
-      return 0x0000ff;
-    case 'blue':
-      return 0xff0000;
-    case 'green':
-      return 0x008000;
-    case 'black':
-      return 0x000000;
-    case 'white':
-      return 0xffffff;
-    case 'yellow':
-      return 0x00ffff;
-    case 'orange':
-      return 0x00a5ff;
-    case 'purple':
-      return 0x800080;
-    case 'gray':
-    case 'grey':
-      return 0x808080;
-    default:
-      return null;
+
+  const style = getValue(STYLE_ATTRIBUTE, attributes);
+  let family = parseFontFamily(getValue(FONT_FAMILY_PROPERTY, style));
+  let size = parseFontSize(getValue(FONT_SIZE_PROPERTY, style));
+  if (tagName === 'font') {
+    // Legacy <font face="Arial" size="3">
+    if (family === '') family = parseFontFamily(getValue(FACE_ATTRIBUTE, attributes));
+    if (size <= 0) size = extractLegacyFontSize(attributes);
   }
-}
-
-function extractFontSize(attributes: string): number {
-  const m = SIZE_REGEX.exec(attributes);
-  if (m !== null) return parseInt(m[1] as string, 10);
-  return 0;
-}
-
-function extractFontFace(attributes: string): string {
-  let m = /face\s*=\s*"([^"]+)"/i.exec(attributes);
-  if (m !== null) return m[1] as string;
-  m = /face\s*=\s*'([^']+)'/i.exec(attributes);
-  if (m !== null) return m[1] as string;
-  m = /face\s*=\s*([^\s>]+)/i.exec(attributes);
-  if (m !== null) return (m[1] as string).trim();
-  return '';
-}
-
-function extractLegacyFontSize(attributes: string): number {
-  const m = /size\s*=\s*"?(\d+)"?/i.exec(attributes);
-  if (m === null) return 0;
-  const size = parseInt(m[1] as string, 10);
-  const after = m.index + m[0].length;
-  const hasPtSuffix = after + 1 < attributes.length && attributes.substring(after, after + 2).toLowerCase() === 'pt';
-  if (hasPtSuffix) return size;
-  switch (size) {
-    case 1:
-      return 8;
-    case 2:
-      return 10;
-    case 3:
-      return 12;
-    case 4:
-      return 14;
-    case 5:
-      return 18;
-    case 6:
-      return 24;
-    case 7:
-      return 36;
-    default:
-      return size;
+  if (family !== '') run.fontFamily = family;
+  if (size > 0) {
+    run.fontSize = size;
+    run.hasFontSize = true;
+  }
+  const color = parseColor(getValue(COLOR_PROPERTY, style)) ?? parseColor(getValue(COLOR_ATTRIBUTE, attributes));
+  if (color !== null) {
+    run.color = color;
+    run.hasColor = true;
   }
 }
 
@@ -814,17 +815,17 @@ export const HtmlTextParser = {
   normalizeSupportedHtml,
 
   /**
-   * The styled runs of an HTML fragment (Parse): b/strong, i/em, u, s/del/strike, span with the
-   * family, size and color of its style, the legacy font (face, size 1-7 or in points, color),
-   * line breaks for br and the end of p, div and tr, a space after a cell; consecutive runs with
-   * the same style merged. An empty list for an empty text.
+   * The styled runs of an HTML fragment (Parse): b/strong, i/em, u, s/del/strike, the family, size
+   * and color of the style of any tag, the legacy font (face, size 1-7 or in points, color), line
+   * breaks for br and the end of p and div; lists, headings, links and tables as lines of text;
+   * consecutive runs with the same style merged. An empty list for an empty text.
    */
   parse(htmlText: string | null, defaultFontFamily = ''): HtmlFormatRun[] {
     const runs: HtmlFormatRun[] = [];
     if (htmlText === null || htmlText === '') return runs;
     const preprocessed = normalizeSupportedHtml(htmlText);
     const normalizedHtml = preprocessed.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
-    const currentRun: HtmlFormatRun = {
+    let currentRun: HtmlFormatRun = {
       text: '',
       bold: false,
       italic: false,
@@ -837,10 +838,8 @@ export const HtmlTextParser = {
       hasColor: false,
     };
     let lastIndex = 0;
-    const fontFamilyStack: string[] = [defaultFontFamily];
-    const fontSizeStack: number[] = [0];
-    const colorStack: number[] = [-1];
-    const peek = <T>(s: T[]): T => s[s.length - 1] as T;
+    // The format outside each open tag, to go back to it when the tag closes
+    const openTags: { tag: string; outside: HtmlFormatRun }[] = [];
     const addSpecialText = (text: string): void => {
       const r = cloneRun(currentRun);
       r.text = text;
@@ -861,95 +860,18 @@ export const HtmlTextParser = {
       const tagName = (match[2] as string).toLowerCase();
       const tagAttributes = match[3] as string;
       if (!isClosing) {
-        switch (tagName) {
-          case 'b':
-          case 'strong':
-            currentRun.bold = true;
-            break;
-          case 'i':
-          case 'em':
-            currentRun.italic = true;
-            break;
-          case 'u':
-            currentRun.underline = true;
-            break;
-          case 's':
-          case 'del':
-          case 'strike':
-            currentRun.strikeOut = true;
-            break;
-          case 'span':
-          case 'font': {
-            const family = tagName === 'span' ? extractFontFamily(tagAttributes) : extractFontFace(tagAttributes);
-            if (family !== '') {
-              fontFamilyStack.push(family);
-              currentRun.fontFamily = family;
-            } else fontFamilyStack.push(currentRun.fontFamily as string);
-            const size = tagName === 'span' ? extractFontSize(tagAttributes) : extractLegacyFontSize(tagAttributes);
-            if (size > 0) {
-              fontSizeStack.push(size);
-              currentRun.fontSize = size;
-              currentRun.hasFontSize = true;
-            } else fontSizeStack.push(currentRun.fontSize);
-            const color = extractColorValue(tagAttributes);
-            if (color !== null) {
-              colorStack.push(color);
-              currentRun.color = color;
-              currentRun.hasColor = true;
-            } else colorStack.push(peek(colorStack));
-            break;
-          }
-          case 'br':
-            addSpecialText('\n');
-            break;
+        if (tagName === 'br') addSpecialText('\n');
+        else {
+          openTags.push({ tag: tagName, outside: cloneRun(currentRun) });
+          applyFormat(currentRun, tagName, tagAttributes);
         }
       } else {
+        const index = openTags.findLastIndex((open) => open.tag === tagName);
+        if (index >= 0) {
+          currentRun = (openTags[index] as { outside: HtmlFormatRun }).outside;
+          openTags.length = index;
+        }
         switch (tagName) {
-          case 'b':
-          case 'strong':
-            currentRun.bold = false;
-            break;
-          case 'i':
-          case 'em':
-            currentRun.italic = false;
-            break;
-          case 'u':
-            currentRun.underline = false;
-            break;
-          case 's':
-          case 'del':
-          case 'strike':
-            currentRun.strikeOut = false;
-            break;
-          case 'span':
-          case 'font':
-            if (fontFamilyStack.length > 1) {
-              fontFamilyStack.pop();
-              currentRun.fontFamily = peek(fontFamilyStack);
-            }
-            if (fontSizeStack.length > 1) {
-              fontSizeStack.pop();
-              const peekSize = peek(fontSizeStack);
-              if (peekSize > 0) {
-                currentRun.fontSize = peekSize;
-                currentRun.hasFontSize = true;
-              } else {
-                currentRun.fontSize = 0;
-                currentRun.hasFontSize = false;
-              }
-            }
-            if (colorStack.length > 1) {
-              colorStack.pop();
-              const peekColor = peek(colorStack);
-              if (peekColor >= 0) {
-                currentRun.color = peekColor;
-                currentRun.hasColor = true;
-              } else {
-                currentRun.color = 0;
-                currentRun.hasColor = false;
-              }
-            }
-            break;
           case 'p':
           case 'div':
           case 'tr':

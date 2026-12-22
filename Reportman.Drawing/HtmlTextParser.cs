@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
 using Ganss.Xss;
 
@@ -65,14 +67,33 @@ namespace Reportman.Drawing
     /// Parses a supported subset of HTML markup into a list of styled <see cref="HtmlFormatRun"/>
     /// segments, sanitizing and normalizing the input and resolving inline tags such as
     /// b/i/u/s, span and legacy font into bold, italic, font family, size and color attributes.
+    /// Lists, headings, links and tables are printed as lines of text (see <see cref="HtmlBlockRewriter"/>).
     /// </summary>
     public static class HtmlTextParser
     {
         private static readonly Regex TagRegex = new Regex(@"<(/?)(\w+)([^>]*)>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-        private static readonly Regex StyleRegex = new Regex(@"font-family\s*:\s*'?([^';]+)'?", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-        private static readonly Regex SizeRegex = new Regex(@"font-size\s*:\s*'?(\d+)(pt|px)?'?", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-        private static readonly Regex ColorRegex = new Regex(@"(?<![-\w])color\s*[:=]\s*['""]?([^;'""\s>]+)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex StyleAttribute = AttributeRegex("style");
+        private static readonly Regex FaceAttribute = AttributeRegex("face");
+        private static readonly Regex ColorAttribute = AttributeRegex("color");
+        private static readonly Regex FontFamilyProperty = StylePropertyRegex("font-family");
+        private static readonly Regex FontSizeProperty = StylePropertyRegex("font-size");
+        private static readonly Regex ColorProperty = StylePropertyRegex("color");
+        private static readonly Regex SizeRegex = new Regex(@"^(\d*\.?\d+)\s*(pt|px)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex ColorFunctionRegex = new Regex(@"^(rgb|hsl)a?\(([^)]*)\)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         private static readonly Regex MetaCharsetRegex = new Regex(@"<meta\b[^>]*(charset\s*=|http-equiv\s*=\s*[""']?content-type[""']?)[^>]*>", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        // The sizes of the CSS keywords, in points, for the usual medium size of 16 pixels
+        private static readonly Dictionary<string, float> KeywordSizes = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "xx-small", 6.75f }, { "x-small", 7.5f }, { "small", 9.75f }, { "medium", 12f },
+            { "large", 13.5f }, { "x-large", 18f }, { "xx-large", 24f }
+        };
+
+        // Names that are not a font: the text keeps the one it had
+        private static readonly HashSet<string> GenericFontFamilies = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "inherit", "initial", "unset"
+        };
 
         private sealed class HtmlCharsetEncodingProvider : EncodingProvider
         {
@@ -140,14 +161,8 @@ namespace Reportman.Drawing
             int lastIndex = 0;
             var matches = TagRegex.Matches(normalizedHtml);
 
-            var fontFamilyStack = new Stack<string>();
-            fontFamilyStack.Push(defaultFontFamily);
-            
-            var fontSizeStack = new Stack<float>();
-            fontSizeStack.Push(0);
-
-            var colorStack = new Stack<int>();
-            colorStack.Push(-1); // -1 = no color override
+            // The format outside each open tag, to go back to it when the tag closes
+            var openTags = new Stack<KeyValuePair<string, HtmlFormatRun>>();
 
             void AddSpecialText(string text)
             {
@@ -179,167 +194,30 @@ namespace Reportman.Drawing
 
                 if (!isClosing)
                 {
-                    switch (tagName)
+                    if (tagName == "br")
                     {
-                        case "b":
-                        case "strong":
-                            currentRun.Bold = true;
-                            break;
-                        case "i":
-                        case "em":
-                            currentRun.Italic = true;
-                            break;
-                        case "u":
-                            currentRun.Underline = true;
-                            break;
-                        case "s":
-                        case "del":
-                        case "strike":
-                            currentRun.StrikeOut = true;
-                            break;
-                        case "span":
-                            string family = ExtractFontFamily(tagAttributes);
-                            if (!string.IsNullOrEmpty(family))
-                            {
-                                fontFamilyStack.Push(family);
-                                currentRun.FontFamily = family;
-                            }
-                            else
-                            {
-                                fontFamilyStack.Push(currentRun.FontFamily); // Push current to keep stack balanced
-                            }
-                            float size = ExtractFontSize(tagAttributes);
-                            if (size > 0)
-                            {
-                                fontSizeStack.Push(size);
-                                currentRun.FontSize = size;
-                                currentRun.HasFontSize = true;
-                            }
-                            else
-                            {
-                                fontSizeStack.Push(currentRun.FontSize);
-                            }
-                            {
-                                int spanColor;
-                                if (ExtractColorValue(tagAttributes, out spanColor))
-                                {
-                                    colorStack.Push(spanColor);
-                                    currentRun.Color = spanColor;
-                                    currentRun.HasColor = true;
-                                }
-                                else
-                                {
-                                    colorStack.Push(colorStack.Peek());
-                                }
-                            }
-                            break;
-                        case "font": // Legacy <font face="Arial" color="#ff0000"> support
-                            string face = ExtractFontFace(tagAttributes);
-                            if (!string.IsNullOrEmpty(face))
-                            {
-                                fontFamilyStack.Push(face);
-                                currentRun.FontFamily = face;
-                            }
-                            else
-                            {
-                                fontFamilyStack.Push(currentRun.FontFamily);
-                            }
-                            float fsize = ExtractLegacyFontSize(tagAttributes);
-                            if (fsize > 0)
-                            {
-                                fontSizeStack.Push(fsize);
-                                currentRun.FontSize = fsize;
-                                currentRun.HasFontSize = true;
-                            }
-                            else
-                            {
-                                fontSizeStack.Push(currentRun.FontSize);
-                            }
-                            {
-                                int fontColor;
-                                if (ExtractColorValue(tagAttributes, out fontColor))
-                                {
-                                    colorStack.Push(fontColor);
-                                    currentRun.Color = fontColor;
-                                    currentRun.HasColor = true;
-                                }
-                                else
-                                {
-                                    colorStack.Push(colorStack.Peek());
-                                }
-                            }
-                            break;
-                        case "br":
-                            AddSpecialText("\n");
-                            break;
-                        case "p":
-                        case "div":
-                            break;
-                        case "tr":
-                            break;
-                        case "td":
-                        case "th":
-                            break;
+                        AddSpecialText("\n");
+                    }
+                    else
+                    {
+                        openTags.Push(new KeyValuePair<string, HtmlFormatRun>(tagName, currentRun.Clone()));
+                        ApplyFormat(currentRun, tagName, tagAttributes);
                     }
                 }
                 else
                 {
+                    if (openTags.Any(tag => tag.Key == tagName))
+                    {
+                        KeyValuePair<string, HtmlFormatRun> openTag;
+                        do
+                        {
+                            openTag = openTags.Pop();
+                        }
+                        while (openTag.Key != tagName);
+                        currentRun = openTag.Value;
+                    }
                     switch (tagName)
                     {
-                        case "b":
-                        case "strong":
-                            currentRun.Bold = false;
-                            break;
-                        case "i":
-                        case "em":
-                            currentRun.Italic = false;
-                            break;
-                        case "u":
-                            currentRun.Underline = false;
-                            break;
-                        case "s":
-                        case "del":
-                        case "strike":
-                            currentRun.StrikeOut = false;
-                            break;
-                        case "span":
-                        case "font":
-                            if (fontFamilyStack.Count > 1)
-                            {
-                                fontFamilyStack.Pop();
-                                currentRun.FontFamily = fontFamilyStack.Peek();
-                            }
-                            if (fontSizeStack.Count > 1)
-                            {
-                                fontSizeStack.Pop();
-                                float peekSize = fontSizeStack.Peek();
-                                if (peekSize > 0)
-                                {
-                                    currentRun.FontSize = peekSize;
-                                    currentRun.HasFontSize = true;
-                                }
-                                else
-                                {
-                                    currentRun.FontSize = 0;
-                                    currentRun.HasFontSize = false;
-                                }
-                            }
-                            if (colorStack.Count > 1)
-                            {
-                                colorStack.Pop();
-                                int peekColor = colorStack.Peek();
-                                if (peekColor >= 0)
-                                {
-                                    currentRun.Color = peekColor;
-                                    currentRun.HasColor = true;
-                                }
-                                else
-                                {
-                                    currentRun.Color = 0;
-                                    currentRun.HasColor = false;
-                                }
-                            }
-                            break;
                         case "p":
                         case "div":
                         case "tr":
@@ -369,6 +247,54 @@ namespace Reportman.Drawing
             }
 
             return MergeConsecutiveRunsWithSameStyle(runs);
+        }
+
+        private static void ApplyFormat(HtmlFormatRun run, string tagName, string attributes)
+        {
+            switch (tagName)
+            {
+                case "b":
+                case "strong":
+                    run.Bold = true;
+                    break;
+                case "i":
+                case "em":
+                    run.Italic = true;
+                    break;
+                case "u":
+                    run.Underline = true;
+                    break;
+                case "s":
+                case "del":
+                case "strike":
+                    run.StrikeOut = true;
+                    break;
+            }
+
+            string style = GetValue(StyleAttribute, attributes);
+            string family = ParseFontFamily(GetValue(FontFamilyProperty, style));
+            float size = ParseFontSize(GetValue(FontSizeProperty, style));
+            if (tagName == "font") // Legacy <font face="Arial" size="3"> support
+            {
+                if (family.Length == 0)
+                    family = ParseFontFamily(GetValue(FaceAttribute, attributes));
+                if (size <= 0)
+                    size = ExtractLegacyFontSize(attributes);
+            }
+
+            if (family.Length > 0)
+                run.FontFamily = family;
+            if (size > 0)
+            {
+                run.FontSize = size;
+                run.HasFontSize = true;
+            }
+            if (TryParseColor(GetValue(ColorProperty, style), out int color) ||
+                TryParseColor(GetValue(ColorAttribute, attributes), out color))
+            {
+                run.Color = color;
+                run.HasColor = true;
+            }
         }
 
         private static List<HtmlFormatRun> MergeConsecutiveRunsWithSameStyle(List<HtmlFormatRun> runs)
@@ -416,6 +342,7 @@ namespace Reportman.Drawing
                 string htmlWithoutCharsetDeclarations = MetaCharsetRegex.Replace(htmlText, string.Empty);
                 var parser = new HtmlParser();
                 var document = parser.ParseDocument(htmlWithoutCharsetDeclarations);
+                HtmlBlockRewriter.Rewrite(document);
                 string normalizedHtml = document.Body?.InnerHtml;
 
                 if (string.IsNullOrEmpty(normalizedHtml))
@@ -473,99 +400,136 @@ namespace Reportman.Drawing
             return sanitizer;
         }
 
-        private static string ExtractFontFamily(string attributes)
+        private static Regex AttributeRegex(string name)
         {
-            var match = StyleRegex.Match(attributes);
-            if (match.Success && match.Groups.Count > 1)
+            return new Regex(@"(?<![-\w])" + name + @"\s*=\s*(?:""(?<value>[^""]*)""|'(?<value>[^']*)'|(?<value>[^\s>]+))",
+                RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        }
+
+        private static Regex StylePropertyRegex(string name)
+        {
+            return new Regex(@"(?:^|;)\s*" + name + @"\s*:\s*(?<value>[^;!]+)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        }
+
+        private static string GetValue(Regex regex, string text)
+        {
+            // The last declaration of a property is the one in force, as in CSS
+            var matches = regex.Matches(text);
+            return matches.Count == 0 ? string.Empty : DecodeHtmlEntities(matches[matches.Count - 1].Groups["value"].Value).Trim();
+        }
+
+        /// <summary>
+        /// Takes out of a style the declarations that say nothing here (a relative size, a generic font,
+        /// an inherited color), for them not to hide the ones of its container when both are joined.
+        /// </summary>
+        internal static string RemoveUnknownFormat(string style)
+        {
+            if (ParseFontFamily(GetValue(FontFamilyProperty, style)).Length == 0)
+                style = FontFamilyProperty.Replace(style, string.Empty);
+            if (ParseFontSize(GetValue(FontSizeProperty, style)) <= 0)
+                style = FontSizeProperty.Replace(style, string.Empty);
+            if (!TryParseColor(GetValue(ColorProperty, style), out _))
+                style = ColorProperty.Replace(style, string.Empty);
+            return style;
+        }
+
+        private static string ParseFontFamily(string families)
+        {
+            foreach (string family in families.Split(','))
             {
-                return match.Groups[1].Value;
+                string name = family.Trim(' ', '"', '\'');
+                if (name.Length > 0 && !GenericFontFamilies.Contains(name))
+                    return name;
             }
             return string.Empty;
         }
 
-        private static bool ExtractColorValue(string attributes, out int color)
+        private static float ParseFontSize(string value)
+        {
+            if (KeywordSizes.TryGetValue(value, out float size))
+                return size;
+            // Sizes relative to the one of the item (em, %) are not known here: the text keeps its size.
+            // A pixel is a point, as it has always been in the reports and in the Delphi engine.
+            var match = SizeRegex.Match(value.Trim('\''));
+            if (!match.Success || !float.TryParse(match.Groups[1].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out size))
+                return 0f;
+            return size;
+        }
+
+        private static bool TryParseColor(string value, out int color)
         {
             color = 0;
-            var match = ColorRegex.Match(attributes);
-            if (!match.Success) return false;
-            
-            string val = match.Groups[1].Value.Trim();
-            if (string.IsNullOrEmpty(val)) return false;
-            
-            // Parse #RRGGBB or #RGB
-            if (val.StartsWith("#"))
-            {
-                val = val.Substring(1);
-                int r, g, b;
-                if (val.Length == 6)
-                {
-                    r = Convert.ToInt32(val.Substring(0, 2), 16);
-                    g = Convert.ToInt32(val.Substring(2, 2), 16);
-                    b = Convert.ToInt32(val.Substring(4, 2), 16);
-                    color = r | (g << 8) | (b << 16); // BGR format (matches TColor/Win32)
-                    return true;
-                }
-                else if (val.Length == 3)
-                {
-                    r = Convert.ToInt32("" + val[0] + val[0], 16);
-                    g = Convert.ToInt32("" + val[1] + val[1], 16);
-                    b = Convert.ToInt32("" + val[2] + val[2], 16);
-                    color = r | (g << 8) | (b << 16);
-                    return true;
-                }
+            if (value.Length == 0)
                 return false;
-            }
-            
-            // Named colors
-            switch (val.ToLowerInvariant())
-            {
-                case "red":    color = 0x0000FF; return true;
-                case "blue":   color = 0xFF0000; return true;
-                case "green":  color = 0x008000; return true;
-                case "black":  color = 0x000000; return true;
-                case "white":  color = 0xFFFFFF; return true;
-                case "yellow": color = 0x00FFFF; return true;
-                case "orange": color = 0x00A5FF; return true;
-                case "purple": color = 0x800080; return true;
-                case "gray":   color = 0x808080; return true;
-                case "grey":   color = 0x808080; return true;
-                default: return false;
-            }
-        }
-        
-        private static float ExtractFontSize(string attributes)
-        {
-            var match = SizeRegex.Match(attributes);
-            if (match.Success)
-            {
-                if (float.TryParse(match.Groups[1].Value, out float size))
-                {
-                    return size;
-                }
-            }
-            return 0f;
+
+            if (value[0] == '#')
+                return TryParseHexColor(value.Substring(1), out color);
+
+            var function = ColorFunctionRegex.Match(value);
+            if (function.Success)
+                return TryParseColorFunction(function.Groups[1].Value, function.Groups[2].Value, out color);
+
+            var named = System.Drawing.Color.FromName(value.ToLowerInvariant().Replace("grey", "gray"));
+            if (!named.IsKnownColor || named.IsSystemColor || named.A == 0)
+                return false;
+            color = ToBgr(named.R, named.G, named.B);
+            return true;
         }
 
-        private static string ExtractFontFace(string attributes)
+        private static bool TryParseHexColor(string digits, out int color)
         {
-            var match = Regex.Match(attributes, @"face\s*=\s*""([^""]+)""", RegexOptions.IgnoreCase);
-            if (match.Success)
-            {
-                return match.Groups[1].Value;
-            }
-            match = Regex.Match(attributes, @"face\s*=\s*'([^']+)'", RegexOptions.IgnoreCase);
-            if (match.Success)
-            {
-                return match.Groups[1].Value;
-            }
-            match = Regex.Match(attributes, @"face\s*=\s*([^\s>]+)", RegexOptions.IgnoreCase);
-            if (match.Success)
-            {
-                return match.Groups[1].Value.Trim();
-            }
-            return string.Empty;
+            color = 0;
+            if (digits.Length == 3 || digits.Length == 4)
+                digits = string.Concat(digits.Select(digit => new string(digit, 2)));
+            if ((digits.Length != 6 && digits.Length != 8) ||
+                !int.TryParse(digits.Substring(0, 6), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out int rgb))
+                return false;
+            color = ToBgr(rgb >> 16, (rgb >> 8) & 0xFF, rgb & 0xFF);
+            return true;
         }
-        
+
+        private static bool TryParseColorFunction(string name, string arguments, out int color)
+        {
+            color = 0;
+            bool hsl = string.Equals(name, "hsl", StringComparison.OrdinalIgnoreCase);
+            var values = new List<double>();
+            foreach (string argument in arguments.Split(new[] { ',', '/', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                bool percent = argument.EndsWith("%", StringComparison.Ordinal);
+                string number = percent ? argument.TrimEnd('%') : argument.Replace("deg", string.Empty);
+                if (!double.TryParse(number, NumberStyles.Float, CultureInfo.InvariantCulture, out double value))
+                    return false;
+                // Only the red, green and blue of rgb go from 0 to 255: not the opacity, nor hsl
+                values.Add(!percent ? value : hsl || values.Count >= 3 ? value / 100 : value * 255 / 100);
+            }
+            // The fourth value is the opacity: a transparent color is no color
+            if (values.Count < 3 || (values.Count > 3 && values[3] <= 0))
+                return false;
+
+            if (hsl)
+            {
+                double amplitude = values[1] * Math.Min(values[2], 1 - values[2]);
+                double Channel(double offset)
+                {
+                    double k = (((offset + values[0] / 30) % 12) + 12) % 12;
+                    return 255 * (values[2] - amplitude * Math.Max(-1, Math.Min(Math.Min(k - 3, 9 - k), 1)));
+                }
+                color = ToBgr(Channel(0), Channel(8), Channel(4));
+            }
+            else
+            {
+                color = ToBgr(values[0], values[1], values[2]);
+            }
+            return true;
+        }
+
+        // BGR integer (matches TColor/Win32)
+        private static int ToBgr(double red, double green, double blue)
+        {
+            int Channel(double value) => Math.Max(0, Math.Min(255, (int)Math.Round(value)));
+            return Channel(red) | (Channel(green) << 8) | (Channel(blue) << 16);
+        }
+
         private static float ExtractLegacyFontSize(string attributes)
         {
             var match = Regex.Match(attributes, @"size\s*=\s*""?(\d+)""?", RegexOptions.IgnoreCase);
@@ -606,6 +570,341 @@ namespace Reportman.Drawing
                        .Replace("&amp;", "&")
                        .Replace("&quot;", "\"")
                        .Replace("&#39;", "'");
+        }
+    }
+
+    /// <summary>
+    /// Rewrites, in the parsed document, the elements that <see cref="HtmlTextParser"/> cannot turn into
+    /// runs (lists, headings, links, tables...) with the ones it can. A run only knows about text and its
+    /// format, not about columns or margins, so an item of a list is a line with its marker and a row of
+    /// a table is a line with its cells one after another. The sanitizer deletes whatever is left outside
+    /// the supported subset together with its text.
+    /// </summary>
+    internal sealed class HtmlBlockRewriter
+    {
+        private const string CellSeparator = " | ";
+        private const char NonBreakingSpace = '\u00A0';
+
+        private static readonly char[] Blanks = { ' ', '\t', '\r', '\n' };
+        private static readonly Regex BlanksRegex = new Regex(@"[ \t\r\n]+", RegexOptions.Compiled);
+
+        // Sizes in points of h1 to h6
+        private static readonly string[] HeadingSizes = { "18", "16", "14", "12", "11", "10" };
+
+        private static readonly HashSet<string> SupportedInlineTags = new HashSet<string>
+        {
+            "b", "strong", "i", "em", "u", "s", "del", "strike", "span", "font", "br"
+        };
+
+        private static readonly HashSet<string> BlockTags = new HashSet<string>
+        {
+            "address", "article", "aside", "blockquote", "center", "dd", "details", "dl", "dt", "fieldset", "figcaption",
+            "figure", "footer", "form", "header", "legend", "li", "main", "nav", "pre", "section", "summary"
+        };
+
+        // Their content is not text of the document
+        private static readonly HashSet<string> DiscardedTags = new HashSet<string>
+        {
+            "audio", "button", "canvas", "hr", "iframe", "img", "input", "math", "noscript", "object", "script", "select",
+            "style", "svg", "template", "textarea", "title", "video"
+        };
+
+        private readonly IDocument document;
+        // Lines made here, and which of them come from a list or a table
+        private readonly HashSet<INode> newLines = new HashSet<INode>();
+        private readonly HashSet<INode> listOrTableLines = new HashSet<INode>();
+
+        private HtmlBlockRewriter(IDocument document)
+        {
+            this.document = document;
+        }
+
+        /// <summary>Rewrites the unsupported elements of the body of the document, in place.</summary>
+        /// <param name="document">The parsed document to change.</param>
+        public static void Rewrite(IDocument document)
+        {
+            if (document.Body != null)
+                new HtmlBlockRewriter(document).RewriteChildren(document.Body, 0);
+        }
+
+        private void RewriteChildren(IElement parent, int listLevel)
+        {
+            foreach (IElement element in parent.Children.ToArray())
+                RewriteElement(element, listLevel);
+        }
+
+        private void RewriteElement(IElement element, int listLevel)
+        {
+            string name = element.LocalName;
+            if (DiscardedTags.Contains(name))
+            {
+                element.Remove();
+                return;
+            }
+            if (IsList(element) || name == "table")
+            {
+                CollapseBlanks(element);
+                ReplaceWithLines(element, IsList(element) ? ListLines(element, listLevel) : TableLines(element, listLevel));
+                return;
+            }
+
+            RewriteChildren(element, listLevel);
+            if (name.Length == 2 && name[0] == 'h' && name[1] >= '1' && name[1] <= '6')
+            {
+                string size = "font-size: " + HeadingSizes[name[1] - '1'] + "pt";
+                IElement line = MoveChildren(element, "p", JoinStyles(size, GetStyle(element)));
+                WrapChildren(line, "b");
+                ReplaceWithLines(element, new List<IElement> { line });
+            }
+            else if (IsLine(element) || BlockTags.Contains(name))
+            {
+                // A div with only supported content is left as it is
+                if (!IsLine(element) || element.Children.Any(newLines.Contains))
+                    ReplaceWithLines(element, SplitIntoLines(element));
+            }
+            else if (!SupportedInlineTags.Contains(name))
+            {
+                element.Replace(MoveChildren(element, name == "ins" ? "u" : "span", GetStyle(element)));
+            }
+        }
+
+        private List<IElement> ListLines(IElement list, int level)
+        {
+            var lines = new List<IElement>();
+            bool ordered = list.LocalName == "ol";
+            if (!int.TryParse(list.GetAttribute("start"), NumberStyles.Integer, CultureInfo.InvariantCulture, out int number))
+                number = 1;
+            string margin = new string(NonBreakingSpace, 2 + 4 * level);
+
+            foreach (IElement item in list.Children.ToArray())
+            {
+                InheritStyle(item, GetStyle(list));
+                if (IsList(item))
+                {
+                    lines.AddRange(ListLines(item, level + 1));
+                    continue;
+                }
+
+                RewriteChildren(item, level + 1);
+                string marker = ordered ? (number++).ToString(CultureInfo.InvariantCulture) + ". " : "\u2022 ";
+                List<IElement> itemLines = SplitIntoLines(item);
+                if (itemLines.Count == 0)
+                    itemLines.Add(CreateElement("div", GetStyle(item)));
+                foreach (IElement line in itemLines)
+                {
+                    // Nested lists and tables have their own margin
+                    if (!listOrTableLines.Contains(line))
+                        line.InsertBefore(document.CreateTextNode(margin + marker), line.FirstChild);
+                    marker = new string(NonBreakingSpace, marker.Length);
+                }
+                lines.AddRange(itemLines);
+            }
+
+            listOrTableLines.UnionWith(lines);
+            return lines;
+        }
+
+        private List<IElement> TableLines(IElement table, int listLevel)
+        {
+            var lines = new List<IElement>();
+            IElement[] rows = table.QuerySelectorAll("caption, tr").Where(row => row.Closest("table") == table).ToArray();
+            // A table without two texts in the same row arranges the page: it is not data to read in one line
+            bool isData = rows.Any(row => row.Children.Count(HasText) > 1 && row.LocalName == "tr");
+            foreach (IElement row in rows)
+            {
+                InheritStyle(row, JoinStyles(GetStyle(table), row.ParentElement == table ? string.Empty : GetStyle(row.ParentElement)));
+                IElement[] cells = row.LocalName == "caption" ? new[] { row } : row.Children.ToArray();
+                foreach (IElement cell in cells)
+                    RewriteChildren(cell, listLevel);
+
+                int count = cells.Length;
+                while (count > 0 && !HasText(cells[count - 1]))
+                    count--;
+                if (count == 0)
+                    continue;
+
+                if (!isData || row.LocalName == "caption" || cells.Any(cell => cell.Children.Any(listOrTableLines.Contains)))
+                {
+                    foreach (IElement cell in cells.Where(HasText))
+                    {
+                        if (cell != row)
+                            InheritStyle(cell, GetStyle(row));
+                        List<IElement> cellLines = SplitIntoLines(cell);
+                        if (cell.LocalName == "th")
+                            cellLines.ForEach(line => WrapChildren(line, "b"));
+                        lines.AddRange(cellLines);
+                    }
+                    continue;
+                }
+
+                IElement rowLine = CreateElement("div", GetStyle(row));
+                for (int index = 0; index < count; index++)
+                {
+                    if (index > 0)
+                        rowLine.AppendChild(document.CreateTextNode(CellSeparator));
+                    rowLine.AppendChild(CellText(cells[index]));
+                }
+                lines.Add(rowLine);
+            }
+
+            listOrTableLines.UnionWith(lines);
+            return lines;
+        }
+
+        // The content of a cell in one line
+        private IElement CellText(IElement cell)
+        {
+            IElement text = CreateElement("span", GetStyle(cell));
+            foreach (IElement lineBreak in cell.QuerySelectorAll("br").ToArray())
+                lineBreak.Replace(document.CreateTextNode(" "));
+            foreach (IElement line in SplitIntoLines(cell))
+            {
+                if (text.HasChildNodes)
+                    text.AppendChild(document.CreateTextNode(" "));
+                text.AppendChild(MoveChildren(line, "span", GetStyle(line)));
+            }
+            if (cell.LocalName == "th")
+                WrapChildren(text, "b");
+            return text;
+        }
+
+        // The content of a block as lines: its paragraphs, and one more for each text outside them
+        private List<IElement> SplitIntoLines(IElement block)
+        {
+            string style = GetStyle(block);
+            var lines = new List<IElement>();
+            IElement textLine = null;
+            foreach (INode node in block.ChildNodes.ToArray())
+            {
+                if (node is IElement element && IsLine(element))
+                {
+                    InheritStyle(element, style);
+                    lines.Add(element);
+                    textLine = null;
+                }
+                else if (textLine != null || !IsBlank(node))
+                {
+                    if (textLine == null)
+                    {
+                        textLine = CreateElement("div", style);
+                        lines.Add(textLine);
+                    }
+                    textLine.AppendChild(node);
+                }
+            }
+
+            foreach (IElement line in lines.Where(line => !listOrTableLines.Contains(line)))
+                TrimLine(line);
+            return lines;
+        }
+
+        private void ReplaceWithLines(IElement element, List<IElement> lines)
+        {
+            newLines.UnionWith(lines);
+            var nodes = new List<INode>(lines);
+            if (nodes.Count > 0 && FollowsText(element))
+                nodes.Insert(0, document.CreateElement("br"));
+            foreach (INode node in nodes)
+                element.Parent.InsertBefore(node, element);
+            element.Remove();
+        }
+
+        // Whether there is text before the node in its line
+        private static bool FollowsText(INode node)
+        {
+            INode previous = node.PreviousSibling;
+            while (previous != null && IsBlank(previous))
+                previous = previous.PreviousSibling;
+            if (previous == null)
+                return node.Parent is IElement parent && SupportedInlineTags.Contains(parent.LocalName) && FollowsText(parent);
+
+            while (previous is IElement element)
+            {
+                if (IsLine(element) || element.LocalName == "br")
+                    return false;
+                previous = element.ChildNodes.LastOrDefault(child => !IsBlank(child));
+            }
+            return true;
+        }
+
+        private static void CollapseBlanks(IElement element)
+        {
+            foreach (IText text in element.GetDescendants().OfType<IText>().ToArray())
+                text.Data = BlanksRegex.Replace(text.Data, " ");
+        }
+
+        private static void TrimLine(IElement line)
+        {
+            if (line.LastChild is IElement last && last.LocalName == "br" && line.ChildNodes.Length > 1)
+                last.Remove();
+            IText[] texts = line.GetDescendants().OfType<IText>().ToArray();
+            if (texts.Length > 0)
+            {
+                texts[0].Data = texts[0].Data.TrimStart(Blanks);
+                texts[texts.Length - 1].Data = texts[texts.Length - 1].Data.TrimEnd(Blanks);
+            }
+        }
+
+        private static bool IsList(IElement element)
+        {
+            return element.LocalName == "ul" || element.LocalName == "ol";
+        }
+
+        private static bool IsLine(IElement element)
+        {
+            return element.LocalName == "p" || element.LocalName == "div";
+        }
+
+        private static bool IsBlank(INode node)
+        {
+            if (node is IElement element && (element.LocalName == "br" || element.QuerySelector("br") != null))
+                return false;
+            return node is IComment || node.TextContent.Trim(Blanks).Length == 0;
+        }
+
+        private static bool HasText(INode node)
+        {
+            return !string.IsNullOrWhiteSpace(node.TextContent);
+        }
+
+        private IElement CreateElement(string name, string style)
+        {
+            IElement element = document.CreateElement(name);
+            if (style.Length > 0)
+                element.SetAttribute("style", style);
+            return element;
+        }
+
+        private IElement MoveChildren(IElement source, string name, string style)
+        {
+            IElement target = CreateElement(name, style);
+            foreach (INode child in source.ChildNodes.ToArray())
+                target.AppendChild(child);
+            return target;
+        }
+
+        private void WrapChildren(IElement element, string name)
+        {
+            element.AppendChild(MoveChildren(element, name, string.Empty));
+        }
+
+        private static string GetStyle(IElement element)
+        {
+            return element.GetAttribute("style") ?? string.Empty;
+        }
+
+        // The style of the container goes first: the last declaration is the one in force
+        private static void InheritStyle(IElement element, string containerStyle)
+        {
+            if (containerStyle.Length > 0)
+                element.SetAttribute("style", JoinStyles(containerStyle, GetStyle(element)));
+        }
+
+        private static string JoinStyles(string first, string second)
+        {
+            if (first.Length > 0)
+                second = HtmlTextParser.RemoveUnknownFormat(second);
+            return first.Length == 0 || second.Length == 0 ? first + second : first + ";" + second;
         }
     }
 
