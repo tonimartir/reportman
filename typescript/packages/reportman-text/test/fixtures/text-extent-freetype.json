@@ -670,21 +670,21 @@
     },
     "extent": [
       152,
-      300
+      465
     ],
     "lineExtent": [
       152,
-      300
+      465
     ],
     "lines": [
       {
         "position": 0,
         "size": 1,
         "width": 152,
-        "height": 300,
-        "topPos": 235,
+        "height": 465,
+        "topPos": 302,
         "lastLine": true,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "A"
       }
     ]
@@ -824,22 +824,22 @@
       "alignment": 4
     },
     "extent": [
-      101,
-      202
+      110,
+      211
     ],
     "lineExtent": [
-      101,
-      202
+      110,
+      211
     ],
     "lines": [
       {
         "position": 0,
         "size": 1,
-        "width": 101,
-        "height": 202,
-        "topPos": 168,
+        "width": 110,
+        "height": 211,
+        "topPos": 171,
         "lastLine": true,
-        "lineHeight": 202.0,
+        "lineHeight": 211.0,
         "text": "A"
       }
     ]
@@ -1279,21 +1279,21 @@
     },
     "extent": [
       858,
-      218
+      338
     ],
     "lineExtent": [
       858,
-      218
+      338
     ],
     "lines": [
       {
         "position": 0,
         "size": 11,
         "width": 858,
-        "height": 218,
-        "topPos": 171,
+        "height": 338,
+        "topPos": 220,
         "lastLine": true,
-        "lineHeight": 218.0,
+        "lineHeight": 338.0,
         "text": "Hello world"
       }
     ]
@@ -1433,22 +1433,22 @@
       "alignment": 2
     },
     "extent": [
-      1353,
-      247
+      1079,
+      258
     ],
     "lineExtent": [
-      1353,
-      247
+      1079,
+      258
     ],
     "lines": [
       {
         "position": 0,
         "size": 11,
-        "width": 1353,
-        "height": 247,
-        "topPos": 205,
+        "width": 1079,
+        "height": 258,
+        "topPos": 209,
         "lastLine": true,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "Hello world"
       }
     ]
@@ -2067,102 +2067,102 @@
       "alignment": 1024
     },
     "extent": [
-      786,
-      2448
+      758,
+      3798
     ],
     "lineExtent": [
-      786,
-      2448
+      758,
+      3798
     ],
     "lines": [
       {
         "position": 0,
         "size": 5,
-        "width": 488,
-        "height": 272,
-        "topPos": 214,
+        "width": 515,
+        "height": 422,
+        "topPos": 275,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "Hello"
       },
       {
         "position": 6,
         "size": 6,
-        "width": 595,
-        "height": 272,
-        "topPos": 486,
+        "width": 631,
+        "height": 422,
+        "topPos": 697,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "world,"
       },
       {
         "position": 13,
         "size": 9,
-        "width": 735,
-        "height": 272,
-        "topPos": 758,
+        "width": 758,
+        "height": 422,
+        "topPos": 1119,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "this is a"
       },
       {
         "position": 23,
         "size": 7,
-        "width": 614,
-        "height": 272,
-        "topPos": 1030,
+        "width": 641,
+        "height": 422,
+        "topPos": 1541,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "test of"
       },
       {
         "position": 31,
+        "size": 6,
+        "width": 690,
+        "height": 422,
+        "topPos": 1963,
+        "lastLine": false,
+        "lineHeight": 422.0,
+        "text": "wrappi"
+      },
+      {
+        "position": 37,
         "size": 7,
-        "width": 775,
-        "height": 272,
-        "topPos": 1302,
+        "width": 709,
+        "height": 422,
+        "topPos": 2385,
         "lastLine": false,
-        "lineHeight": 272.0,
-        "text": "wrappin"
+        "lineHeight": 422.0,
+        "text": "ng text"
       },
       {
-        "position": 38,
-        "size": 9,
-        "width": 786,
-        "height": 272,
-        "topPos": 1574,
+        "position": 45,
+        "size": 4,
+        "width": 362,
+        "height": 422,
+        "topPos": 2807,
         "lastLine": false,
-        "lineHeight": 272.0,
-        "text": "g text in"
-      },
-      {
-        "position": 48,
-        "size": 1,
-        "width": 118,
-        "height": 272,
-        "topPos": 1846,
-        "lastLine": false,
-        "lineHeight": 272.0,
-        "text": "a"
+        "lineHeight": 422.0,
+        "text": "in a"
       },
       {
         "position": 50,
         "size": 6,
-        "width": 674,
-        "height": 272,
-        "topPos": 2118,
+        "width": 718,
+        "height": 422,
+        "topPos": 3229,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "narrow"
       },
       {
         "position": 57,
         "size": 3,
-        "width": 343,
-        "height": 272,
-        "topPos": 2390,
+        "width": 365,
+        "height": 422,
+        "topPos": 3651,
         "lastLine": true,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "box"
       }
     ]
@@ -2422,22 +2422,22 @@
       "alignment": 0
     },
     "extent": [
-      5400,
-      179
+      3992,
+      188
     ],
     "lineExtent": [
-      5400,
-      179
+      3992,
+      188
     ],
     "lines": [
       {
         "position": 0,
         "size": 60,
-        "width": 5400,
-        "height": 179,
-        "topPos": 149,
+        "width": 3992,
+        "height": 188,
+        "topPos": 152,
         "lastLine": true,
-        "lineHeight": 179.0,
+        "lineHeight": 188.0,
         "text": "Hello world, this is a test of wrapping text in a narrow box"
       }
     ]
@@ -2606,18 +2606,18 @@
       "alignment": 0
     },
     "extent": [
-      4564,
+      4563,
       239
     ],
     "lineExtent": [
-      4564,
+      4563,
       239
     ],
     "lines": [
       {
         "position": 0,
         "size": 60,
-        "width": 4564,
+        "width": 4563,
         "height": 239,
         "topPos": 194,
         "lastLine": true,
@@ -3356,102 +3356,112 @@
       "alignment": 4
     },
     "extent": [
-      1354,
-      2943
+      1474,
+      5070
     ],
     "lineExtent": [
-      1354,
-      2943
+      1474,
+      5070
     ],
     "lines": [
       {
         "position": 0,
         "size": 9,
-        "width": 1009,
-        "height": 327,
-        "topPos": 257,
+        "width": 1150,
+        "height": 507,
+        "topPos": 330,
         "lastLine": false,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "The quick"
       },
       {
         "position": 10,
         "size": 9,
-        "width": 1062,
-        "height": 327,
-        "topPos": 584,
+        "width": 1205,
+        "height": 507,
+        "topPos": 837,
         "lastLine": false,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "brown fox"
       },
       {
         "position": 20,
         "size": 10,
-        "width": 1175,
-        "height": 327,
-        "topPos": 911,
+        "width": 1327,
+        "height": 507,
+        "topPos": 1344,
         "lastLine": false,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "jumps over"
       },
       {
         "position": 31,
-        "size": 13,
-        "width": 1354,
-        "height": 327,
-        "topPos": 1238,
+        "size": 8,
+        "width": 932,
+        "height": 507,
+        "topPos": 1851,
         "lastLine": false,
-        "lineHeight": 327.0,
-        "text": "the lazy dog."
+        "lineHeight": 507.0,
+        "text": "the lazy"
       },
       {
-        "position": 45,
-        "size": 9,
-        "width": 1157,
-        "height": 327,
-        "topPos": 1565,
+        "position": 40,
+        "size": 8,
+        "width": 1037,
+        "height": 507,
+        "topPos": 2358,
         "lastLine": false,
-        "lineHeight": 327.0,
-        "text": "THE QUICK"
+        "lineHeight": 507.0,
+        "text": "dog. THE"
+      },
+      {
+        "position": 49,
+        "size": 5,
+        "width": 777,
+        "height": 507,
+        "topPos": 2865,
+        "lastLine": false,
+        "lineHeight": 507.0,
+        "text": "QUICK"
       },
       {
         "position": 55,
         "size": 9,
-        "width": 1300,
-        "height": 327,
-        "topPos": 1892,
+        "width": 1474,
+        "height": 507,
+        "topPos": 3372,
         "lastLine": false,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "BROWN FOX"
       },
       {
         "position": 65,
         "size": 10,
-        "width": 1313,
-        "height": 327,
-        "topPos": 2219,
+        "width": 1466,
+        "height": 507,
+        "topPos": 3879,
         "lastLine": false,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "JUMPS OVER"
       },
       {
         "position": 76,
         "size": 8,
-        "width": 968,
-        "height": 327,
-        "topPos": 2546,
+        "width": 1107,
+        "height": 507,
+        "topPos": 4386,
         "lastLine": false,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "THE LAZY"
       },
       {
         "position": 85,
         "size": 4,
-        "width": 559,
-        "height": 327,
-        "topPos": 2873,
+        "width": 641,
+        "height": 507,
+        "topPos": 4893,
         "lastLine": true,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "DOG!"
       }
     ]
@@ -3621,192 +3631,172 @@
       "alignment": 1024
     },
     "extent": [
-      560,
-      4032
+      780,
+      3744
     ],
     "lineExtent": [
-      560,
-      4032
+      780,
+      3744
     ],
     "lines": [
       {
         "position": 0,
         "size": 3,
-        "width": 336,
-        "height": 224,
-        "topPos": 186,
+        "width": 334,
+        "height": 234,
+        "topPos": 190,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "The"
       },
       {
         "position": 4,
         "size": 5,
-        "width": 560,
-        "height": 224,
-        "topPos": 410,
+        "width": 469,
+        "height": 234,
+        "topPos": 424,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "quick"
       },
       {
         "position": 10,
         "size": 5,
-        "width": 560,
-        "height": 224,
-        "topPos": 634,
+        "width": 550,
+        "height": 234,
+        "topPos": 658,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "brown"
       },
       {
         "position": 16,
         "size": 3,
-        "width": 336,
-        "height": 224,
-        "topPos": 858,
+        "width": 271,
+        "height": 234,
+        "topPos": 892,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "fox"
       },
       {
         "position": 20,
         "size": 5,
-        "width": 560,
-        "height": 224,
-        "topPos": 1082,
+        "width": 548,
+        "height": 234,
+        "topPos": 1126,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "jumps"
       },
       {
         "position": 26,
-        "size": 4,
-        "width": 448,
-        "height": 224,
-        "topPos": 1306,
+        "size": 8,
+        "width": 705,
+        "height": 234,
+        "topPos": 1360,
         "lastLine": false,
-        "lineHeight": 224.0,
-        "text": "over"
-      },
-      {
-        "position": 31,
-        "size": 3,
-        "width": 336,
-        "height": 224,
-        "topPos": 1530,
-        "lastLine": false,
-        "lineHeight": 224.0,
-        "text": "the"
+        "lineHeight": 234.0,
+        "text": "over the"
       },
       {
         "position": 35,
-        "size": 4,
-        "width": 448,
-        "height": 224,
-        "topPos": 1754,
+        "size": 9,
+        "width": 780,
+        "height": 234,
+        "topPos": 1594,
         "lastLine": false,
-        "lineHeight": 224.0,
-        "text": "lazy"
-      },
-      {
-        "position": 40,
-        "size": 4,
-        "width": 448,
-        "height": 224,
-        "topPos": 1978,
-        "lastLine": false,
-        "lineHeight": 224.0,
-        "text": "dog."
+        "lineHeight": 234.0,
+        "text": "lazy dog."
       },
       {
         "position": 45,
         "size": 3,
-        "width": 336,
-        "height": 224,
-        "topPos": 2202,
+        "width": 371,
+        "height": 234,
+        "topPos": 1828,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "THE"
       },
       {
         "position": 49,
         "size": 5,
-        "width": 560,
-        "height": 224,
-        "topPos": 2426,
+        "width": 575,
+        "height": 234,
+        "topPos": 2062,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "QUICK"
       },
       {
         "position": 55,
         "size": 5,
-        "width": 560,
-        "height": 224,
-        "topPos": 2650,
+        "width": 706,
+        "height": 234,
+        "topPos": 2296,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "BROWN"
       },
       {
         "position": 61,
         "size": 3,
-        "width": 336,
-        "height": 224,
-        "topPos": 2874,
+        "width": 365,
+        "height": 234,
+        "topPos": 2530,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "FOX"
       },
       {
         "position": 65,
         "size": 5,
-        "width": 560,
-        "height": 224,
-        "topPos": 3098,
+        "width": 660,
+        "height": 234,
+        "topPos": 2764,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "JUMPS"
       },
       {
         "position": 71,
         "size": 4,
-        "width": 448,
-        "height": 224,
-        "topPos": 3322,
+        "width": 495,
+        "height": 234,
+        "topPos": 2998,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "OVER"
       },
       {
         "position": 76,
         "size": 3,
-        "width": 336,
-        "height": 224,
-        "topPos": 3546,
+        "width": 371,
+        "height": 234,
+        "topPos": 3232,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "THE"
       },
       {
         "position": 80,
         "size": 4,
-        "width": 448,
-        "height": 224,
-        "topPos": 3770,
+        "width": 478,
+        "height": 234,
+        "topPos": 3466,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "LAZY"
       },
       {
         "position": 85,
         "size": 4,
-        "width": 448,
-        "height": 224,
-        "topPos": 3994,
+        "width": 453,
+        "height": 234,
+        "topPos": 3700,
         "lastLine": true,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "DOG!"
       }
     ]
@@ -4016,7 +4006,7 @@
       {
         "position": 16,
         "size": 3,
-        "width": 335,
+        "width": 336,
         "height": 293,
         "topPos": 1116,
         "lastLine": false,
@@ -4825,22 +4815,22 @@
       "alignment": 2
     },
     "extent": [
-      18601,
-      409
+      18627,
+      634
     ],
     "lineExtent": [
-      18601,
-      409
+      18627,
+      634
     ],
     "lines": [
       {
         "position": 0,
         "size": 123,
-        "width": 18601,
-        "height": 409,
-        "topPos": 321,
+        "width": 18627,
+        "height": 634,
+        "topPos": 412,
         "lastLine": true,
-        "lineHeight": 409.0,
+        "lineHeight": 634.0,
         "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
       }
     ]
@@ -5260,142 +5250,122 @@
       "alignment": 4
     },
     "extent": [
-      1474,
-      3497
+      1498,
+      3091
     ],
     "lineExtent": [
-      1474,
-      3497
+      1498,
+      3091
     ],
     "lines": [
       {
         "position": 0,
         "size": 11,
-        "width": 1474,
-        "height": 269,
-        "topPos": 224,
+        "width": 1399,
+        "height": 281,
+        "topPos": 228,
         "lastLine": false,
-        "lineHeight": 269.0,
+        "lineHeight": 281.0,
         "text": "Lorem ipsum"
       },
       {
         "position": 12,
-        "size": 9,
-        "width": 1206,
-        "height": 269,
-        "topPos": 493,
+        "size": 15,
+        "width": 1498,
+        "height": 281,
+        "topPos": 509,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "dolor sit"
-      },
-      {
-        "position": 22,
-        "size": 5,
-        "width": 670,
-        "height": 269,
-        "topPos": 762,
-        "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "amet,"
+        "lineHeight": 281.0,
+        "text": "dolor sit amet,"
       },
       {
         "position": 28,
         "size": 11,
-        "width": 1474,
-        "height": 269,
-        "topPos": 1031,
+        "width": 1256,
+        "height": 281,
+        "topPos": 790,
         "lastLine": false,
-        "lineHeight": 269.0,
+        "lineHeight": 281.0,
         "text": "consectetur"
       },
       {
         "position": 40,
-        "size": 10,
-        "width": 1340,
-        "height": 269,
-        "topPos": 1300,
+        "size": 16,
+        "width": 1491,
+        "height": 281,
+        "topPos": 1071,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "adipiscing"
+        "lineHeight": 281.0,
+        "text": "adipiscing elit,"
       },
       {
-        "position": 51,
-        "size": 9,
-        "width": 1206,
-        "height": 269,
-        "topPos": 1569,
+        "position": 57,
+        "size": 6,
+        "width": 706,
+        "height": 281,
+        "topPos": 1352,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "elit, sed"
+        "lineHeight": 281.0,
+        "text": "sed do"
       },
       {
-        "position": 61,
-        "size": 10,
-        "width": 1340,
-        "height": 269,
-        "topPos": 1838,
+        "position": 64,
+        "size": 7,
+        "width": 916,
+        "height": 281,
+        "topPos": 1633,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "do eiusmod"
+        "lineHeight": 281.0,
+        "text": "eiusmod"
       },
       {
         "position": 72,
         "size": 6,
-        "width": 804,
-        "height": 269,
-        "topPos": 2107,
+        "width": 764,
+        "height": 281,
+        "topPos": 1914,
         "lastLine": false,
-        "lineHeight": 269.0,
+        "lineHeight": 281.0,
         "text": "tempor"
       },
       {
         "position": 79,
-        "size": 10,
-        "width": 1340,
-        "height": 269,
-        "topPos": 2376,
+        "size": 13,
+        "width": 1305,
+        "height": 281,
+        "topPos": 2195,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "incididunt"
+        "lineHeight": 281.0,
+        "text": "incididunt ut"
       },
       {
-        "position": 90,
+        "position": 93,
         "size": 9,
-        "width": 1206,
-        "height": 269,
-        "topPos": 2645,
+        "width": 915,
+        "height": 281,
+        "topPos": 2476,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "ut labore"
+        "lineHeight": 281.0,
+        "text": "labore et"
       },
       {
-        "position": 100,
-        "size": 9,
-        "width": 1206,
-        "height": 269,
-        "topPos": 2914,
+        "position": 103,
+        "size": 12,
+        "width": 1458,
+        "height": 281,
+        "topPos": 2757,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "et dolore"
-      },
-      {
-        "position": 110,
-        "size": 5,
-        "width": 670,
-        "height": 269,
-        "topPos": 3183,
-        "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "magna"
+        "lineHeight": 281.0,
+        "text": "dolore magna"
       },
       {
         "position": 116,
         "size": 7,
-        "width": 938,
-        "height": 269,
-        "topPos": 3452,
+        "width": 693,
+        "height": 281,
+        "topPos": 3038,
         "lastLine": true,
-        "lineHeight": 269.0,
+        "lineHeight": 281.0,
         "text": "aliqua."
       }
     ]
@@ -5544,18 +5514,18 @@
       "alignment": 4
     },
     "extent": [
-      9358,
+      9363,
       213
     ],
     "lineExtent": [
-      9358,
+      9363,
       213
     ],
     "lines": [
       {
         "position": 0,
         "size": 123,
-        "width": 9358,
+        "width": 9363,
         "height": 213,
         "topPos": 173,
         "lastLine": true,
@@ -6165,21 +6135,21 @@
     },
     "extent": [
       6052,
-      245
+      380
     ],
     "lineExtent": [
       6052,
-      245
+      380
     ],
     "lines": [
       {
         "position": 0,
         "size": 69,
         "width": 6052,
-        "height": 245,
-        "topPos": 192,
+        "height": 380,
+        "topPos": 247,
         "lastLine": true,
-        "lineHeight": 245.0,
+        "lineHeight": 380.0,
         "text": "Supercalifragilisticexpialidocious-and-more-hyphenated-words-to-break"
       }
     ]
@@ -6449,22 +6419,22 @@
       "alignment": 2
     },
     "extent": [
-      11592,
-      336
+      9592,
+      352
     ],
     "lineExtent": [
-      11592,
-      336
+      9592,
+      352
     ],
     "lines": [
       {
         "position": 0,
         "size": 69,
-        "width": 11592,
-        "height": 336,
-        "topPos": 280,
+        "width": 9592,
+        "height": 352,
+        "topPos": 285,
         "lastLine": true,
-        "lineHeight": 336.0,
+        "lineHeight": 352.0,
         "text": "Supercalifragilisticexpialidocious-and-more-hyphenated-words-to-break"
       }
     ]
@@ -6744,7 +6714,7 @@
       {
         "position": 32,
         "size": 23,
-        "width": 2499,
+        "width": 2498,
         "height": 266,
         "topPos": 482,
         "lastLine": false,
@@ -7213,103 +7183,103 @@
       "alignment": 1024
     },
     "extent": [
-      781,
-      2700
+      795,
+      4185
     ],
     "lineExtent": [
-      781,
-      2700
+      795,
+      4185
     ],
     "lines": [
       {
         "position": 0,
         "size": 7,
-        "width": 720,
-        "height": 300,
-        "topPos": 235,
+        "width": 749,
+        "height": 465,
+        "topPos": 302,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "antidis"
       },
       {
         "position": 7,
         "size": 7,
-        "width": 709,
-        "height": 300,
-        "topPos": 535,
+        "width": 737,
+        "height": 465,
+        "topPos": 767,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "establi"
       },
       {
         "position": 14,
+        "size": 5,
+        "width": 741,
+        "height": 465,
+        "topPos": 1232,
+        "lastLine": false,
+        "lineHeight": 465.0,
+        "text": "shmen"
+      },
+      {
+        "position": 19,
+        "size": 7,
+        "width": 730,
+        "height": 465,
+        "topPos": 1697,
+        "lastLine": false,
+        "lineHeight": 465.0,
+        "text": "tariani"
+      },
+      {
+        "position": 26,
         "size": 6,
+        "width": 758,
+        "height": 465,
+        "topPos": 2162,
+        "lastLine": false,
+        "lineHeight": 465.0,
+        "text": "smanti"
+      },
+      {
+        "position": 32,
+        "size": 7,
         "width": 781,
-        "height": 300,
-        "topPos": 835,
+        "height": 465,
+        "topPos": 2627,
         "lastLine": false,
-        "lineHeight": 300.0,
-        "text": "shment"
+        "lineHeight": 465.0,
+        "text": "disesta"
       },
       {
-        "position": 20,
-        "size": 7,
-        "width": 722,
-        "height": 300,
-        "topPos": 1135,
-        "lastLine": false,
-        "lineHeight": 300.0,
-        "text": "arianis"
-      },
-      {
-        "position": 27,
+        "position": 39,
         "size": 6,
-        "width": 749,
-        "height": 300,
-        "topPos": 1435,
+        "width": 738,
+        "height": 465,
+        "topPos": 3092,
         "lastLine": false,
-        "lineHeight": 300.0,
-        "text": "mantid"
+        "lineHeight": 465.0,
+        "text": "blishm"
       },
       {
-        "position": 33,
+        "position": 45,
         "size": 7,
-        "width": 747,
-        "height": 300,
-        "topPos": 1735,
+        "width": 795,
+        "height": 465,
+        "topPos": 3557,
         "lastLine": false,
-        "lineHeight": 300.0,
-        "text": "isestab"
+        "lineHeight": 465.0,
+        "text": "entaria"
       },
       {
-        "position": 40,
-        "size": 6,
-        "width": 690,
-        "height": 300,
-        "topPos": 2035,
-        "lastLine": false,
-        "lineHeight": 300.0,
-        "text": "lishme"
-      },
-      {
-        "position": 46,
-        "size": 7,
-        "width": 775,
-        "height": 300,
-        "topPos": 2335,
-        "lastLine": false,
-        "lineHeight": 300.0,
-        "text": "ntarian"
-      },
-      {
-        "position": 53,
-        "size": 3,
-        "width": 369,
-        "height": 300,
-        "topPos": 2635,
+        "position": 52,
+        "size": 4,
+        "width": 533,
+        "height": 465,
+        "topPos": 4022,
         "lastLine": true,
-        "lineHeight": 300.0,
-        "text": "ism"
+        "lineHeight": 465.0,
+        "text": "nism"
       }
     ]
   },
@@ -7508,22 +7478,22 @@
       "alignment": 0
     },
     "extent": [
-      5656,
-      202
+      4688,
+      211
     ],
     "lineExtent": [
-      5656,
-      202
+      4688,
+      211
     ],
     "lines": [
       {
         "position": 0,
         "size": 56,
-        "width": 5656,
-        "height": 202,
-        "topPos": 168,
+        "width": 4688,
+        "height": 211,
+        "topPos": 171,
         "lastLine": true,
-        "lineHeight": 202.0,
+        "lineHeight": 211.0,
         "text": "antidisestablishmentarianismantidisestablishmentarianism"
       }
     ]
@@ -8142,22 +8112,22 @@
       "alignment": 4
     },
     "extent": [
-      2252,
-      218
+      2494,
+      338
     ],
     "lineExtent": [
-      2252,
-      218
+      2494,
+      338
     ],
     "lines": [
       {
         "position": 0,
         "size": 35,
-        "width": 2252,
-        "height": 218,
-        "topPos": 171,
+        "width": 2494,
+        "height": 338,
+        "topPos": 220,
         "lastLine": true,
-        "lineHeight": 218.0,
+        "lineHeight": 338.0,
         "text": "two  spaces   three    four     end"
       }
     ]
@@ -8347,82 +8317,62 @@
       "alignment": 1024
     },
     "extent": [
-      738,
-      1729
+      690,
+      1290
     ],
     "lineExtent": [
-      738,
-      1729
+      690,
+      1290
     ],
     "lines": [
       {
         "position": 0,
         "size": 3,
-        "width": 369,
-        "height": 247,
-        "topPos": 205,
+        "width": 360,
+        "height": 258,
+        "topPos": 209,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "two"
       },
       {
         "position": 5,
         "size": 6,
-        "width": 738,
-        "height": 247,
-        "topPos": 452,
+        "width": 690,
+        "height": 258,
+        "topPos": 467,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "spaces"
-      },
-      {
-        "position": 0,
-        "size": 0,
-        "width": 0,
-        "height": 247,
-        "topPos": 699,
-        "lastLine": false,
-        "lineHeight": 247.0,
-        "text": ""
       },
       {
         "position": 14,
         "size": 5,
-        "width": 615,
-        "height": 247,
-        "topPos": 946,
+        "width": 492,
+        "height": 258,
+        "topPos": 725,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "three"
       },
       {
         "position": 23,
         "size": 4,
-        "width": 492,
-        "height": 247,
-        "topPos": 1193,
+        "width": 390,
+        "height": 258,
+        "topPos": 983,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "four"
-      },
-      {
-        "position": 0,
-        "size": 0,
-        "width": 0,
-        "height": 247,
-        "topPos": 1440,
-        "lastLine": false,
-        "lineHeight": 247.0,
-        "text": ""
       },
       {
         "position": 32,
         "size": 3,
-        "width": 369,
-        "height": 247,
-        "topPos": 1687,
+        "width": 357,
+        "height": 258,
+        "topPos": 1241,
         "lastLine": true,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "end"
       }
     ]
@@ -8561,18 +8511,18 @@
       "alignment": 1024
     },
     "extent": [
-      4472,
+      4470,
       399
     ],
     "lineExtent": [
-      4472,
+      4470,
       399
     ],
     "lines": [
       {
         "position": 0,
         "size": 35,
-        "width": 4472,
+        "width": 4470,
         "height": 399,
         "topPos": 324,
         "lastLine": true,
@@ -8921,22 +8871,22 @@
       "alignment": 2
     },
     "extent": [
-      1617,
-      272
+      1621,
+      422
     ],
     "lineExtent": [
-      1617,
-      272
+      1621,
+      422
     ],
     "lines": [
       {
         "position": 0,
         "size": 17,
-        "width": 1617,
-        "height": 272,
-        "topPos": 214,
+        "width": 1621,
+        "height": 422,
+        "topPos": 275,
         "lastLine": true,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "   leading spaces"
       }
     ]
@@ -9086,22 +9036,22 @@
       "alignment": 4
     },
     "extent": [
-      1530,
-      179
+      1166,
+      188
     ],
     "lineExtent": [
-      1530,
-      179
+      1166,
+      188
     ],
     "lines": [
       {
         "position": 0,
         "size": 17,
-        "width": 1530,
-        "height": 179,
-        "topPos": 149,
+        "width": 1166,
+        "height": 188,
+        "topPos": 152,
         "lastLine": true,
-        "lineHeight": 179.0,
+        "lineHeight": 188.0,
         "text": "   leading spaces"
       }
     ]
@@ -9591,21 +9541,21 @@
     },
     "extent": [
       1623,
-      327
+      507
     ],
     "lineExtent": [
       1623,
-      327
+      507
     ],
     "lines": [
       {
         "position": 0,
         "size": 15,
         "width": 1623,
-        "height": 327,
-        "topPos": 257,
+        "height": 507,
+        "topPos": 330,
         "lastLine": true,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "trailing spaces"
       }
     ]
@@ -9775,22 +9725,22 @@
       "alignment": 2
     },
     "extent": [
-      1680,
-      224
+      1278,
+      234
     ],
     "lineExtent": [
-      1680,
-      224
+      1278,
+      234
     ],
     "lines": [
       {
         "position": 0,
         "size": 15,
-        "width": 1680,
-        "height": 224,
-        "topPos": 186,
+        "width": 1278,
+        "height": 234,
+        "topPos": 190,
         "lastLine": true,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "trailing spaces"
       }
     ]
@@ -10220,21 +10170,21 @@
     },
     "extent": [
       0,
-      409
+      634
     ],
     "lineExtent": [
       0,
-      409
+      634
     ],
     "lines": [
       {
         "position": 0,
         "size": 0,
         "width": 0,
-        "height": 409,
-        "topPos": 321,
+        "height": 634,
+        "topPos": 412,
         "lastLine": true,
-        "lineHeight": 409.0,
+        "lineHeight": 634.0,
         "text": ""
       }
     ]
@@ -10375,21 +10325,21 @@
     },
     "extent": [
       0,
-      269
+      281
     ],
     "lineExtent": [
       0,
-      269
+      281
     ],
     "lines": [
       {
         "position": 0,
         "size": 0,
         "width": 0,
-        "height": 269,
-        "topPos": 224,
+        "height": 281,
+        "topPos": 228,
         "lastLine": true,
-        "lineHeight": 269.0,
+        "lineHeight": 281.0,
         "text": ""
       }
     ]
@@ -10988,42 +10938,42 @@
       "alignment": 4
     },
     "extent": [
-      745,
-      735
+      863,
+      1140
     ],
     "lineExtent": [
-      745,
-      735
+      863,
+      1140
     ],
     "lines": [
       {
         "position": 0,
         "size": 8,
-        "width": 628,
-        "height": 245,
-        "topPos": 192,
+        "width": 715,
+        "height": 380,
+        "topPos": 247,
         "lastLine": false,
-        "lineHeight": 245.0,
+        "lineHeight": 380.0,
         "text": "line one"
       },
       {
         "position": 9,
         "size": 8,
-        "width": 624,
-        "height": 245,
-        "topPos": 437,
+        "width": 722,
+        "height": 380,
+        "topPos": 627,
         "lastLine": false,
-        "lineHeight": 245.0,
+        "lineHeight": 380.0,
         "text": "line two"
       },
       {
         "position": 18,
         "size": 10,
-        "width": 745,
-        "height": 245,
-        "topPos": 682,
+        "width": 863,
+        "height": 380,
+        "topPos": 1007,
         "lastLine": true,
-        "lineHeight": 245.0,
+        "lineHeight": 380.0,
         "text": "line three"
       }
     ]
@@ -11253,42 +11203,42 @@
       "alignment": 1024
     },
     "extent": [
-      1680,
-      1008
+      1202,
+      1056
     ],
     "lineExtent": [
-      1680,
-      1008
+      1202,
+      1056
     ],
     "lines": [
       {
         "position": 0,
         "size": 8,
-        "width": 1344,
-        "height": 336,
-        "topPos": 280,
+        "width": 1018,
+        "height": 352,
+        "topPos": 285,
         "lastLine": false,
-        "lineHeight": 336.0,
+        "lineHeight": 352.0,
         "text": "line one"
       },
       {
         "position": 9,
         "size": 8,
-        "width": 1344,
-        "height": 336,
-        "topPos": 616,
+        "width": 1021,
+        "height": 352,
+        "topPos": 637,
         "lastLine": false,
-        "lineHeight": 336.0,
+        "lineHeight": 352.0,
         "text": "line two"
       },
       {
         "position": 18,
         "size": 10,
-        "width": 1680,
-        "height": 336,
-        "topPos": 952,
+        "width": 1202,
+        "height": 352,
+        "topPos": 989,
         "lastLine": true,
-        "lineHeight": 336.0,
+        "lineHeight": 352.0,
         "text": "line three"
       }
     ]
@@ -11997,42 +11947,42 @@
       "alignment": 2
     },
     "extent": [
-      967,
-      900
+      968,
+      1395
     ],
     "lineExtent": [
-      967,
-      900
+      968,
+      1395
     ],
     "lines": [
       {
         "position": 0,
         "size": 7,
-        "width": 967,
-        "height": 300,
-        "topPos": 235,
+        "width": 968,
+        "height": 465,
+        "topPos": 302,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "windows"
       },
       {
         "position": 9,
         "size": 4,
-        "width": 406,
-        "height": 300,
-        "topPos": 535,
+        "width": 409,
+        "height": 465,
+        "topPos": 767,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "line"
       },
       {
         "position": 15,
         "size": 6,
-        "width": 742,
-        "height": 300,
-        "topPos": 835,
+        "width": 743,
+        "height": 465,
+        "topPos": 1232,
         "lastLine": true,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "breaks"
       }
     ]
@@ -12252,42 +12202,42 @@
       "alignment": 4
     },
     "extent": [
-      707,
-      606
+      705,
+      633
     ],
     "lineExtent": [
-      707,
-      606
+      705,
+      633
     ],
     "lines": [
       {
         "position": 0,
         "size": 7,
-        "width": 707,
-        "height": 202,
-        "topPos": 168,
+        "width": 705,
+        "height": 211,
+        "topPos": 171,
         "lastLine": false,
-        "lineHeight": 202.0,
+        "lineHeight": 211.0,
         "text": "windows"
       },
       {
         "position": 9,
         "size": 4,
-        "width": 404,
-        "height": 202,
-        "topPos": 370,
+        "width": 275,
+        "height": 211,
+        "topPos": 382,
         "lastLine": false,
-        "lineHeight": 202.0,
+        "lineHeight": 211.0,
         "text": "line"
       },
       {
         "position": 15,
         "size": 6,
-        "width": 606,
-        "height": 202,
-        "topPos": 572,
+        "width": 530,
+        "height": 211,
+        "topPos": 593,
         "lastLine": true,
-        "lineHeight": 202.0,
+        "lineHeight": 211.0,
         "text": "breaks"
       }
     ]
@@ -12497,7 +12447,7 @@
       {
         "position": 15,
         "size": 6,
-        "width": 742,
+        "width": 743,
         "height": 319,
         "topPos": 897,
         "lastLine": true,
@@ -12867,21 +12817,21 @@
     },
     "extent": [
       1571,
-      218
+      338
     ],
     "lineExtent": [
       1571,
-      218
+      338
     ],
     "lines": [
       {
         "position": 0,
         "size": 20,
         "width": 1571,
-        "height": 218,
-        "topPos": 171,
+        "height": 338,
+        "topPos": 220,
         "lastLine": true,
-        "lineHeight": 218.0,
+        "lineHeight": 338.0,
         "text": "mac\rcarriage\rreturns"
       }
     ]
@@ -13031,22 +12981,22 @@
       "alignment": 2
     },
     "extent": [
-      2460,
-      247
+      2004,
+      258
     ],
     "lineExtent": [
-      2460,
-      247
+      2004,
+      258
     ],
     "lines": [
       {
         "position": 0,
         "size": 20,
-        "width": 2460,
-        "height": 247,
-        "topPos": 205,
+        "width": 2004,
+        "height": 258,
+        "topPos": 209,
         "lastLine": true,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "mac\rcarriage\rreturns"
       }
     ]
@@ -13175,18 +13125,18 @@
       "alignment": 2
     },
     "extent": [
-      3122,
+      3121,
       399
     ],
     "lineExtent": [
-      3122,
+      3121,
       399
     ],
     "lines": [
       {
         "position": 0,
         "size": 20,
-        "width": 3122,
+        "width": 3121,
         "height": 399,
         "topPos": 324,
         "lastLine": true,
@@ -13695,62 +13645,62 @@
       "alignment": 1024
     },
     "extent": [
-      708,
-      1360
+      741,
+      2110
     ],
     "lineExtent": [
-      708,
-      1360
+      741,
+      2110
     ],
     "lines": [
       {
         "position": 0,
         "size": 0,
         "width": 0,
-        "height": 272,
-        "topPos": 214,
+        "height": 422,
+        "topPos": 275,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": ""
       },
       {
         "position": 1,
         "size": 0,
         "width": 0,
-        "height": 272,
-        "topPos": 486,
+        "height": 422,
+        "topPos": 697,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": ""
       },
       {
         "position": 2,
         "size": 7,
-        "width": 708,
-        "height": 272,
-        "topPos": 758,
+        "width": 741,
+        "height": 422,
+        "topPos": 1119,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "leading"
       },
       {
         "position": 10,
         "size": 4,
-        "width": 352,
-        "height": 272,
-        "topPos": 1030,
+        "width": 369,
+        "height": 422,
+        "topPos": 1541,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "line"
       },
       {
         "position": 15,
         "size": 5,
-        "width": 511,
-        "height": 272,
-        "topPos": 1302,
+        "width": 541,
+        "height": 422,
+        "topPos": 1963,
         "lastLine": true,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "feeds"
       }
     ]
@@ -14000,42 +13950,42 @@
       "alignment": 0
     },
     "extent": [
-      1620,
-      537
+      1213,
+      564
     ],
     "lineExtent": [
-      1620,
-      537
+      1213,
+      564
     ],
     "lines": [
       {
         "position": 0,
         "size": 0,
         "width": 0,
-        "height": 179,
-        "topPos": 149,
+        "height": 188,
+        "topPos": 152,
         "lastLine": false,
-        "lineHeight": 179.0,
+        "lineHeight": 188.0,
         "text": ""
       },
       {
         "position": 1,
         "size": 0,
         "width": 0,
-        "height": 179,
-        "topPos": 328,
+        "height": 188,
+        "topPos": 340,
         "lastLine": false,
-        "lineHeight": 179.0,
+        "lineHeight": 188.0,
         "text": ""
       },
       {
         "position": 2,
         "size": 18,
-        "width": 1620,
-        "height": 179,
-        "topPos": 507,
+        "width": 1213,
+        "height": 188,
+        "topPos": 528,
         "lastLine": true,
-        "lineHeight": 179.0,
+        "lineHeight": 188.0,
         "text": "leading line feeds"
       }
     ]
@@ -14584,32 +14534,32 @@
       "alignment": 4
     },
     "extent": [
-      1216,
-      654
+      1375,
+      1014
     ],
     "lineExtent": [
-      1216,
-      654
+      1375,
+      1014
     ],
     "lines": [
       {
         "position": 0,
         "size": 13,
-        "width": 1216,
-        "height": 327,
-        "topPos": 257,
+        "width": 1375,
+        "height": 507,
+        "topPos": 330,
         "lastLine": false,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "trailing line"
       },
       {
         "position": 14,
         "size": 4,
-        "width": 455,
-        "height": 327,
-        "topPos": 584,
+        "width": 531,
+        "height": 507,
+        "topPos": 837,
         "lastLine": true,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "feed"
       }
     ]
@@ -14749,43 +14699,33 @@
       "alignment": 1024
     },
     "extent": [
-      784,
-      672
+      734,
+      468
     ],
     "lineExtent": [
-      784,
-      672
+      734,
+      468
     ],
     "lines": [
       {
         "position": 0,
-        "size": 7,
-        "width": 784,
-        "height": 224,
-        "topPos": 186,
+        "size": 8,
+        "width": 600,
+        "height": 234,
+        "topPos": 190,
         "lastLine": false,
-        "lineHeight": 224.0,
-        "text": "trailin"
+        "lineHeight": 234.0,
+        "text": "trailing"
       },
       {
-        "position": 7,
-        "size": 6,
-        "width": 672,
-        "height": 224,
-        "topPos": 410,
-        "lastLine": false,
-        "lineHeight": 224.0,
-        "text": "g line"
-      },
-      {
-        "position": 14,
-        "size": 4,
-        "width": 448,
-        "height": 224,
-        "topPos": 634,
+        "position": 9,
+        "size": 9,
+        "width": 734,
+        "height": 234,
+        "topPos": 424,
         "lastLine": true,
-        "lineHeight": 224.0,
-        "text": "feed"
+        "lineHeight": 234.0,
+        "text": "line feed"
       }
     ]
   },
@@ -15283,22 +15223,22 @@
       "alignment": 2
     },
     "extent": [
-      4613,
-      409
+      4618,
+      634
     ],
     "lineExtent": [
-      4613,
-      409
+      4618,
+      634
     ],
     "lines": [
       {
         "position": 0,
         "size": 26,
-        "width": 4613,
-        "height": 409,
-        "topPos": 321,
+        "width": 4618,
+        "height": 634,
+        "topPos": 412,
         "lastLine": true,
-        "lineHeight": 409.0,
+        "lineHeight": 634.0,
         "text": "tabs\tbetween\twords\t\tdouble"
       }
     ]
@@ -15488,43 +15428,33 @@
       "alignment": 4
     },
     "extent": [
-      1474,
-      807
+      1367,
+      562
     ],
     "lineExtent": [
-      1474,
-      807
+      1367,
+      562
     ],
     "lines": [
       {
         "position": 0,
-        "size": 11,
-        "width": 1474,
-        "height": 269,
-        "topPos": 224,
+        "size": 12,
+        "width": 1361,
+        "height": 281,
+        "topPos": 228,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "tabs\tbetwee"
+        "lineHeight": 281.0,
+        "text": "tabs\tbetween"
       },
       {
-        "position": 11,
-        "size": 11,
-        "width": 1474,
-        "height": 269,
-        "topPos": 493,
-        "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "n\twords\t\tdo"
-      },
-      {
-        "position": 22,
-        "size": 4,
-        "width": 536,
-        "height": 269,
-        "topPos": 762,
+        "position": 13,
+        "size": 13,
+        "width": 1367,
+        "height": 281,
+        "topPos": 509,
         "lastLine": true,
-        "lineHeight": 269.0,
-        "text": "uble"
+        "lineHeight": 281.0,
+        "text": "words\t\tdouble"
       }
     ]
   },
@@ -15642,18 +15572,18 @@
       "alignment": 4
     },
     "extent": [
-      2356,
+      2357,
       213
     ],
     "lineExtent": [
-      2356,
+      2357,
       213
     ],
     "lines": [
       {
         "position": 0,
         "size": 26,
-        "width": 2356,
+        "width": 2357,
         "height": 213,
         "topPos": 173,
         "lastLine": true,
@@ -16253,21 +16183,21 @@
     },
     "extent": [
       5408,
-      245
+      380
     ],
     "lineExtent": [
       5408,
-      245
+      380
     ],
     "lines": [
       {
         "position": 0,
         "size": 62,
         "width": 5408,
-        "height": 245,
-        "topPos": 192,
+        "height": 380,
+        "topPos": 247,
         "lastLine": true,
-        "lineHeight": 245.0,
+        "lineHeight": 380.0,
         "text": "Ñandú, pingüino, acción, über, garçon, smørrebrød, Ærø, ßtraße"
       }
     ]
@@ -16517,22 +16447,22 @@
       "alignment": 2
     },
     "extent": [
-      10416,
-      336
+      8244,
+      352
     ],
     "lineExtent": [
-      10416,
-      336
+      8244,
+      352
     ],
     "lines": [
       {
         "position": 0,
         "size": 62,
-        "width": 10416,
-        "height": 336,
-        "topPos": 280,
+        "width": 8244,
+        "height": 352,
+        "topPos": 285,
         "lastLine": true,
-        "lineHeight": 336.0,
+        "lineHeight": 352.0,
         "text": "Ñandú, pingüino, acción, über, garçon, smørrebrød, Ærø, ßtraße"
       }
     ]
@@ -17281,102 +17211,102 @@
       "alignment": 1024
     },
     "extent": [
-      731,
-      2700
+      794,
+      4185
     ],
     "lineExtent": [
-      731,
-      2700
+      794,
+      4185
     ],
     "lines": [
       {
         "position": 0,
         "size": 7,
-        "width": 710,
-        "height": 300,
-        "topPos": 235,
+        "width": 751,
+        "height": 465,
+        "topPos": 302,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "Precio:"
       },
       {
         "position": 8,
         "size": 7,
-        "width": 731,
-        "height": 300,
-        "topPos": 535,
+        "width": 752,
+        "height": 465,
+        "topPos": 767,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "1.234,5"
       },
       {
         "position": 15,
         "size": 5,
-        "width": 567,
-        "height": 300,
-        "topPos": 835,
+        "width": 587,
+        "height": 465,
+        "topPos": 1232,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "6 € —"
       },
       {
         "position": 21,
         "size": 7,
-        "width": 715,
-        "height": 300,
-        "topPos": 1135,
+        "width": 774,
+        "height": 465,
+        "topPos": 1697,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "“comill"
       },
       {
         "position": 28,
         "size": 3,
-        "width": 329,
-        "height": 300,
-        "topPos": 1435,
+        "width": 366,
+        "height": 465,
+        "topPos": 2162,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "as”"
       },
       {
         "position": 32,
         "size": 7,
-        "width": 729,
-        "height": 300,
-        "topPos": 1735,
+        "width": 794,
+        "height": 465,
+        "topPos": 2627,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "‘simple"
       },
       {
         "position": 39,
         "size": 8,
-        "width": 695,
-        "height": 300,
-        "topPos": 2035,
+        "width": 737,
+        "height": 465,
+        "topPos": 3092,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "s’ … • –"
       },
       {
         "position": 48,
         "size": 3,
-        "width": 495,
-        "height": 300,
-        "topPos": 2335,
+        "width": 447,
+        "height": 465,
+        "topPos": 3557,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "™ ‰"
       },
       {
         "position": 52,
         "size": 5,
-        "width": 655,
-        "height": 300,
-        "topPos": 2635,
+        "width": 702,
+        "height": 465,
+        "topPos": 4022,
         "lastLine": true,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "Œuvre"
       }
     ]
@@ -17586,22 +17516,22 @@
       "alignment": 0
     },
     "extent": [
-      5757,
-      202
+      4515,
+      211
     ],
     "lineExtent": [
-      5757,
-      202
+      4515,
+      211
     ],
     "lines": [
       {
         "position": 0,
         "size": 57,
-        "width": 5757,
-        "height": 202,
-        "topPos": 168,
+        "width": 4515,
+        "height": 211,
+        "topPos": 171,
         "lastLine": true,
-        "lineHeight": 202.0,
+        "lineHeight": 211.0,
         "text": "Precio: 1.234,56 € — “comillas” ‘simples’ … • – ™ ‰ Œuvre"
       }
     ]
@@ -18310,22 +18240,22 @@
       "alignment": 4
     },
     "extent": [
-      3618,
-      218
+      4071,
+      338
     ],
     "lineExtent": [
-      3618,
-      218
+      4071,
+      338
     ],
     "lines": [
       {
         "position": 0,
         "size": 51,
-        "width": 3618,
-        "height": 218,
-        "topPos": 171,
+        "width": 4071,
+        "height": 338,
+        "topPos": 220,
         "lastLine": true,
-        "lineHeight": 218.0,
+        "lineHeight": 338.0,
         "text": "Ĉu ŝi ĝojas? Łódź, Kraków, Gdańsk, Zürich, İstanbul"
       }
     ]
@@ -18545,123 +18475,83 @@
       "alignment": 1024
     },
     "extent": [
-      738,
-      2717
+      777,
+      1806
     ],
     "lineExtent": [
-      738,
-      2717
+      777,
+      1806
     ],
     "lines": [
       {
         "position": 0,
         "size": 5,
-        "width": 615,
-        "height": 247,
-        "topPos": 205,
+        "width": 478,
+        "height": 258,
+        "topPos": 209,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "Ĉu ŝi"
       },
       {
         "position": 6,
         "size": 6,
-        "width": 738,
-        "height": 247,
-        "topPos": 452,
+        "width": 626,
+        "height": 258,
+        "topPos": 467,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "ĝojas?"
       },
       {
         "position": 13,
         "size": 5,
-        "width": 615,
-        "height": 247,
-        "topPos": 699,
+        "width": 509,
+        "height": 258,
+        "topPos": 725,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "Łódź,"
       },
       {
         "position": 19,
-        "size": 6,
-        "width": 738,
-        "height": 247,
-        "topPos": 946,
+        "size": 7,
+        "width": 754,
+        "height": 258,
+        "topPos": 983,
         "lastLine": false,
-        "lineHeight": 247.0,
-        "text": "Kraków"
-      },
-      {
-        "position": 25,
-        "size": 1,
-        "width": 123,
-        "height": 247,
-        "topPos": 1193,
-        "lastLine": false,
-        "lineHeight": 247.0,
-        "text": ","
+        "lineHeight": 258.0,
+        "text": "Kraków,"
       },
       {
         "position": 27,
-        "size": 6,
-        "width": 738,
-        "height": 247,
-        "topPos": 1440,
+        "size": 7,
+        "width": 775,
+        "height": 258,
+        "topPos": 1241,
         "lastLine": false,
-        "lineHeight": 247.0,
-        "text": "Gdańsk"
-      },
-      {
-        "position": 33,
-        "size": 1,
-        "width": 123,
-        "height": 247,
-        "topPos": 1687,
-        "lastLine": false,
-        "lineHeight": 247.0,
-        "text": ","
+        "lineHeight": 258.0,
+        "text": "Gdańsk,"
       },
       {
         "position": 35,
-        "size": 6,
-        "width": 738,
-        "height": 247,
-        "topPos": 1934,
+        "size": 7,
+        "width": 654,
+        "height": 258,
+        "topPos": 1499,
         "lastLine": false,
-        "lineHeight": 247.0,
-        "text": "Zürich"
-      },
-      {
-        "position": 41,
-        "size": 1,
-        "width": 123,
-        "height": 247,
-        "topPos": 2181,
-        "lastLine": false,
-        "lineHeight": 247.0,
-        "text": ","
+        "lineHeight": 258.0,
+        "text": "Zürich,"
       },
       {
         "position": 43,
-        "size": 6,
-        "width": 738,
-        "height": 247,
-        "topPos": 2428,
-        "lastLine": false,
-        "lineHeight": 247.0,
-        "text": "İstanb"
-      },
-      {
-        "position": 49,
-        "size": 2,
-        "width": 246,
-        "height": 247,
-        "topPos": 2675,
+        "size": 8,
+        "width": 777,
+        "height": 258,
+        "topPos": 1757,
         "lastLine": true,
-        "lineHeight": 247.0,
-        "text": "ul"
+        "lineHeight": 258.0,
+        "text": "İstanbul"
       }
     ]
   },
@@ -18829,18 +18719,18 @@
       "alignment": 1024
     },
     "extent": [
-      7228,
+      7226,
       399
     ],
     "lineExtent": [
-      7228,
+      7226,
       399
     ],
     "lines": [
       {
         "position": 0,
         "size": 51,
-        "width": 7228,
+        "width": 7226,
         "height": 399,
         "topPos": 324,
         "lastLine": true,
@@ -19299,33 +19189,33 @@
       "alignment": 2
     },
     "extent": [
-      2386,
-      544
+      2995,
+      844
     ],
     "lineExtent": [
-      2386,
-      544
+      2995,
+      844
     ],
     "lines": [
       {
         "position": 0,
-        "size": 24,
-        "width": 2386,
-        "height": 272,
-        "topPos": 214,
+        "size": 30,
+        "width": 2995,
+        "height": 422,
+        "topPos": 275,
         "lastLine": false,
-        "lineHeight": 272.0,
-        "text": "Greek αβγδε and Cyrillic"
+        "lineHeight": 422.0,
+        "text": "Greek αβγδε and Cyrillic абвгд"
       },
       {
-        "position": 25,
-        "size": 16,
-        "width": 1836,
-        "height": 272,
-        "topPos": 486,
+        "position": 31,
+        "size": 10,
+        "width": 1209,
+        "height": 422,
+        "topPos": 697,
         "lastLine": true,
-        "lineHeight": 272.0,
-        "text": "абвгд and CJK 中文"
+        "lineHeight": 422.0,
+        "text": "and CJK 中文"
       }
     ]
   },
@@ -19504,22 +19394,22 @@
       "alignment": 4
     },
     "extent": [
-      3690,
-      179
+      2896,
+      188
     ],
     "lineExtent": [
-      3690,
-      179
+      2896,
+      188
     ],
     "lines": [
       {
         "position": 0,
         "size": 41,
-        "width": 3690,
-        "height": 179,
-        "topPos": 149,
+        "width": 2896,
+        "height": 188,
+        "topPos": 152,
         "lastLine": true,
-        "lineHeight": 179.0,
+        "lineHeight": 188.0,
         "text": "Greek αβγδε and Cyrillic абвгд and CJK 中文"
       }
     ]
@@ -19698,11 +19588,11 @@
       "alignment": 4
     },
     "extent": [
-      1469,
+      1468,
       717
     ],
     "lineExtent": [
-      1469,
+      1468,
       717
     ],
     "lines": [
@@ -19719,7 +19609,7 @@
       {
         "position": 16,
         "size": 18,
-        "width": 1469,
+        "width": 1468,
         "height": 239,
         "topPos": 433,
         "lastLine": false,
@@ -20089,21 +19979,21 @@
     },
     "extent": [
       2459,
-      327
+      507
     ],
     "lineExtent": [
       2459,
-      327
+      507
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
         "width": 2459,
-        "height": 327,
-        "topPos": 257,
+        "height": 507,
+        "topPos": 330,
         "lastLine": true,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "emoji 😀 pair 𝄞 music"
       }
     ]
@@ -20283,22 +20173,22 @@
       "alignment": 2
     },
     "extent": [
-      2290,
-      224
+      1952,
+      234
     ],
     "lineExtent": [
-      2290,
-      224
+      1952,
+      234
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 2290,
-        "height": 224,
-        "topPos": 186,
+        "width": 1952,
+        "height": 234,
+        "topPos": 190,
         "lastLine": true,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "emoji 😀 pair 𝄞 music"
       }
     ]
@@ -20417,18 +20307,18 @@
       "alignment": 2
     },
     "extent": [
-      2251,
+      2252,
       293
     ],
     "lineExtent": [
-      2251,
+      2252,
       293
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 2251,
+        "width": 2252,
         "height": 293,
         "topPos": 237,
         "lastLine": true,
@@ -20937,22 +20827,22 @@
       "alignment": 1024
     },
     "extent": [
-      6762,
-      409
+      7194,
+      634
     ],
     "lineExtent": [
-      6762,
-      409
+      7194,
+      634
     ],
     "lines": [
       {
         "position": 0,
         "size": 44,
-        "width": 6762,
-        "height": 409,
-        "topPos": 321,
+        "width": 7194,
+        "height": 634,
+        "topPos": 412,
         "lastLine": true,
-        "lineHeight": 409.0,
+        "lineHeight": 634.0,
         "text": "numbers 0123456789 +-*/=()[]{}<>@#$%^&_|~`'\""
       }
     ]
@@ -21152,22 +21042,22 @@
       "alignment": 0
     },
     "extent": [
-      5896,
-      269
+      5062,
+      281
     ],
     "lineExtent": [
-      5896,
-      269
+      5062,
+      281
     ],
     "lines": [
       {
         "position": 0,
         "size": 44,
-        "width": 5896,
-        "height": 269,
-        "topPos": 224,
+        "width": 5062,
+        "height": 281,
+        "topPos": 228,
         "lastLine": true,
-        "lineHeight": 269.0,
+        "lineHeight": 281.0,
         "text": "numbers 0123456789 +-*/=()[]{}<>@#$%^&_|~`'\""
       }
     ]
@@ -21806,43 +21696,53 @@
       "alignment": 4
     },
     "extent": [
-      1468,
-      735
+      1350,
+      1520
     ],
     "lineExtent": [
-      1468,
-      735
+      1350,
+      1520
     ],
     "lines": [
       {
         "position": 0,
-        "size": 18,
-        "width": 1395,
-        "height": 245,
-        "topPos": 192,
+        "size": 16,
+        "width": 1344,
+        "height": 380,
+        "topPos": 247,
         "lastLine": false,
-        "lineHeight": 245.0,
-        "text": "1-2-3-4-5-6-7-8-9-"
+        "lineHeight": 380.0,
+        "text": "1-2-3-4-5-6-7-8-"
       },
       {
-        "position": 18,
+        "position": 16,
+        "size": 14,
+        "width": 1248,
+        "height": 380,
+        "topPos": 627,
+        "lastLine": false,
+        "lineHeight": 380.0,
+        "text": "9-10-11-12-13-"
+      },
+      {
+        "position": 30,
         "size": 15,
-        "width": 1270,
-        "height": 245,
-        "topPos": 437,
+        "width": 1350,
+        "height": 380,
+        "topPos": 1007,
         "lastLine": false,
-        "lineHeight": 245.0,
-        "text": "10-11-12-13-14-"
+        "lineHeight": 380.0,
+        "text": "14-15-16-17-18-"
       },
       {
-        "position": 33,
-        "size": 17,
-        "width": 1468,
-        "height": 245,
-        "topPos": 682,
+        "position": 45,
+        "size": 5,
+        "width": 474,
+        "height": 380,
+        "topPos": 1387,
         "lastLine": true,
-        "lineHeight": 245.0,
-        "text": "15-16-17-18-19-20"
+        "lineHeight": 380.0,
+        "text": "19-20"
       }
     ]
   },
@@ -22111,22 +22011,22 @@
       "alignment": 1024
     },
     "extent": [
-      8400,
-      336
+      7540,
+      352
     ],
     "lineExtent": [
-      8400,
-      336
+      7540,
+      352
     ],
     "lines": [
       {
         "position": 0,
         "size": 50,
-        "width": 8400,
-        "height": 336,
-        "topPos": 280,
+        "width": 7540,
+        "height": 352,
+        "topPos": 285,
         "lastLine": true,
-        "lineHeight": 336.0,
+        "lineHeight": 352.0,
         "text": "1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20"
       }
     ]
@@ -22715,22 +22615,22 @@
       "alignment": 2
     },
     "extent": [
-      2852,
-      300
+      2859,
+      465
     ],
     "lineExtent": [
-      2852,
-      300
+      2859,
+      465
     ],
     "lines": [
       {
         "position": 0,
         "size": 27,
-        "width": 2852,
-        "height": 300,
-        "topPos": 235,
+        "width": 2859,
+        "height": 465,
+        "topPos": 302,
         "lastLine": true,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "word - word -- word --- end"
       }
     ]
@@ -22900,32 +22800,32 @@
       "alignment": 4
     },
     "extent": [
-      1414,
-      404
+      1152,
+      422
     ],
     "lineExtent": [
-      1414,
-      404
+      1152,
+      422
     ],
     "lines": [
       {
         "position": 0,
         "size": 14,
-        "width": 1414,
-        "height": 202,
-        "topPos": 168,
+        "width": 1152,
+        "height": 211,
+        "topPos": 171,
         "lastLine": false,
-        "lineHeight": 202.0,
+        "lineHeight": 211.0,
         "text": "word - word --"
       },
       {
         "position": 15,
         "size": 12,
-        "width": 1212,
-        "height": 202,
-        "topPos": 370,
+        "width": 1005,
+        "height": 211,
+        "topPos": 382,
         "lastLine": true,
-        "lineHeight": 202.0,
+        "lineHeight": 211.0,
         "text": "word --- end"
       }
     ]
@@ -23064,18 +22964,18 @@
       "alignment": 4
     },
     "extent": [
-      1389,
+      1391,
       957
     ],
     "lineExtent": [
-      1389,
+      1391,
       957
     ],
     "lines": [
       {
         "position": 0,
         "size": 11,
-        "width": 1389,
+        "width": 1391,
         "height": 319,
         "topPos": 259,
         "lastLine": false,
@@ -23085,7 +22985,7 @@
       {
         "position": 12,
         "size": 11,
-        "width": 1197,
+        "width": 1198,
         "height": 319,
         "topPos": 578,
         "lastLine": false,
@@ -23665,51 +23565,51 @@
     },
     "extent": [
       161,
-      872
+      1352
     ],
     "lineExtent": [
       161,
-      872
+      1352
     ],
     "lines": [
       {
         "position": 0,
         "size": 1,
         "width": 90,
-        "height": 218,
-        "topPos": 171,
+        "height": 338,
+        "topPos": 220,
         "lastLine": false,
-        "lineHeight": 218.0,
+        "lineHeight": 338.0,
         "text": "a"
       },
       {
         "position": 2,
         "size": 0,
         "width": 0,
-        "height": 218,
-        "topPos": 389,
+        "height": 338,
+        "topPos": 558,
         "lastLine": false,
-        "lineHeight": 218.0,
+        "lineHeight": 338.0,
         "text": ""
       },
       {
         "position": 4,
         "size": 2,
         "width": 140,
-        "height": 218,
-        "topPos": 607,
+        "height": 338,
+        "topPos": 896,
         "lastLine": false,
-        "lineHeight": 218.0,
+        "lineHeight": 338.0,
         "text": " b"
       },
       {
         "position": 8,
         "size": 3,
         "width": 161,
-        "height": 218,
-        "topPos": 825,
+        "height": 338,
+        "topPos": 1234,
         "lastLine": true,
-        "lineHeight": 218.0,
+        "lineHeight": 338.0,
         "text": "  c"
       }
     ]
@@ -23969,52 +23869,52 @@
       "alignment": 2
     },
     "extent": [
-      369,
-      988
+      219,
+      1032
     ],
     "lineExtent": [
-      369,
-      988
+      219,
+      1032
     ],
     "lines": [
       {
         "position": 0,
         "size": 1,
-        "width": 123,
-        "height": 247,
-        "topPos": 205,
+        "width": 118,
+        "height": 258,
+        "topPos": 209,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "a"
       },
       {
         "position": 2,
         "size": 0,
         "width": 0,
-        "height": 247,
-        "topPos": 452,
+        "height": 258,
+        "topPos": 467,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": ""
       },
       {
         "position": 4,
         "size": 2,
-        "width": 246,
-        "height": 247,
-        "topPos": 699,
+        "width": 175,
+        "height": 258,
+        "topPos": 725,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": " b"
       },
       {
         "position": 8,
         "size": 3,
-        "width": 369,
-        "height": 247,
-        "topPos": 946,
+        "width": 219,
+        "height": 258,
+        "topPos": 983,
         "lastLine": true,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "  c"
       }
     ]
@@ -24733,92 +24633,92 @@
       "alignment": 1024
     },
     "extent": [
-      716,
-      2176
+      796,
+      3376
     ],
     "lineExtent": [
-      716,
-      2176
+      796,
+      3376
     ],
     "lines": [
       {
         "position": 0,
         "size": 4,
-        "width": 704,
-        "height": 272,
-        "topPos": 214,
+        "width": 756,
+        "height": 422,
+        "topPos": 275,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "MMMM"
       },
       {
         "position": 4,
         "size": 4,
-        "width": 704,
-        "height": 272,
-        "topPos": 486,
+        "width": 756,
+        "height": 422,
+        "topPos": 697,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "MMMM"
       },
       {
         "position": 8,
         "size": 2,
-        "width": 352,
-        "height": 272,
-        "topPos": 758,
+        "width": 378,
+        "height": 422,
+        "topPos": 1119,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "MM"
       },
       {
         "position": 11,
         "size": 4,
-        "width": 716,
-        "height": 272,
-        "topPos": 1030,
+        "width": 796,
+        "height": 422,
+        "topPos": 1541,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "WWWW"
       },
       {
         "position": 15,
         "size": 4,
-        "width": 716,
-        "height": 272,
-        "topPos": 1302,
+        "width": 796,
+        "height": 422,
+        "topPos": 1963,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "WWWW"
       },
       {
         "position": 19,
         "size": 2,
-        "width": 358,
-        "height": 272,
-        "topPos": 1574,
+        "width": 398,
+        "height": 422,
+        "topPos": 2385,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "WW"
       },
       {
         "position": 22,
         "size": 10,
         "width": 600,
-        "height": 272,
-        "topPos": 1846,
+        "height": 422,
+        "topPos": 2807,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "iiiiiiiiii"
       },
       {
         "position": 33,
         "size": 10,
         "width": 600,
-        "height": 272,
-        "topPos": 2118,
+        "height": 422,
+        "topPos": 3229,
         "lastLine": true,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "llllllllll"
       }
     ]
@@ -25058,22 +24958,22 @@
       "alignment": 0
     },
     "extent": [
-      3870,
-      179
+      3637,
+      188
     ],
     "lineExtent": [
-      3870,
-      179
+      3637,
+      188
     ],
     "lines": [
       {
         "position": 0,
         "size": 43,
-        "width": 3870,
-        "height": 179,
-        "topPos": 149,
+        "width": 3637,
+        "height": 188,
+        "topPos": 152,
         "lastLine": true,
-        "lineHeight": 179.0,
+        "lineHeight": 188.0,
         "text": "MMMMMMMMMM WWWWWWWWWW iiiiiiiiii llllllllll"
       }
     ]
@@ -25632,43 +25532,43 @@
       "alignment": 4
     },
     "extent": [
-      1364,
-      981
+      1380,
+      1521
     ],
     "lineExtent": [
-      1364,
-      981
+      1380,
+      1521
     ],
     "lines": [
       {
         "position": 0,
         "size": 13,
-        "width": 1183,
-        "height": 327,
-        "topPos": 257,
+        "width": 1380,
+        "height": 507,
+        "topPos": 330,
         "lastLine": false,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "office fluffy"
       },
       {
         "position": 14,
-        "size": 17,
-        "width": 1364,
-        "height": 327,
-        "topPos": 584,
+        "size": 14,
+        "width": 1340,
+        "height": 507,
+        "topPos": 837,
         "lastLine": false,
-        "lineHeight": 327.0,
-        "text": "affine ffi ffl fi"
+        "lineHeight": 507.0,
+        "text": "affine ffi ffl"
       },
       {
-        "position": 32,
-        "size": 2,
-        "width": 138,
-        "height": 327,
-        "topPos": 911,
+        "position": 29,
+        "size": 5,
+        "width": 391,
+        "height": 507,
+        "topPos": 1344,
         "lastLine": true,
-        "lineHeight": 327.0,
-        "text": "fl"
+        "lineHeight": 507.0,
+        "text": "fi fl"
       }
     ]
   },
@@ -25817,63 +25717,53 @@
       "alignment": 1024
     },
     "extent": [
-      784,
-      1120
+      713,
+      936
     ],
     "lineExtent": [
-      784,
-      1120
+      713,
+      936
     ],
     "lines": [
       {
         "position": 0,
         "size": 6,
-        "width": 672,
-        "height": 224,
-        "topPos": 186,
+        "width": 488,
+        "height": 234,
+        "topPos": 190,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "office"
       },
       {
         "position": 7,
         "size": 6,
-        "width": 672,
-        "height": 224,
-        "topPos": 410,
+        "width": 447,
+        "height": 234,
+        "topPos": 424,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "fluffy"
       },
       {
         "position": 14,
-        "size": 6,
-        "width": 672,
-        "height": 224,
-        "topPos": 634,
+        "size": 10,
+        "width": 713,
+        "height": 234,
+        "topPos": 658,
         "lastLine": false,
-        "lineHeight": 224.0,
-        "text": "affine"
+        "lineHeight": 234.0,
+        "text": "affine ffi"
       },
       {
-        "position": 21,
-        "size": 7,
-        "width": 784,
-        "height": 224,
-        "topPos": 858,
-        "lastLine": false,
-        "lineHeight": 224.0,
-        "text": "ffi ffl"
-      },
-      {
-        "position": 29,
-        "size": 5,
-        "width": 560,
-        "height": 224,
-        "topPos": 1082,
+        "position": 25,
+        "size": 9,
+        "width": 489,
+        "height": 234,
+        "topPos": 892,
         "lastLine": true,
-        "lineHeight": 224.0,
-        "text": "fi fl"
+        "lineHeight": 234.0,
+        "text": "ffl fi fl"
       }
     ]
   },
@@ -25991,18 +25881,18 @@
       "alignment": 1024
     },
     "extent": [
-      730,
+      731,
       1465
     ],
     "lineExtent": [
-      730,
+      731,
       1465
     ],
     "lines": [
       {
         "position": 0,
         "size": 6,
-        "width": 588,
+        "width": 587,
         "height": 293,
         "topPos": 237,
         "lastLine": false,
@@ -26032,7 +25922,7 @@
       {
         "position": 21,
         "size": 10,
-        "width": 730,
+        "width": 731,
         "height": 293,
         "topPos": 1116,
         "lastLine": false,
@@ -26042,7 +25932,7 @@
       {
         "position": 32,
         "size": 2,
-        "width": 148,
+        "width": 149,
         "height": 293,
         "topPos": 1409,
         "lastLine": true,
@@ -26631,22 +26521,22 @@
       "alignment": 2
     },
     "extent": [
-      13899,
-      409
+      13921,
+      634
     ],
     "lineExtent": [
-      13899,
-      409
+      13921,
+      634
     ],
     "lines": [
       {
         "position": 0,
         "size": 92,
-        "width": 13899,
-        "height": 409,
-        "topPos": 321,
+        "width": 13921,
+        "height": 634,
+        "topPos": 412,
         "lastLine": true,
-        "lineHeight": 409.0,
+        "lineHeight": 634.0,
         "text": "Total customers by country and region, with subtotals per group and a grand total at the end"
       }
     ]
@@ -26986,112 +26876,92 @@
       "alignment": 4
     },
     "extent": [
-      1474,
-      2690
+      1439,
+      2248
     ],
     "lineExtent": [
-      1474,
-      2690
+      1439,
+      2248
     ],
     "lines": [
       {
         "position": 0,
         "size": 5,
-        "width": 670,
-        "height": 269,
-        "topPos": 224,
+        "width": 527,
+        "height": 281,
+        "topPos": 228,
         "lastLine": false,
-        "lineHeight": 269.0,
+        "lineHeight": 281.0,
         "text": "Total"
       },
       {
         "position": 6,
-        "size": 9,
-        "width": 1206,
-        "height": 269,
-        "topPos": 493,
+        "size": 12,
+        "width": 1439,
+        "height": 281,
+        "topPos": 509,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "customers"
+        "lineHeight": 281.0,
+        "text": "customers by"
       },
       {
-        "position": 16,
-        "size": 10,
-        "width": 1340,
-        "height": 269,
-        "topPos": 762,
-        "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "by country"
-      },
-      {
-        "position": 27,
+        "position": 19,
         "size": 11,
-        "width": 1474,
-        "height": 269,
-        "topPos": 1031,
+        "width": 1259,
+        "height": 281,
+        "topPos": 790,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "and region,"
+        "lineHeight": 281.0,
+        "text": "country and"
       },
       {
-        "position": 39,
-        "size": 4,
-        "width": 536,
-        "height": 269,
-        "topPos": 1300,
+        "position": 31,
+        "size": 12,
+        "width": 1213,
+        "height": 281,
+        "topPos": 1071,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "with"
+        "lineHeight": 281.0,
+        "text": "region, with"
       },
       {
         "position": 44,
-        "size": 9,
-        "width": 1206,
-        "height": 269,
-        "topPos": 1569,
+        "size": 13,
+        "width": 1382,
+        "height": 281,
+        "topPos": 1352,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "subtotals"
+        "lineHeight": 281.0,
+        "text": "subtotals per"
       },
       {
-        "position": 54,
-        "size": 9,
-        "width": 1206,
-        "height": 269,
-        "topPos": 1838,
-        "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "per group"
-      },
-      {
-        "position": 64,
+        "position": 58,
         "size": 11,
-        "width": 1474,
-        "height": 269,
-        "topPos": 2107,
+        "width": 1258,
+        "height": 281,
+        "topPos": 1633,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "and a grand"
+        "lineHeight": 281.0,
+        "text": "group and a"
       },
       {
-        "position": 76,
-        "size": 8,
-        "width": 1072,
-        "height": 269,
-        "topPos": 2376,
+        "position": 70,
+        "size": 14,
+        "width": 1407,
+        "height": 281,
+        "topPos": 1914,
         "lastLine": false,
-        "lineHeight": 269.0,
-        "text": "total at"
+        "lineHeight": 281.0,
+        "text": "grand total at"
       },
       {
         "position": 85,
         "size": 7,
-        "width": 938,
-        "height": 269,
-        "topPos": 2645,
+        "width": 785,
+        "height": 281,
+        "topPos": 2195,
         "lastLine": true,
-        "lineHeight": 269.0,
+        "lineHeight": 281.0,
         "text": "the end"
       }
     ]
@@ -27940,22 +27810,22 @@
       "alignment": 0
     },
     "extent": [
-      3905,
-      245
+      4500,
+      380
     ],
     "lineExtent": [
-      3905,
-      245
+      4500,
+      380
     ],
     "lines": [
       {
         "position": 0,
         "size": 66,
-        "width": 3905,
-        "height": 245,
-        "topPos": 192,
+        "width": 4500,
+        "height": 380,
+        "topPos": 247,
         "lastLine": true,
-        "lineHeight": 245.0,
+        "lineHeight": 380.0,
         "text": "يُعصر زيت الزيتون البكر الممتاز لدينا على البارد من زيتون أربيكينا"
       }
     ]
@@ -28216,21 +28086,21 @@
     },
     "extent": [
       6525,
-      336
+      352
     ],
     "lineExtent": [
       6525,
-      336
+      352
     ],
     "lines": [
       {
         "position": 0,
         "size": 66,
         "width": 6525,
-        "height": 336,
-        "topPos": 280,
+        "height": 352,
+        "topPos": 285,
         "lastLine": true,
-        "lineHeight": 336.0,
+        "lineHeight": 352.0,
         "text": "يُعصر زيت الزيتون البكر الممتاز لدينا على البارد من زيتون أربيكينا"
       }
     ]
@@ -29070,92 +28940,92 @@
     },
     "extent": [
       924,
-      2400
+      3720
     ],
     "lineExtent": [
       924,
-      2400
+      3720
     ],
     "lines": [
       {
         "position": 0,
         "size": 7,
-        "width": 752,
-        "height": 300,
-        "topPos": 235,
+        "width": 788,
+        "height": 465,
+        "topPos": 302,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "English"
       },
       {
         "position": 8,
         "size": 4,
-        "width": 478,
-        "height": 300,
-        "topPos": 535,
+        "width": 510,
+        "height": 465,
+        "topPos": 767,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "then"
       },
       {
         "position": 13,
         "size": 7,
         "width": 924,
-        "height": 300,
-        "topPos": 835,
+        "height": 465,
+        "topPos": 1232,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "العربية"
       },
       {
         "position": 21,
         "size": 3,
-        "width": 363,
-        "height": 300,
-        "topPos": 1135,
+        "width": 375,
+        "height": 465,
+        "topPos": 1697,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "123"
       },
       {
         "position": 25,
         "size": 3,
-        "width": 394,
-        "height": 300,
-        "topPos": 1435,
+        "width": 414,
+        "height": 465,
+        "topPos": 2162,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "and"
       },
       {
         "position": 29,
         "size": 4,
-        "width": 493,
-        "height": 300,
-        "topPos": 1735,
+        "width": 518,
+        "height": 465,
+        "topPos": 2627,
         "lastLine": false,
-        "lineHeight": 300.0,
+        "lineHeight": 465.0,
         "text": "back"
       },
       {
         "position": 34,
-        "size": 7,
-        "width": 775,
-        "height": 300,
-        "topPos": 2035,
+        "size": 6,
+        "width": 698,
+        "height": 465,
+        "topPos": 3092,
         "lastLine": false,
-        "lineHeight": 300.0,
-        "text": "(bracke"
+        "lineHeight": 465.0,
+        "text": "(brack"
       },
       {
-        "position": 41,
-        "size": 7,
-        "width": 590,
-        "height": 300,
-        "topPos": 2335,
+        "position": 40,
+        "size": 8,
+        "width": 777,
+        "height": 465,
+        "topPos": 3557,
         "lastLine": true,
-        "lineHeight": 300.0,
-        "text": "ts) [x]"
+        "lineHeight": 465.0,
+        "text": "ets) [x]"
       }
     ]
   },
@@ -29354,22 +29224,22 @@
       "alignment": 0
     },
     "extent": [
-      4479,
-      202
+      3571,
+      211
     ],
     "lineExtent": [
-      4479,
-      202
+      3571,
+      211
     ],
     "lines": [
       {
         "position": 0,
         "size": 48,
-        "width": 4479,
-        "height": 202,
-        "topPos": 168,
+        "width": 3571,
+        "height": 211,
+        "topPos": 171,
         "lastLine": true,
-        "lineHeight": 202.0,
+        "lineHeight": 211.0,
         "text": "English then العربية 123 and back (brackets) [x]"
       }
     ]
@@ -29548,18 +29418,18 @@
       "alignment": 0
     },
     "extent": [
-      4768,
+      4769,
       319
     ],
     "lineExtent": [
-      4768,
+      4769,
       319
     ],
     "lines": [
       {
         "position": 0,
         "size": 48,
-        "width": 4768,
+        "width": 4769,
         "height": 319,
         "topPos": 259,
         "lastLine": true,
@@ -29989,21 +29859,21 @@
     },
     "extent": [
       3119,
-      218
+      338
     ],
     "lineExtent": [
       3119,
-      218
+      338
     ],
     "lines": [
       {
         "position": 0,
         "size": 42,
         "width": 3119,
-        "height": 218,
-        "topPos": 171,
+        "height": 338,
+        "topPos": 220,
         "lastLine": true,
-        "lineHeight": 218.0,
+        "lineHeight": 338.0,
         "text": "שמן הזית הכתית המעולה שלנו מופק בכבישה קרה"
       }
     ]
@@ -30224,91 +30094,91 @@
     },
     "extent": [
       714,
-      1976
+      2064
     ],
     "lineExtent": [
       714,
-      1976
+      2064
     ],
     "lines": [
       {
         "position": 0,
         "size": 3,
         "width": 356,
-        "height": 247,
-        "topPos": 205,
+        "height": 258,
+        "topPos": 209,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "שמן"
       },
       {
         "position": 4,
         "size": 4,
         "width": 434,
-        "height": 247,
-        "topPos": 452,
+        "height": 258,
+        "topPos": 467,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "הזית"
       },
       {
         "position": 9,
         "size": 5,
         "width": 599,
-        "height": 247,
-        "topPos": 699,
+        "height": 258,
+        "topPos": 725,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "הכתית"
       },
       {
         "position": 15,
         "size": 6,
         "width": 698,
-        "height": 247,
-        "topPos": 946,
+        "height": 258,
+        "topPos": 983,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "המעולה"
       },
       {
         "position": 22,
         "size": 4,
         "width": 411,
-        "height": 247,
-        "topPos": 1193,
+        "height": 258,
+        "topPos": 1241,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "שלנו"
       },
       {
         "position": 27,
         "size": 4,
         "width": 454,
-        "height": 247,
-        "topPos": 1440,
+        "height": 258,
+        "topPos": 1499,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "מופק"
       },
       {
         "position": 32,
         "size": 6,
         "width": 714,
-        "height": 247,
-        "topPos": 1687,
+        "height": 258,
+        "topPos": 1757,
         "lastLine": false,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "בכבישה"
       },
       {
         "position": 39,
         "size": 3,
         "width": 376,
-        "height": 247,
-        "topPos": 1934,
+        "height": 258,
+        "topPos": 2015,
         "lastLine": true,
-        "lineHeight": 247.0,
+        "lineHeight": 258.0,
         "text": "קרה"
       }
     ]
@@ -30560,18 +30430,18 @@
       "alignment": 4
     },
     "extent": [
-      3384,
+      6144,
       181
     ],
     "lineExtent": [
-      3384,
+      6144,
       181
     ],
     "lines": [
       {
         "position": 0,
         "size": 64,
-        "width": 3384,
+        "width": 6144,
         "height": 181,
         "topPos": 133,
         "lastLine": true,
@@ -30591,93 +30461,183 @@
       "alignment": 1024
     },
     "extent": [
-      791,
-      1944
+      800,
+      4131
     ],
     "lineExtent": [
-      791,
-      1944
+      800,
+      4131
     ],
     "lines": [
       {
         "position": 0,
-        "size": 5,
-        "width": 449,
+        "size": 4,
+        "width": 800,
         "height": 243,
         "topPos": 201,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "हमारा"
+        "text": "हमार"
       },
       {
-        "position": 6,
-        "size": 9,
-        "width": 491,
+        "position": 3,
+        "size": 2,
+        "width": 200,
         "height": 243,
         "topPos": 444,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "एक्स्ट्रा"
+        "text": "रा"
       },
       {
-        "position": 16,
-        "size": 6,
-        "width": 460,
+        "position": 6,
+        "size": 4,
+        "width": 800,
         "height": 243,
         "topPos": 687,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "वर्जिन"
+        "text": "एक्स"
       },
       {
-        "position": 23,
-        "size": 8,
-        "width": 681,
+        "position": 9,
+        "size": 5,
+        "width": 800,
         "height": 243,
         "topPos": 930,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "जैतून का"
+        "text": "स्ट्र"
+      },
+      {
+        "position": 13,
+        "size": 2,
+        "width": 200,
+        "height": 243,
+        "topPos": 1173,
+        "lastLine": false,
+        "lineHeight": 243.0,
+        "text": "रा"
+      },
+      {
+        "position": 16,
+        "size": 4,
+        "width": 800,
+        "height": 243,
+        "topPos": 1416,
+        "lastLine": false,
+        "lineHeight": 243.0,
+        "text": "वर्ज"
+      },
+      {
+        "position": 19,
+        "size": 3,
+        "width": 400,
+        "height": 243,
+        "topPos": 1659,
+        "lastLine": false,
+        "lineHeight": 243.0,
+        "text": "जिन"
+      },
+      {
+        "position": 23,
+        "size": 4,
+        "width": 800,
+        "height": 243,
+        "topPos": 1902,
+        "lastLine": false,
+        "lineHeight": 243.0,
+        "text": "जैतू"
+      },
+      {
+        "position": 27,
+        "size": 4,
+        "width": 668,
+        "height": 243,
+        "topPos": 2145,
+        "lastLine": false,
+        "lineHeight": 243.0,
+        "text": "न का"
       },
       {
         "position": 32,
         "size": 3,
-        "width": 272,
+        "width": 600,
         "height": 243,
-        "topPos": 1173,
+        "topPos": 2388,
         "lastLine": false,
         "lineHeight": 243.0,
         "text": "तेल"
       },
       {
         "position": 36,
-        "size": 11,
-        "width": 791,
+        "size": 4,
+        "width": 800,
         "height": 243,
-        "topPos": 1416,
+        "topPos": 2631,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "अक्टूबर में"
+        "text": "अक्ट"
+      },
+      {
+        "position": 39,
+        "size": 4,
+        "width": 600,
+        "height": 243,
+        "topPos": 2874,
+        "lastLine": false,
+        "lineHeight": 243.0,
+        "text": "टूबर"
+      },
+      {
+        "position": 44,
+        "size": 3,
+        "width": 600,
+        "height": 243,
+        "topPos": 3117,
+        "lastLine": false,
+        "lineHeight": 243.0,
+        "text": "में"
       },
       {
         "position": 48,
-        "size": 8,
-        "width": 593,
+        "size": 3,
+        "width": 800,
         "height": 243,
-        "topPos": 1659,
+        "topPos": 3360,
         "lastLine": false,
         "lineHeight": 243.0,
-        "text": "तोड़े गए"
+        "text": "तोड"
+      },
+      {
+        "position": 50,
+        "size": 6,
+        "width": 668,
+        "height": 243,
+        "topPos": 3603,
+        "lastLine": false,
+        "lineHeight": 243.0,
+        "text": "ड़े गए"
       },
       {
         "position": 57,
-        "size": 7,
-        "width": 463,
+        "size": 4,
+        "width": 800,
         "height": 243,
-        "topPos": 1902,
+        "topPos": 3846,
+        "lastLine": false,
+        "lineHeight": 243.0,
+        "text": "जैतू"
+      },
+      {
+        "position": 61,
+        "size": 3,
+        "width": 600,
+        "height": 243,
+        "topPos": 4089,
         "lastLine": true,
         "lineHeight": 243.0,
-        "text": "जैतूनों"
+        "text": "नों"
       }
     ]
   },
@@ -30754,43 +30714,53 @@
       "alignment": 4
     },
     "extent": [
-      1391,
-      660
+      1356,
+      880
     ],
     "lineExtent": [
-      1391,
-      660
+      1356,
+      880
     ],
     "lines": [
       {
         "position": 0,
-        "size": 22,
-        "width": 1251,
+        "size": 15,
+        "width": 1315,
         "height": 220,
         "topPos": 171,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "हमारा एक्स्ट्रा वर्जिन"
+        "text": "हमारा एक्स्ट्रा"
       },
       {
-        "position": 23,
-        "size": 20,
-        "width": 1391,
+        "position": 16,
+        "size": 15,
+        "width": 1265,
         "height": 220,
         "topPos": 391,
         "lastLine": false,
         "lineHeight": 220.0,
-        "text": "जैतून का तेल अक्टूबर"
+        "text": "वर्जिन जैतून का"
       },
       {
-        "position": 44,
-        "size": 20,
-        "width": 1079,
+        "position": 32,
+        "size": 15,
+        "width": 1265,
         "height": 220,
         "topPos": 611,
+        "lastLine": false,
+        "lineHeight": 220.0,
+        "text": "तेल अक्टूबर में"
+      },
+      {
+        "position": 48,
+        "size": 16,
+        "width": 1356,
+        "height": 220,
+        "topPos": 831,
         "lastLine": true,
         "lineHeight": 220.0,
-        "text": "में तोड़े गए जैतूनों"
+        "text": "तोड़े गए जैतूनों"
       }
     ]
   },
@@ -30805,18 +30775,18 @@
       "alignment": 1024
     },
     "extent": [
-      749,
-      2322
+      774,
+      3354
     ],
     "lineExtent": [
-      749,
-      2322
+      774,
+      3354
     ],
     "lines": [
       {
         "position": 0,
         "size": 5,
-        "width": 496,
+        "width": 725,
         "height": 258,
         "topPos": 209,
         "lastLine": false,
@@ -30825,83 +30795,123 @@
       },
       {
         "position": 6,
-        "size": 9,
-        "width": 540,
+        "size": 5,
+        "width": 725,
         "height": 258,
         "topPos": 467,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "एक्स्ट्रा"
+        "text": "एक्स्"
       },
       {
-        "position": 16,
-        "size": 6,
-        "width": 506,
+        "position": 11,
+        "size": 4,
+        "width": 580,
         "height": 258,
         "topPos": 725,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "वर्जिन"
+        "text": "ट्रा"
       },
       {
-        "position": 23,
-        "size": 8,
-        "width": 749,
+        "position": 16,
+        "size": 5,
+        "width": 725,
         "height": 258,
         "topPos": 983,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "जैतून का"
+        "text": "वर्जि"
       },
       {
-        "position": 32,
-        "size": 3,
-        "width": 298,
+        "position": 21,
+        "size": 1,
+        "width": 145,
         "height": 258,
         "topPos": 1241,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "तेल"
+        "text": "न"
       },
       {
-        "position": 36,
-        "size": 7,
-        "width": 669,
+        "position": 23,
+        "size": 5,
+        "width": 725,
         "height": 258,
         "topPos": 1499,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "अक्टूबर"
+        "text": "जैतून"
       },
       {
-        "position": 44,
-        "size": 9,
-        "width": 527,
+        "position": 29,
+        "size": 6,
+        "width": 774,
         "height": 258,
         "topPos": 1757,
         "lastLine": false,
         "lineHeight": 258.0,
-        "text": "में तोड़े"
+        "text": "का तेल"
+      },
+      {
+        "position": 36,
+        "size": 5,
+        "width": 725,
+        "height": 258,
+        "topPos": 2015,
+        "lastLine": false,
+        "lineHeight": 258.0,
+        "text": "अक्टू"
+      },
+      {
+        "position": 41,
+        "size": 6,
+        "width": 774,
+        "height": 258,
+        "topPos": 2273,
+        "lastLine": false,
+        "lineHeight": 258.0,
+        "text": "बर में"
+      },
+      {
+        "position": 48,
+        "size": 5,
+        "width": 725,
+        "height": 258,
+        "topPos": 2531,
+        "lastLine": false,
+        "lineHeight": 258.0,
+        "text": "तोड़े"
       },
       {
         "position": 54,
         "size": 2,
-        "width": 270,
+        "width": 290,
         "height": 258,
-        "topPos": 2015,
+        "topPos": 2789,
         "lastLine": false,
         "lineHeight": 258.0,
         "text": "गए"
       },
       {
         "position": 57,
-        "size": 7,
-        "width": 509,
+        "size": 5,
+        "width": 725,
         "height": 258,
-        "topPos": 2273,
+        "topPos": 3047,
+        "lastLine": false,
+        "lineHeight": 258.0,
+        "text": "जैतून"
+      },
+      {
+        "position": 61,
+        "size": 3,
+        "width": 290,
+        "height": 258,
+        "topPos": 3305,
         "lastLine": true,
         "lineHeight": 258.0,
-        "text": "जैतूनों"
+        "text": "नों"
       }
     ]
   },
@@ -30947,32 +30957,32 @@
       "alignment": 2
     },
     "extent": [
-      2561,
-      544
+      2734,
+      844
     ],
     "lineExtent": [
-      2561,
-      544
+      2734,
+      844
     ],
     "lines": [
       {
         "position": 0,
         "size": 35,
-        "width": 2561,
-        "height": 272,
-        "topPos": 214,
+        "width": 2734,
+        "height": 422,
+        "topPos": 275,
         "lastLine": false,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "हमारा एक्स्ट्रा वर्जिन जैतून का तेल"
       },
       {
         "position": 36,
         "size": 28,
-        "width": 1951,
-        "height": 272,
-        "topPos": 486,
+        "width": 2109,
+        "height": 422,
+        "topPos": 697,
         "lastLine": true,
-        "lineHeight": 272.0,
+        "lineHeight": 422.0,
         "text": "अक्टूबर में तोड़े गए जैतूनों"
       }
     ]
@@ -30988,50 +30998,40 @@
       "alignment": 4
     },
     "extent": [
-      1324,
-      1124
+      1392,
+      843
     ],
     "lineExtent": [
-      1324,
-      1124
+      1392,
+      843
     ],
     "lines": [
       {
         "position": 0,
-        "size": 15,
-        "width": 1093,
+        "size": 22,
+        "width": 1276,
         "height": 281,
         "topPos": 228,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "हमारा एक्स्ट्रा"
+        "text": "हमारा एक्स्ट्रा वर्जिन"
       },
       {
-        "position": 16,
-        "size": 15,
-        "width": 1324,
+        "position": 23,
+        "size": 24,
+        "width": 1392,
         "height": 281,
         "topPos": 509,
         "lastLine": false,
         "lineHeight": 281.0,
-        "text": "वर्जिन जैतून का"
-      },
-      {
-        "position": 32,
-        "size": 15,
-        "width": 1237,
-        "height": 281,
-        "topPos": 790,
-        "lastLine": false,
-        "lineHeight": 281.0,
-        "text": "तेल अक्टूबर में"
+        "text": "जैतून का तेल अक्टूबर में"
       },
       {
         "position": 48,
         "size": 16,
-        "width": 1229,
+        "width": 928,
         "height": 281,
-        "topPos": 1071,
+        "topPos": 790,
         "lastLine": true,
         "lineHeight": 281.0,
         "text": "तोड़े गए जैतूनों"
@@ -31049,18 +31049,18 @@
       "alignment": 1024
     },
     "extent": [
-      6846,
+      12980,
       345
     ],
     "lineExtent": [
-      6846,
+      12980,
       345
     ],
     "lines": [
       {
         "position": 0,
         "size": 64,
-        "width": 6846,
+        "width": 12980,
         "height": 345,
         "topPos": 281,
         "lastLine": true,
@@ -31152,22 +31152,22 @@
       "alignment": 4
     },
     "extent": [
-      3384,
-      179
+      2496,
+      188
     ],
     "lineExtent": [
-      3384,
-      179
+      2496,
+      188
     ],
     "lines": [
       {
         "position": 0,
         "size": 64,
-        "width": 3384,
-        "height": 179,
-        "topPos": 149,
+        "width": 2496,
+        "height": 188,
+        "topPos": 152,
         "lastLine": true,
-        "lineHeight": 179.0,
+        "lineHeight": 188.0,
         "text": "हमारा एक्स्ट्रा वर्जिन जैतून का तेल अक्टूबर में तोड़े गए जैतूनों"
       }
     ]
@@ -31183,93 +31183,183 @@
       "alignment": 1024
     },
     "extent": [
-      791,
-      2560
+      800,
+      5440
     ],
     "lineExtent": [
-      791,
-      2560
+      800,
+      5440
     ],
     "lines": [
       {
         "position": 0,
-        "size": 5,
-        "width": 449,
+        "size": 4,
+        "width": 800,
         "height": 320,
         "topPos": 276,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "हमारा"
+        "text": "हमार"
       },
       {
-        "position": 6,
-        "size": 9,
-        "width": 491,
+        "position": 3,
+        "size": 2,
+        "width": 200,
         "height": 320,
         "topPos": 596,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "एक्स्ट्रा"
+        "text": "रा"
       },
       {
-        "position": 16,
-        "size": 6,
-        "width": 460,
+        "position": 6,
+        "size": 4,
+        "width": 800,
         "height": 320,
         "topPos": 916,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "वर्जिन"
+        "text": "एक्स"
       },
       {
-        "position": 23,
-        "size": 8,
-        "width": 681,
+        "position": 9,
+        "size": 5,
+        "width": 800,
         "height": 320,
         "topPos": 1236,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "जैतून का"
+        "text": "स्ट्र"
+      },
+      {
+        "position": 13,
+        "size": 2,
+        "width": 200,
+        "height": 320,
+        "topPos": 1556,
+        "lastLine": false,
+        "lineHeight": 320.0,
+        "text": "रा"
+      },
+      {
+        "position": 16,
+        "size": 4,
+        "width": 800,
+        "height": 320,
+        "topPos": 1876,
+        "lastLine": false,
+        "lineHeight": 320.0,
+        "text": "वर्ज"
+      },
+      {
+        "position": 19,
+        "size": 3,
+        "width": 400,
+        "height": 320,
+        "topPos": 2196,
+        "lastLine": false,
+        "lineHeight": 320.0,
+        "text": "जिन"
+      },
+      {
+        "position": 23,
+        "size": 4,
+        "width": 800,
+        "height": 320,
+        "topPos": 2516,
+        "lastLine": false,
+        "lineHeight": 320.0,
+        "text": "जैतू"
+      },
+      {
+        "position": 27,
+        "size": 4,
+        "width": 657,
+        "height": 320,
+        "topPos": 2836,
+        "lastLine": false,
+        "lineHeight": 320.0,
+        "text": "न का"
       },
       {
         "position": 32,
         "size": 3,
-        "width": 272,
+        "width": 600,
         "height": 320,
-        "topPos": 1556,
+        "topPos": 3156,
         "lastLine": false,
         "lineHeight": 320.0,
         "text": "तेल"
       },
       {
         "position": 36,
-        "size": 11,
-        "width": 791,
+        "size": 4,
+        "width": 800,
         "height": 320,
-        "topPos": 1876,
+        "topPos": 3476,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "अक्टूबर में"
+        "text": "अक्ट"
+      },
+      {
+        "position": 39,
+        "size": 4,
+        "width": 600,
+        "height": 320,
+        "topPos": 3796,
+        "lastLine": false,
+        "lineHeight": 320.0,
+        "text": "टूबर"
+      },
+      {
+        "position": 44,
+        "size": 3,
+        "width": 600,
+        "height": 320,
+        "topPos": 4116,
+        "lastLine": false,
+        "lineHeight": 320.0,
+        "text": "में"
       },
       {
         "position": 48,
-        "size": 8,
-        "width": 593,
+        "size": 3,
+        "width": 800,
         "height": 320,
-        "topPos": 2196,
+        "topPos": 4436,
         "lastLine": false,
         "lineHeight": 320.0,
-        "text": "तोड़े गए"
+        "text": "तोड"
+      },
+      {
+        "position": 50,
+        "size": 6,
+        "width": 657,
+        "height": 320,
+        "topPos": 4756,
+        "lastLine": false,
+        "lineHeight": 320.0,
+        "text": "ड़े गए"
       },
       {
         "position": 57,
-        "size": 7,
-        "width": 463,
+        "size": 4,
+        "width": 800,
         "height": 320,
-        "topPos": 2516,
+        "topPos": 5076,
+        "lastLine": false,
+        "lineHeight": 320.0,
+        "text": "जैतू"
+      },
+      {
+        "position": 61,
+        "size": 3,
+        "width": 600,
+        "height": 320,
+        "topPos": 5396,
         "lastLine": true,
         "lineHeight": 320.0,
-        "text": "जैतूनों"
+        "text": "नों"
       }
     ]
   },
@@ -31346,43 +31436,73 @@
       "alignment": 4
     },
     "extent": [
-      1391,
-      717
+      1490,
+      1434
     ],
     "lineExtent": [
-      1391,
-      717
+      1490,
+      1434
     ],
     "lines": [
       {
         "position": 0,
-        "size": 22,
-        "width": 1251,
+        "size": 5,
+        "width": 580,
         "height": 239,
         "topPos": 194,
         "lastLine": false,
         "lineHeight": 239.0,
-        "text": "हमारा एक्स्ट्रा वर्जिन"
+        "text": "हमारा"
       },
       {
-        "position": 23,
-        "size": 20,
-        "width": 1391,
+        "position": 6,
+        "size": 9,
+        "width": 1044,
         "height": 239,
         "topPos": 433,
         "lastLine": false,
         "lineHeight": 239.0,
-        "text": "जैतून का तेल अक्टूबर"
+        "text": "एक्स्ट्रा"
+      },
+      {
+        "position": 16,
+        "size": 12,
+        "width": 1325,
+        "height": 239,
+        "topPos": 672,
+        "lastLine": false,
+        "lineHeight": 239.0,
+        "text": "वर्जिन जैतून"
+      },
+      {
+        "position": 29,
+        "size": 14,
+        "width": 1490,
+        "height": 239,
+        "topPos": 911,
+        "lastLine": false,
+        "lineHeight": 239.0,
+        "text": "का तेल अक्टूबर"
       },
       {
         "position": 44,
-        "size": 20,
-        "width": 1079,
+        "size": 12,
+        "width": 1258,
         "height": 239,
-        "topPos": 672,
+        "topPos": 1150,
+        "lastLine": false,
+        "lineHeight": 239.0,
+        "text": "में तोड़े गए"
+      },
+      {
+        "position": 57,
+        "size": 7,
+        "width": 812,
+        "height": 239,
+        "topPos": 1389,
         "lastLine": true,
         "lineHeight": 239.0,
-        "text": "में तोड़े गए जैतूनों"
+        "text": "जैतूनों"
       }
     ]
   },
@@ -31568,18 +31688,18 @@
       "alignment": 0
     },
     "extent": [
-      3836,
+      3860,
       184
     ],
     "lineExtent": [
-      3836,
+      3860,
       184
     ],
     "lines": [
       {
         "position": 0,
         "size": 59,
-        "width": 3836,
+        "width": 3860,
         "height": 184,
         "topPos": 149,
         "lastLine": true,
@@ -31599,18 +31719,18 @@
       "alignment": 2
     },
     "extent": [
-      2968,
+      2964,
       454
     ],
     "lineExtent": [
-      2968,
+      2964,
       454
     ],
     "lines": [
       {
         "position": 0,
         "size": 30,
-        "width": 2968,
+        "width": 2964,
         "height": 227,
         "topPos": 167,
         "lastLine": false,
@@ -31620,7 +31740,7 @@
       {
         "position": 30,
         "size": 29,
-        "width": 2490,
+        "width": 2528,
         "height": 227,
         "topPos": 394,
         "lastLine": true,
@@ -31792,18 +31912,18 @@
       "alignment": 0
     },
     "extent": [
-      4313,
+      4339,
       239
     ],
     "lineExtent": [
-      4313,
+      4339,
       239
     ],
     "lines": [
       {
         "position": 0,
         "size": 59,
-        "width": 4313,
+        "width": 4339,
         "height": 239,
         "topPos": 194,
         "lastLine": true,
@@ -31823,18 +31943,18 @@
       "alignment": 2
     },
     "extent": [
-      2957,
+      2999,
       807
     ],
     "lineExtent": [
-      2957,
+      2999,
       807
     ],
     "lines": [
       {
         "position": 0,
         "size": 27,
-        "width": 2899,
+        "width": 2895,
         "height": 269,
         "topPos": 209,
         "lastLine": false,
@@ -31844,7 +31964,7 @@
       {
         "position": 27,
         "size": 31,
-        "width": 2957,
+        "width": 2999,
         "height": 269,
         "topPos": 478,
         "lastLine": false,
@@ -32076,22 +32196,22 @@
       "alignment": 0
     },
     "extent": [
-      5752,
-      327
+      5786,
+      507
     ],
     "lineExtent": [
-      5752,
-      327
+      5786,
+      507
     ],
     "lines": [
       {
         "position": 0,
         "size": 59,
-        "width": 5752,
-        "height": 327,
-        "topPos": 257,
+        "width": 5786,
+        "height": 507,
+        "topPos": 330,
         "lastLine": true,
-        "lineHeight": 327.0,
+        "lineHeight": 507.0,
         "text": "น้ำมันมะกอกของเราสกัดเย็นจากมะกอกที่เก็บเกี่ยวในเดือนตุลาคม"
       }
     ]
@@ -32107,18 +32227,18 @@
       "alignment": 2
     },
     "extent": [
-      8183,
+      8234,
       352
     ],
     "lineExtent": [
-      8183,
+      8234,
       352
     ],
     "lines": [
       {
         "position": 0,
         "size": 59,
-        "width": 8183,
+        "width": 8234,
         "height": 352,
         "topPos": 285,
         "lastLine": true,
@@ -32340,18 +32460,18 @@
       "alignment": 0
     },
     "extent": [
-      3836,
+      3860,
       192
     ],
     "lineExtent": [
-      3836,
+      3860,
       192
     ],
     "lines": [
       {
         "position": 0,
         "size": 59,
-        "width": 3836,
+        "width": 3860,
         "height": 192,
         "topPos": 159,
         "lastLine": true,
@@ -32371,32 +32491,32 @@
       "alignment": 2
     },
     "extent": [
-      2968,
-      448
+      2964,
+      468
     ],
     "lineExtent": [
-      2968,
-      448
+      2964,
+      468
     ],
     "lines": [
       {
         "position": 0,
         "size": 30,
-        "width": 2968,
-        "height": 224,
-        "topPos": 186,
+        "width": 2964,
+        "height": 234,
+        "topPos": 190,
         "lastLine": false,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "น้ำมันมะกอกของเราสกัดเย็นจากมะ"
       },
       {
         "position": 30,
         "size": 29,
-        "width": 2490,
-        "height": 224,
-        "topPos": 410,
+        "width": 2528,
+        "height": 234,
+        "topPos": 424,
         "lastLine": true,
-        "lineHeight": 224.0,
+        "lineHeight": 234.0,
         "text": "กอกที่เก็บเกี่ยวในเดือนตุลาคม"
       }
     ]
@@ -32564,18 +32684,18 @@
       "alignment": 0
     },
     "extent": [
-      4313,
+      4339,
       239
     ],
     "lineExtent": [
-      4313,
+      4339,
       239
     ],
     "lines": [
       {
         "position": 0,
         "size": 59,
-        "width": 4313,
+        "width": 4339,
         "height": 239,
         "topPos": 194,
         "lastLine": true,
@@ -32595,18 +32715,18 @@
       "alignment": 2
     },
     "extent": [
-      2957,
+      2999,
       879
     ],
     "lineExtent": [
-      2957,
+      2999,
       879
     ],
     "lines": [
       {
         "position": 0,
         "size": 27,
-        "width": 2899,
+        "width": 2895,
         "height": 293,
         "topPos": 237,
         "lastLine": false,
@@ -32616,7 +32736,7 @@
       {
         "position": 27,
         "size": 31,
-        "width": 2957,
+        "width": 2999,
         "height": 293,
         "topPos": 530,
         "lastLine": false,
@@ -33216,21 +33336,21 @@
     },
     "extent": [
       10500,
-      409
+      634
     ],
     "lineExtent": [
       10500,
-      409
+      634
     ],
     "lines": [
       {
         "position": 0,
         "size": 35,
         "width": 10500,
-        "height": 409,
-        "topPos": 321,
+        "height": 634,
+        "topPos": 412,
         "lastLine": true,
-        "lineHeight": 409.0,
+        "lineHeight": 634.0,
         "text": "ご注文ありがとうございます。当店のオリーブオイルは低温圧搾しています。"
       }
     ]
@@ -33471,21 +33591,21 @@
     },
     "extent": [
       8400,
-      269
+      281
     ],
     "lineExtent": [
       8400,
-      269
+      281
     ],
     "lines": [
       {
         "position": 0,
         "size": 35,
         "width": 8400,
-        "height": 269,
-        "topPos": 224,
+        "height": 281,
+        "topPos": 228,
         "lastLine": true,
-        "lineHeight": 269.0,
+        "lineHeight": 281.0,
         "text": "ご注文ありがとうございます。当店のオリーブオイルは低温圧搾しています。"
       }
     ]
@@ -33898,18 +34018,18 @@
       "alignment": 0
     },
     "extent": [
-      3360,
+      3375,
       219
     ],
     "lineExtent": [
-      3360,
+      3375,
       219
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 3360,
+        "width": 3375,
         "height": 219,
         "topPos": 181,
         "lastLine": true,
@@ -34052,18 +34172,18 @@
       "alignment": 0
     },
     "extent": [
-      4480,
+      4500,
       281
     ],
     "lineExtent": [
-      4480,
+      4500,
       281
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 4480,
+        "width": 4500,
         "height": 281,
         "topPos": 228,
         "lastLine": true,
@@ -34115,31 +34235,31 @@
     },
     "extent": [
       1484,
-      490
+      760
     ],
     "lineExtent": [
       1484,
-      490
+      760
     ],
     "lines": [
       {
         "position": 0,
         "size": 16,
         "width": 1484,
-        "height": 245,
-        "topPos": 192,
+        "height": 380,
+        "topPos": 247,
         "lastLine": false,
-        "lineHeight": 245.0,
+        "lineHeight": 380.0,
         "text": "한국어 텍스트 줄 바꿈 테스트"
       },
       {
         "position": 17,
         "size": 5,
         "width": 540,
-        "height": 245,
-        "topPos": 437,
+        "height": 380,
+        "topPos": 627,
         "lastLine": true,
-        "lineHeight": 245.0,
+        "lineHeight": 380.0,
         "text": "문장입니다"
       }
     ]
@@ -34196,18 +34316,18 @@
       "alignment": 0
     },
     "extent": [
-      2985,
+      3000,
       184
     ],
     "lineExtent": [
-      2985,
+      3000,
       184
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 2985,
+        "width": 3000,
         "height": 184,
         "topPos": 150,
         "lastLine": true,
@@ -34319,22 +34439,22 @@
       "alignment": 1024
     },
     "extent": [
-      3696,
-      336
+      1606,
+      352
     ],
     "lineExtent": [
-      3696,
-      336
+      1606,
+      352
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 3696,
-        "height": 336,
-        "topPos": 280,
+        "width": 1606,
+        "height": 352,
+        "topPos": 285,
         "lastLine": true,
-        "lineHeight": 336.0,
+        "lineHeight": 352.0,
         "text": "한국어 텍스트 줄 바꿈 테스트 문장입니다"
       }
     ]
@@ -34350,18 +34470,18 @@
       "alignment": 0
     },
     "extent": [
-      3360,
+      3375,
       288
     ],
     "lineExtent": [
-      3360,
+      3375,
       288
     ],
     "lines": [
       {
         "position": 0,
         "size": 22,
-        "width": 3360,
+        "width": 3375,
         "height": 288,
         "topPos": 248,
         "lastLine": true,
