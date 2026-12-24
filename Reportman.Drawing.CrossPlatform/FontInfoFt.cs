@@ -19,6 +19,7 @@
 using System;
 using System.IO;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -195,6 +196,12 @@ namespace Reportman.Drawing
         public static object flag = 12345;
         static bool libraryinitialized;
         static SortedList<string,LogFontFt> fontlist = new SortedList<string,LogFontFt>();
+        /// <summary>
+        /// What was picked for a family and style that is not installed, by the requested name. Apart from
+        /// fontlist, which only holds installed fonts: there, the bold substitute of a family was taken as a
+        /// similar font for its normal style, and a whole receipt came out bold (Android has no Courier).
+        /// </summary>
+        static readonly ConcurrentDictionary<string,LogFontFt> substitutes = new ConcurrentDictionary<string,LogFontFt>();
         /// <summary>Fallback already resolved for a set of codepoints and a style, so the sweep over every enumerated font happens once.</summary>
         static SortedList<string,LogFontFt> reservaporcobertura = new SortedList<string,LogFontFt>();
         static SortedList<string, MemoryStream> FontStreams = new SortedList<string, MemoryStream>();
@@ -871,6 +878,11 @@ namespace Reportman.Drawing
                 currentfont = fontlist[fontname];
                 return;
             }
+            if (substitutes.TryGetValue(fontname, out LogFontFt substitute))
+            {
+                currentfont = substitute;
+                return;
+            }
             // Search similar font
             string familyonly = "";
 
@@ -901,7 +913,7 @@ namespace Reportman.Drawing
             if (porAlias != null)
             {
                 currentfont = porAlias;
-                fontlist.Add(fontname, currentfont);
+                substitutes[fontname] = currentfont;
                 return;
             }
             if (isbold && isitalic)
@@ -920,7 +932,7 @@ namespace Reportman.Drawing
                     {
                         currentfont = defaultfont;
                     }
-            fontlist.Add(fontname, currentfont);
+            substitutes[fontname] = currentfont;
         }
         /// <summary>
         /// Walks the codepoints of a text, joining surrogate pairs and leaving out blanks and
