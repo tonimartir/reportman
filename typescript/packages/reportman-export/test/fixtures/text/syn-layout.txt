@@ -1,12 +1,12 @@
                                                               textop
 
     Layout                          centeredright
-                                                            rotat
+                                                            rotated
     1680                  15977          first
     Angelfish
 
      Blue Angelfish    Habitat is around boulders, caves, coral 11.81  0
-     Pomacanthus na      ledges and crevices in shallow waters.
+     Pomacanthus nauarchuledges and crevices in shallow waters.
                                       Swims alone or in groups.
                                                                
                                       Its color changes dramatically from
@@ -21,7 +21,7 @@
     Total length 30.0
     Butterflyfish
 
-     Ornate Butterf                                            N7.48lly1seen in pai7.481
+     Ornate Butterflyfish                                      N7.48lly1seen in pai
                                                                coral areas from ver
                                                moderate depths.  The butterflyfish
                                                feeds mainly on coral polyps and
@@ -34,7 +34,7 @@
     Total length 19.0
     Cod
 
-     Lunartail Rock         Also known as the coronation trout. 31.31.502
+     Lunartail Rockcod      Also known as the coronation trout. 31.50  2
      Variola louti     is found around coral reefs from shallow
                        to very deep waters.  Feeds primarily on
                                                   small fishes.
@@ -71,7 +71,7 @@
                                                               textop
 
     Layout                          centeredright
-                                                            rotat
+                                                            rotated
     1680                  15977          first
 
      Lingcod           Widely found from near the shore to very 59.06  3
@@ -92,7 +92,7 @@
                                      Range is Alaska to Northern Baja
                                                     California. bottom
     Eel
-     California Mor               This fish hides in a shallow-w59.06la4r59.064
+     California Moray             This fish hides in a shallow-w59.06la4r
                        with just its head protruding during the
                           day.  At night it feeds on octopuses,
                           crustaceans, and small fish close by.
@@ -110,7 +110,7 @@
     Total length 150.0
 
     Ray
-     Bat Ray                                                   Also kno5 as the gri5
+     Bat Ray                                                   Also kno5 as the gri
                                                                its flat grinding te
                       its meal of crustaceans or invertebrates.
                                         Inhabits bays, sloughs, and kelp beds
@@ -141,10 +141,10 @@
                                                               textop
 
     Layout                          centeredright
-                                                            rotat
+                                                            rotated
     1680                  15977          first
 
-     Spotted Eagle       Found in reef areas and sandy bottoms.        6
+     Spotted Eagle Ray   Found in reef areas and sandy bottoms.        6
                          The spotted eagle ray has a poisonous
                          spine on its tail and incredibly
                          powerful jaws to crush oysters, clams,
@@ -161,8 +161,8 @@
                                Range is throughout the tropics. bottom
     Total length 256.0
     Scorpionfish
-     Firefish                     Also known as the turkeyfish.  Inhabi7s7
-     Pterois volita                    reef caves and crevices.  The firefish
+     Firefish                     Also known as the turkeyfish.  Inhabi7s
+     Pterois volitans                  reef caves and crevices.  The firefish
                           is usually stationary during the day,
                                    but feeds actively at night.  Favorite
                                          foods are crustaceans.
@@ -211,7 +211,7 @@
                                                               textop
 
     Layout                          centeredright
-                                                            rotat
+                                                            rotated
     1680                  15977          first
     Shark
 
@@ -229,7 +229,7 @@
                                                                
                         Range is from Monterey Bay to Acapulco.
                                            Also found in Chile. bottom
-     Nurse Shark                                               F157.48t10 found und157.4810
+     Nurse Shark                                               F157.48t10 found und
                        ledges.  Carnivorous with well-developed
                       organs for scent and vibration detection.
                                                                
@@ -249,7 +249,7 @@
     Total length 502.0
 
     Snapper
-     Red Emperor                  Called seaperch in Australia.  Inhabi1111
+     Red Emperor                  Called seaperch in Australia.  Inhabi11
      Lutjanus sebae               the areas around lagoon coral reefs and
                                                  sandy bottoms.
                                                                
@@ -281,10 +281,10 @@
                                                               textop
 
     Layout                          centeredright
-                                                            rotat
+                                                            rotated
     1680                  15977          first
 
-     Yellowtail Sna    Prefers to congregate in loose groups in 29.53  12
+     Yellowtail SnapperPrefers to congregate in loose groups in 29.53  12
                                the open water above reef areas.  Has
                                                           well-developed teeth and 
                          at night on small fishes, crustaceans,
@@ -302,7 +302,7 @@
                                         and the Gulf of Mexico. bottom
     Total length 135.0
     Spadefish
-     Atlantic Spade      Found in mid-water areas around reefs, 35.43  13
+     Atlantic Spadefish  Found in mid-water areas around reefs, 35.43  13
                        wrecks and bridges.  The tiny, all-black
                             juveniles drift motionless in the
                                                       shallows, looking like leaves
@@ -316,8 +316,8 @@
     Total length 90.0
 
     Triggerfish
-     Clown Triggerf                                            A19.69no14 as the bi19.6914
-     Ballistoides c                                triggerfish.  Inhabits outer ree
+     Clown Triggerfish                                         A19.69no14 as the bi
+     Ballistoides conspicillum                     triggerfish.  Inhabits outer ree
                                                    and feeds upon crustaceans and m
                           by crushing them with powerful teeth.
                                      They are voracious eaters, and divers
@@ -351,11 +351,11 @@
                                                               textop
 
     Layout                          centeredright
-                                                            rotat
+                                                            rotated
     1680                  15977          first
 
-     Giant Maori Wr      This is the largest of all the wrasse. 90.16  15
-     Cheilinus undu    It is found in dense reef areas, feeding
+     Giant Maori Wrasse  This is the largest of all the wrasse. 90.16  15
+     Cheilinus undulatuIt is found in dense reef areas, feeding
                          on a wide variety of mollusks, fishes,
                                       sea urchins, crustaceans, and other
                                                  invertebrates. In spite of its imm

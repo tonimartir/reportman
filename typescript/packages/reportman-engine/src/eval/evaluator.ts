@@ -140,11 +140,21 @@ export class Evaluator {
     this.fExpression = value;
   }
 
-  /** CheckSyntax. C# parity: Evaluate resets FChecking, so the text is evaluated in full. */
+  /** CheckSyntax: reads the expression without assigning variables nor calling functions. */
   checkSyntax(text: string): void {
+    if (this.fEvaluating) {
+      const nested = new Evaluator({ context: this.context, host: this.host, language: this.language }, false);
+      nested.aliasList = this.aliasList;
+      nested.fIdentifierList = this.fIdentifierList;
+      nested.checkSyntax(text);
+      return;
+    }
+    this.expression = text;
+    this.fParser.expression = this.fExpression;
     this.fChecking = true;
     try {
-      this.evaluateText(text);
+      if (this.fParser.currentToken() !== TokenType.Eof) this.evaluateExpression();
+      this.fResult = Variant.fromBoolean(true);
     } finally {
       this.fChecking = false;
     }
@@ -549,9 +559,8 @@ export class Evaluator {
         if (p.isAssignment()) {
           p.nextToken();
           p.nextToken();
-          this.separator(fvalue);
-          // C# parity: the separator above evaluates the rest of the statement list before the
-          // assignment, so "X := 5; X + 1" assigns X + 1 computed with the old X, not 5.
+          // Only its own value: the separator would read the rest of the list before the assignment
+          this.variables(fvalue);
           if (!this.fChecking) iden.value = fvalue.v;
           let aoperator = '';
           if (p.currentToken() === TokenType.Operator) aoperator = p.tokenString();

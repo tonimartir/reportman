@@ -2,7 +2,7 @@
 
 
     Left                 Right                              Centre
-    Bottom     VCentre    First line     One                rotat
+    Bottom     VCentre    First line     One                rotated
 
 
     The quick brown fox   The quick brown fox                               The qui
@@ -11,8 +11,8 @@
     again: until the                                           wraps; twice.
     line wraps; twice.
 
-    The quick brown                     TAveryveryvroNoAveryveryvNo wrap, 
-    fox jumps over                      ferylongworvererylongwor
+    The quick brown                     TAveryveryvroNo wrap, too long for its box
+    fox jumps over                      ferylongworver
     the lazy dog,          the lazy dog, dthatdoesn
     again and again:    again and again: otfitinthe
     until the line      until the line   box
@@ -30,9 +30,9 @@
     Step 4 1234567890
 
     Style 1       Style 2       Style 4       Style 8       Style 3
-    tfel ot thgiR         AAAABBBBAAAAAAAAAAAABBBB                Cut at the page e
+    tfel ot thgiR         AAAABBBBAAAAAAAAAAAA                    Cut at the page e
     A¤o, ¤and£, caf‚, ’gir, Ouvre, 100 ?, a, l, ??, ??, xï
-    Size 8 and size 12 on one      then 12
+    Size 8 and size 12 on one line then 12
     Known red        RGB red         Red bold
 
 

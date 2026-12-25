@@ -241,6 +241,9 @@ namespace EscPosReceiptTest
                         "MetaObjectBarcode survives the metafile round trip");
                 }
 
+                // --- 10. Lines: texts that do not fit or overlap, long rolls, line spacing, columns, styles ---
+                TextLineChecks.Run(Check);
+
                 Console.WriteLine();
                 Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : failures + " CHECK(S) FAILED");
                 Environment.Exit(failures == 0 ? 0 : 1);

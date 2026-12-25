@@ -3,20 +3,20 @@
     "name": "customers",
     "report": "../../../../samples/customers.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:22"
+    "clock": "2026-12-25T15:41:36"
   },
   {
     "name": "customers-es",
     "report": "../../../../samples/customers.rep",
     "culture": "es-ES",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:23"
+    "clock": "2026-12-25T15:41:36"
   },
   {
     "name": "invoices",
     "report": "../../../../samples/invoices.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:23"
+    "clock": "2026-12-25T15:41:36"
   },
   {
     "name": "invoices-range",
@@ -26,45 +26,45 @@
       "LAST_ORDER": "9"
     },
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:24"
+    "clock": "2026-12-25T15:41:37"
   },
   {
     "name": "labels",
     "report": "../../../../samples/labels.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:24"
+    "clock": "2026-12-25T15:41:37"
   },
   {
     "name": "contacts",
     "report": "../../../../samples/contacts.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:25"
+    "clock": "2026-12-25T15:41:37"
   },
   {
     "name": "contacts-es",
     "report": "../../../../samples/contacts.rep",
     "culture": "es-ES",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:25"
+    "clock": "2026-12-25T15:41:37"
   },
   {
     "name": "year-over-year",
     "report": "../../../../samples/year-over-year.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:25"
+    "clock": "2026-12-25T15:41:38"
   },
   {
     "name": "year-over-year-es",
     "report": "../../../../samples/year-over-year.rep",
     "culture": "es-ES",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:26"
+    "clock": "2026-12-25T15:41:38"
   },
   {
     "name": "syn-layout",
     "report": "../../reportman-engine/test/fixtures/run/syn-layout.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:26"
+    "clock": "2026-12-25T15:41:38"
   },
   {
     "name": "syn-multipage",
@@ -76,7 +76,7 @@
     "name": "syn-pagecount",
     "report": "../../reportman-engine/test/fixtures/run/syn-pagecount.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:27"
+    "clock": "2026-12-25T15:41:38"
   },
   {
     "name": "syn-twopass",
@@ -94,7 +94,7 @@
     "name": "syn-columns",
     "report": "../../reportman-engine/test/fixtures/run/syn-columns.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:28"
+    "clock": "2026-12-25T15:41:39"
   },
   {
     "name": "syn-nodata",
@@ -106,123 +106,123 @@
     "name": "syn-text.PLAIN",
     "report": "fixtures/text/syn-text.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:29"
+    "clock": "2026-12-25T15:41:39"
   },
   {
     "name": "syn-text.PLAINFULL",
     "report": "fixtures/text/syn-text.rep",
     "driver": "PLAINFULL",
-    "clock": "2026-11-23T03:17:29"
+    "clock": "2026-12-25T15:41:39"
   },
   {
     "name": "syn-text.EPSON",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSON",
-    "clock": "2026-11-23T03:17:29"
+    "clock": "2026-12-25T15:41:40"
   },
   {
     "name": "syn-text.EPSON-MASTER",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSON-MASTER",
-    "clock": "2026-11-23T03:17:30"
+    "clock": "2026-12-25T15:41:40"
   },
   {
     "name": "syn-text.EPSON-ESCP",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSON-ESCP",
-    "clock": "2026-11-23T03:17:30"
+    "clock": "2026-12-25T15:41:40"
   },
   {
     "name": "syn-text.EPSON-ESCPQ",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSON-ESCPQ",
-    "clock": "2026-11-23T03:17:30"
+    "clock": "2026-12-25T15:41:40"
   },
   {
     "name": "syn-text.IBMPROPRINTER",
     "report": "fixtures/text/syn-text.rep",
     "driver": "IBMPROPRINTER",
-    "clock": "2026-11-23T03:17:31"
+    "clock": "2026-12-25T15:41:40"
   },
   {
     "name": "syn-text.HP-PCL",
     "report": "fixtures/text/syn-text.rep",
     "driver": "HP-PCL",
-    "clock": "2026-11-23T03:17:31"
+    "clock": "2026-12-25T15:41:41"
   },
   {
     "name": "syn-text.VT100",
     "report": "fixtures/text/syn-text.rep",
     "driver": "VT100",
-    "clock": "2026-11-23T03:17:32"
+    "clock": "2026-12-25T15:41:41"
   },
   {
     "name": "syn-text.EPSONTMU210",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSONTMU210",
-    "clock": "2026-11-23T03:17:32"
+    "clock": "2026-12-25T15:41:41"
   },
   {
     "name": "syn-text.EPSONTMU210CUT",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSONTMU210CUT",
-    "clock": "2026-11-23T03:17:32"
+    "clock": "2026-12-25T15:41:41"
   },
   {
     "name": "syn-text.EPSONTM88II",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSONTM88II",
-    "clock": "2026-11-23T03:17:33"
+    "clock": "2026-12-25T15:41:41"
   },
   {
     "name": "syn-text.EPSONTM88IICUT",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSONTM88IICUT",
-    "clock": "2026-11-23T03:17:33"
+    "clock": "2026-12-25T15:41:42"
   },
   {
     "name": "syn-text.EPSONTM88CP850",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSONTM88CP850",
-    "clock": "2026-11-23T03:17:33"
+    "clock": "2026-12-25T15:41:42"
   },
   {
     "name": "syn-text.EPSONTM88CP858CUT",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSONTM88CP858CUT",
-    "clock": "2026-11-23T03:17:34"
+    "clock": "2026-12-25T15:41:42"
   },
   {
     "name": "syn-text.EPSONTM88UTF8",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSONTM88UTF8",
-    "clock": "2026-11-23T03:17:34"
+    "clock": "2026-12-25T15:41:42"
   },
   {
     "name": "syn-text.PLAIN-utf8",
     "report": "fixtures/text/syn-text.rep",
     "driver": "PLAIN",
     "oem": false,
-    "clock": "2026-11-23T03:17:34"
+    "clock": "2026-12-25T15:41:42"
   },
   {
     "name": "syn-text.EPSON-ESCP-fullplain",
     "report": "fixtures/text/syn-text.rep",
     "driver": "EPSON-ESCP",
     "fullPlain": true,
-    "clock": "2026-11-23T03:17:35"
+    "clock": "2026-12-25T15:41:43"
   },
   {
     "name": "syn-text.nodriver",
     "report": "fixtures/text/syn-text.rep",
     "driver": "",
-    "clock": "2026-11-23T03:17:35"
+    "clock": "2026-12-25T15:41:43"
   },
   {
     "name": "syn-text-receipt.PLAIN",
     "report": "fixtures/text/syn-text-receipt.rep",
     "driver": "PLAIN",
-    "clock": "2026-11-23T03:17:35"
+    "clock": "2026-12-25T15:41:43"
   },
   {
     "name": "syn-text-receipt.EPSON",
@@ -234,25 +234,25 @@
     "name": "syn-text-receipt.HP-PCL",
     "report": "fixtures/text/syn-text-receipt.rep",
     "driver": "HP-PCL",
-    "clock": "2026-11-23T03:17:36"
+    "clock": "2026-12-25T15:41:43"
   },
   {
     "name": "syn-text-receipt.EPSONTMU210",
     "report": "fixtures/text/syn-text-receipt.rep",
     "driver": "EPSONTMU210",
-    "clock": "2026-11-23T03:17:37"
+    "clock": "2026-12-25T15:41:44"
   },
   {
     "name": "syn-text-receipt.EPSONTM88IICUT",
     "report": "fixtures/text/syn-text-receipt.rep",
     "driver": "EPSONTM88IICUT",
-    "clock": "2026-11-23T03:17:37"
+    "clock": "2026-12-25T15:41:44"
   },
   {
     "name": "syn-text-receipt.EPSONTM88UTF8CUT",
     "report": "fixtures/text/syn-text-receipt.rep",
     "driver": "EPSONTM88UTF8CUT",
-    "clock": "2026-11-23T03:17:37"
+    "clock": "2026-12-25T15:41:44"
   },
   {
     "name": "syn-text-qr.PLAIN",
@@ -354,36 +354,36 @@
     "name": "syn-text-lpi.EPSONTM88II",
     "report": "fixtures/text/syn-text-lpi.rep",
     "driver": "EPSONTM88II",
-    "clock": "2026-11-23T03:17:44"
+    "clock": "2026-12-25T15:41:48"
   },
   {
     "name": "customers.EPSON",
     "report": "../../../../samples/customers.rep",
     "driver": "EPSON",
-    "clock": "2026-11-23T03:17:44"
+    "clock": "2026-12-25T15:41:48"
   },
   {
     "name": "customers.EPSON-ESCP",
     "report": "../../../../samples/customers.rep",
     "driver": "EPSON-ESCP",
-    "clock": "2026-11-23T03:17:45"
+    "clock": "2026-12-25T15:41:48"
   },
   {
     "name": "customers.IBMPROPRINTER",
     "report": "../../../../samples/customers.rep",
     "driver": "IBMPROPRINTER",
-    "clock": "2026-11-23T03:17:45"
+    "clock": "2026-12-25T15:41:48"
   },
   {
     "name": "customers.HP-PCL",
     "report": "../../../../samples/customers.rep",
     "driver": "HP-PCL",
-    "clock": "2026-11-23T03:17:46"
+    "clock": "2026-12-25T15:41:48"
   },
   {
     "name": "invoices.EPSON-ESCP",
     "report": "../../../../samples/invoices.rep",
     "driver": "EPSON-ESCP",
-    "clock": "2026-11-23T03:17:46"
+    "clock": "2026-12-25T15:41:49"
   }
 ]

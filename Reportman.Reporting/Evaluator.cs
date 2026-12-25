@@ -79,14 +79,29 @@ namespace Reportman.Reporting
             }
         }
         /// <summary>
-        /// Provide syntax checking utility
+        /// Checks the syntax of an expression without evaluating it: neither the variables are assigned nor
+        /// the functions called, as CheckSyntax in the Delphi engine. (It went through Evaluate, which
+        /// turns the checking off, so checking a:=1 assigned 1.)
         /// </summary>
         public void CheckSyntax(string atext)
         {
+            if (FEvaluating)
+            {
+                Evaluator eval = new Evaluator();
+                eval.AliasList = AliasList;
+                eval.FIdentifierList = FIdentifierList;
+                eval.DelphiMasks = DelphiMasks;
+                eval.CheckSyntax(atext);
+                return;
+            }
+            Expression = atext;
+            FParser.Expression = FExpression;
             FChecking = true;
             try
             {
-                EvaluateText(atext);
+                if (FParser.Token != TokenType.Eof)
+                    EvaluateExpression();
+                FResult = true;
             }
             finally
             {
@@ -885,7 +900,9 @@ namespace Reportman.Reporting
                             // Assign the value to it
                             FParser.NextToken();
                             FParser.NextToken();
-                            separator(ref FValue);
+                            // Only its own value: separator would read the rest of the list first,
+                            // and a:=1;b:=2 would leave 2 in a
+                            variables(ref FValue);
                             if (!FChecking)
                                 (iden as IdenVariable).Value = FValue;
                             string aoperator = "";

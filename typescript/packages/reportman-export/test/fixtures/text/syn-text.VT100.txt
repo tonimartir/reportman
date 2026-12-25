@@ -11,8 +11,8 @@
 (char)5
 
 
-(char)6      The quick brown fox jumps    The quick brown fox jumps  Averyveryverylo   No wrap, too l
-      over the lazy dog, again            over the lazy dog, angwongwordthatdoesn
+(char)6      The quick brown fox jumps    The quick brown fox jumps  Averyveryverylo   No wrap, too long for its box
+      over the lazy dog, again            over the lazy dog, angwordthatdoesn
       and again: until the line    and again: until the line  otfitinthebox
       wraps; twice.                            wraps; twice.
 (char)5
@@ -30,7 +30,7 @@
       Step 4 1234567890
 (char)5
 (char)6      Style 1              Style 2              Style 4             Style 8              Style 3
-      tfel ot thgiR                    AAAAAABBBBAAAAAAAAAABBBB                                     Cut at the page edge, it
+      tfel ot thgiR                    AAAAAABBBBAAAAAAAAAA                                         Cut at the page edge, it
       A¤o, ¤and£, caf‚, ’gir, Ouvre, 100 ?, a, l, ??, ??, xï
       Size 8 and size 12 on one line                 then 12
       Known red                RGB red                  Red bold

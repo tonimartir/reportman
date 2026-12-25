@@ -132,7 +132,6 @@ namespace Reportman.Drawing
 #endif
         }
         private static byte[] emptyByteArray = { };
-        private static byte[] spaceByteArray = { 32 };
         /// <summary>
         /// Returns the escape byte sequence configured for the given raw printer operation, or an empty
         /// array when the operation is not defined for the active driver.
@@ -161,6 +160,15 @@ namespace Reportman.Drawing
 
         }
         /// <summary>
+        /// The colors that a printer with red ink prints in red, as IsRedColor in Delphi (rptypes.pas).
+        /// Comparing with Color.Red is not enough: that also compares the name of the color, and the color of
+        /// a report is a number.
+        /// </summary>
+        private static bool IsRedColor(Color color)
+        {
+            return color.R >= 0xE0 && color.R > color.G * 2 && color.R > color.B * 2;
+        }
+        /// <summary>
         /// Draws a single metafile object onto the current page; only text objects produce output in the
         /// text driver.
         /// </summary>
@@ -185,7 +193,7 @@ namespace Reportman.Drawing
                     rec = new Rectangle(posx, posy, obj.Width, obj.Height);
                     astring = page.GetText(obj);
                     fontstep = FontSizeToStep(obj.FontSize, obj.PrintStep);
-                    red = GraphicUtils.ColorFromInteger(obj.FontColor) == Color.Red;
+                    red = IsRedColor(GraphicUtils.ColorFromInteger(obj.FontColor));
                     TextRect(rec, astring, aalign, obj.CutText,
                     obj.WordWrap, obj.RightToLeft, fontstep, obj.FontStyle, red);
 
@@ -868,8 +876,10 @@ namespace Reportman.Drawing
                 npostext.italic = ((fontstyle & 2) > 0);
                 npostext.strokeout = ((fontstyle & 8) > 0);
                 npostext.red = red;
+                // The underline and the red alone are a style too, when the printer has a code for them
                 npostext.regular = (!npostext.bold) && (!npostext.strokeout) && (!npostext.italic) &&
-                    (!npostext.strokeout);
+                    !(npostext.underline && GetEscape(PrinterRawOperation.Underline).Length > 0) &&
+                    !(npostext.red && GetEscape(PrinterRawOperation.RedFont).Length > 0);
                 npostext.Position = columnnumber;
                 doinsert = true;
             }
@@ -885,7 +895,9 @@ namespace Reportman.Drawing
                 toposition = nline.Value.Length - columnnumber;
             if (toposition < 0)
                 toposition = 0;
-            npostext.nSize = toposition;
+            // Two texts on the same column: the style of the first one covers the longest, as in Delphi
+            if (toposition > npostext.nSize)
+                npostext.nSize = toposition;
             string oldvalue = nline.Value;
             nline.Value = "";
             if (columnnumber > 0)
@@ -997,7 +1009,7 @@ namespace Reportman.Drawing
         {
             escapecodes[PrinterRawOperation.InitPrinter] = init;
             escapecodes[PrinterRawOperation.LineSpace6] = new byte[] { 27, (byte)'2' };
-            escapecodes[PrinterRawOperation.Linespacen_60] = new byte[] { 27, 3 };
+            escapecodes[PrinterRawOperation.Linespacen_60] = new byte[] { 27, (byte)'3' };
             escapecodes[PrinterRawOperation.LineFeed] = new byte[] { 10 };
             escapecodes[PrinterRawOperation.CR] = new byte[] { 13 };
             masterselect = true;
@@ -1224,7 +1236,7 @@ namespace Reportman.Drawing
                     // Init Printer-Line spacing to 1/6 - Draft mode
                     escapecodes[PrinterRawOperation.InitPrinter] = new byte[] { 27, 64 };
                     escapecodes[PrinterRawOperation.LineSpace6] = new byte[] { 27, (byte)'2' };
-                    escapecodes[PrinterRawOperation.Linespacen_60] = new byte[] { 27, 3 };
+                    escapecodes[PrinterRawOperation.Linespacen_60] = new byte[] { 27, (byte)'3' };
                     escapecodes[PrinterRawOperation.LineFeed] = new byte[] { 10 };
                     escapecodes[PrinterRawOperation.CR] = new byte[] { 13 };
                     //escapecodes[PrinterRawOperation.FF]=""+(char)12;
@@ -1657,76 +1669,7 @@ namespace Reportman.Drawing
                     PreviousLine = new PrintLine();
                     PreviousLine.FontStep = Line.FontStep;
                 }
-                int linepos = 0;
-                foreach (PosText npos in Line.texts.Values)
-                {
-                    while (linepos < npos.Position)
-                    {
-                        nline.Write(spaceByteArray, 0, spaceByteArray.Length);
-                        linepos++;
-                    }
-                    if (!npos.regular)
-                    {
-                        if (npos.underline)
-                        {
-                            byte[] nunderline = GetEscape(PrinterRawOperation.Underline);
-                            nline.Write(nunderline, 0, nunderline.Length);
-                        }
-                        if (npos.bold)
-                        {
-                            byte[] newScape = GetEscape(PrinterRawOperation.Bold);
-                            nline.Write(newScape, 0, newScape.Length);
-                        }
-                        if (npos.red)
-                        {
-                            byte[] newScape = GetEscape(PrinterRawOperation.RedFont);
-                            nline.Write(newScape, 0, newScape.Length);
-                        }
-                        if (npos.strokeout)
-                        {
-                            byte[] newScape = GetEscape(PrinterRawOperation.StrikeOut);
-                            nline.Write(newScape, 0, newScape.Length);
-                        }
-                        if (npos.italic)
-                        {
-                            byte[] newScape = GetEscape(PrinterRawOperation.Italic);
-                            nline.Write(newScape, 0, newScape.Length);
-                        }
-                    }
-                    string newstring = Line.Value.Substring(npos.Position, npos.nSize);
-                    if (plain)
-                    {
-                        newstring = newstring.Trim();
-                    }
-                    byte[] nbytes;
-                    Encoding oriencoding = Encoding.UTF8;
-                    if (DriverCodePage > 0)
-                    {
-                        // The driver declared its character set to the printer: the text goes in it.
-                        nbytes = Encoding.GetEncoding(DriverCodePage).GetBytes(newstring);
-                    }
-                    else if (OEMConvert)
-                    {
-                        Encoding nencode = Encoding.GetEncoding(850);
-                        nbytes = Encoding.Convert(oriencoding, nencode, oriencoding.GetBytes(newstring));
-                    }
-                    else
-                    {
-                        nbytes = oriencoding.GetBytes(newstring);
-                    }
-                    nline.Write(nbytes, 0, nbytes.Length);
-                    linepos = linepos + nbytes.Length;
-                    if (!npos.regular && !plain)
-                    {
-                        byte[] newScape = GetEscape(PrinterRawOperation.Normal);
-                        nline.Write(newScape, 0, newScape.Length);
-                        if (npos.red)
-                        {
-                            newScape = GetEscape(PrinterRawOperation.BlackFont);
-                            nline.Write(newScape, 0, newScape.Length);
-                        }
-                    }
-                }
+                WriteTexts(nline, Line, plain);
                 byte[] escapcr = GetEscape(PrinterRawOperation.CR);
                 nline.Write(escapcr, 0, escapcr.Length);
                 byte[] escapeff = GetEscape(PrinterRawOperation.FF);
@@ -1745,6 +1688,95 @@ namespace Reportman.Drawing
 
                 return nline.ToArray();
             }
+        }
+        /// <summary>
+        /// Writes the columns of a line, each one once. Line.Value already says what every column holds;
+        /// the texts say its style: a column belongs to the text that starts last among the ones that cover
+        /// it. The columns are characters, not the bytes they take in the code page of the printer.
+        /// </summary>
+        private void WriteTexts(System.IO.MemoryStream nline, PrintLine Line, bool plain)
+        {
+            string value = Line.Value;
+            IList<PosText> texts = Line.texts.Values;
+            int[] owner = new int[value.Length];
+            for (int i = 0; i < owner.Length; i++)
+                owner[i] = -1;
+            // They come sorted by position: the last one that covers a column stays
+            for (int t = 0; t < texts.Count; t++)
+                for (int i = 0; i < texts[t].nSize; i++)
+                    owner[texts[t].Position + i] = t;
+            int linepos = 0;
+            void Reach(int column)
+            {
+                // Nothing was placed there: the line has spaces
+                for (; linepos < column; linepos++)
+                    nline.WriteByte((byte)' ');
+            }
+            int next = 0;
+            for (int column = 0; ;)
+            {
+                // An empty text reaches its column too, unless another one covers it
+                for (; next < texts.Count && texts[next].Position <= column; next++)
+                    if (texts[next].nSize == 0 && texts[next].Position == column && (column == value.Length || owner[column] < 0))
+                    {
+                        Reach(column);
+                        WriteStyled(nline, texts[next], "", plain);
+                    }
+                if (column >= value.Length)
+                    break;
+                int current = owner[column];
+                if (current < 0)
+                {
+                    column++;
+                    continue;
+                }
+                int end = column + 1;
+                while (end < value.Length && owner[end] == current)
+                    end++;
+                string group = value.Substring(column, end - column);
+                if (plain)
+                    group = column == texts[current].Position ? group.Trim() : group.TrimEnd();
+                Reach(column);
+                WriteStyled(nline, texts[current], group, plain);
+                linepos += group.Length;
+                column = end;
+            }
+        }
+        /// <summary>Writes a text between its style codes and the one that goes back to normal.</summary>
+        private void WriteStyled(System.IO.MemoryStream nline, PosText npos, string text, bool plain)
+        {
+            void Write(byte[] bytes) => nline.Write(bytes, 0, bytes.Length);
+            if (!npos.regular)
+            {
+                if (npos.underline)
+                    Write(GetEscape(PrinterRawOperation.Underline));
+                if (npos.bold)
+                    Write(GetEscape(PrinterRawOperation.Bold));
+                if (npos.red)
+                    Write(GetEscape(PrinterRawOperation.RedFont));
+                if (npos.strokeout)
+                    Write(GetEscape(PrinterRawOperation.StrikeOut));
+                if (npos.italic)
+                    Write(GetEscape(PrinterRawOperation.Italic));
+            }
+            Write(EncodeText(text));
+            if (!npos.regular && !plain)
+            {
+                Write(GetEscape(PrinterRawOperation.Normal));
+                if (npos.red)
+                    Write(GetEscape(PrinterRawOperation.BlackFont));
+            }
+        }
+        /// <summary>The bytes of a text for the printer.</summary>
+        private byte[] EncodeText(string text)
+        {
+            Encoding oriencoding = Encoding.UTF8;
+            // The driver declared its character set to the printer: the text goes in it.
+            if (DriverCodePage > 0)
+                return Encoding.GetEncoding(DriverCodePage).GetBytes(text);
+            if (OEMConvert)
+                return Encoding.Convert(oriencoding, Encoding.GetEncoding(850), oriencoding.GetBytes(text));
+            return oriencoding.GetBytes(text);
         }
         /// <summary>
         /// Appends the current page stream to the accumulated print result.
@@ -1890,7 +1922,9 @@ namespace Reportman.Drawing
             string ntext = aobj.Text.Replace("" + (char)13 + (char)10, "" + (char)10);
 
 
-            CalculateTextExtent(ntext, ref rect, aobj.WordWrap, singleline, fontstep, aobj.CutText);
+            // Every line is measured, also with CutText: the rectangle has no height here, so clipping to it
+            // left only the first line. The available height is applied below.
+            CalculateTextExtent(ntext, ref rect, aobj.WordWrap, singleline, fontstep, false);
 
             extent = new Point(rect.Right, rect.Bottom);
             if (aobj.CutText)
@@ -1964,7 +1998,16 @@ namespace Reportman.Drawing
                                 s = GetEscape(PrinterRawOperation.Linespacen_60);
                                 if (s.Length > 0)
                                 {
-                                    byte nlines3 = (byte)Math.Round(1.0m / ((decimal)FLinesPerInch / (decimal)100) * (decimal)180);
+                                    // ESC 3 n counts in the vertical motion unit of the printer. In the TM-T88 it is
+                                    // 1/360 of an inch: "GS P x y [Default] x = 180, y = 360" and "ESC 3 n: n x vertical
+                                    // motion unit" (Epson, TM-T88III series Specification, Standard Rev. B). Neither
+                                    // the 180 there was here nor the 60 of the Delphi driver: 9 lines per inch are
+                                    // ESC 3 40, and with 60 they would be ESC 3 7, lines one over the other.
+                                    // The TM-U210 keeps the 180 it always had.
+                                    int units = IsTm88Driver(FPrinterDriver) ? 360 : 180;
+                                    decimal spacing = Math.Round(1.0m / ((decimal)FLinesPerInch / (decimal)100) * units);
+                                    // In 1/360 the byte is short below 1.41 lines per inch
+                                    byte nlines3 = IsTm88Driver(FPrinterDriver) ? (byte)Math.Min(spacing, 255) : (byte)spacing;
                                     byte[] newByte = new byte[s.Length + 1];
                                     Array.Copy(s, newByte, s.Length);
                                     newByte[newByte.Length - 1] = nlines3;
@@ -2065,9 +2108,17 @@ namespace Reportman.Drawing
             }
             linefeeds = 0;
         }
+        /// <summary>The lines of the page, for the codes that carry them in a byte.</summary>
+        private byte PageLinesInAByte()
+        {
+            if (Lines.Count > 255)
+                throw new Exception("Se ha excedido el máximo número de líneas 255 en writepagesize");
+            return (byte)Lines.Count;
+        }
         /// <summary>
         /// Emits the escape sequence that sets the page length for the active driver and selects the
-        /// regular font, throwing if the page exceeds 255 lines.
+        /// regular font. The drivers that send the number of lines in a byte raise an error above 255; the
+        /// others do not send it, and a roll can be as long as it needs.
         /// </summary>
         public void WritePageSize()
         {
@@ -2075,11 +2126,6 @@ namespace Reportman.Drawing
 
             byte[] s = emptyByteArray;
             // Set line space
-            if (Lines.Count > 255)
-            {
-                throw new Exception("Se ha excedido el máximo número de líneas 255 en writepagesize");
-            }
-            byte plinecount = (byte)Lines.Count;
             switch (FPrinterDriver)
             {
                 case "EPSON":
@@ -2087,10 +2133,10 @@ namespace Reportman.Drawing
                 case "EPSON-ESCP":
                 case "EPSON-MASTER":
                 case "IBMPROPRINTER":
-                    s = new byte[] { 27, (byte)'C', plinecount };
+                    s = new byte[] { 27, (byte)'C', PageLinesInAByte() };
                     break;
                 case "HP-PCL":
-                    s = new byte[] { 27, 38, 108, plinecount, 80 };
+                    s = new byte[] { 27, 38, 108, PageLinesInAByte(), 80 };
                     break;
             }
             if (s.Length > 0)
@@ -2227,8 +2273,6 @@ namespace Reportman.Drawing
             // Calculate leading and line spacing
             int linespacing = (int)Math.Round((double)Twips.TWIPS_PER_INCH / ((double)FLinesPerInch / 100.0));
             int leading = 0;
-            int maxrightindex = -1;
-
             fontstep = NearestFontStep(fontstep);
 
             StringBuilder currentline = new StringBuilder();
@@ -2269,8 +2313,6 @@ namespace Reportman.Drawing
                         cutindex = lastindexwithoutspace + 1;
                         currentwidth = lastsizewithoutspace;
                     }
-                    if (maxrightindex >= 0)
-                        cutindex = maxrightindex;
                     linfo.LastLine = true;
                     linfo.Position = startposition;
                     linfo.Step = fontstep;
@@ -2293,17 +2335,15 @@ namespace Reportman.Drawing
                     }
                     currentwidth = 0;
                     startposition = i + 1;
-                    maxrightindex = -1;
                 }
                 else
                 {
                     newsize = CalcCharWidth(astring[i], fontstep);
-                    // If the character fits inside the line
+                    // If the character fits inside the line. Without word wrap a line is never cut, as in
+                    // Delphi: it is written whole, over what it has beside (it lost even the last character
+                    // that fitted: "120" in two columns printed "1").
                     if ((currentwidth + newsize <= recwidth) || (!wordbreak))
                     {
-                        if (currentwidth + newsize > recwidth)
-                            if (maxrightindex < 0)
-                                maxrightindex = i - 1;
                         if (astring[i] == ' ')
                         {
                             if (!wasspace)
@@ -2352,8 +2392,6 @@ namespace Reportman.Drawing
                                 cutindex = lastindexwithoutspace + 1;
                                 currentwidth = lastsizewithoutspace;
                             }
-                            if (maxrightindex >= 0)
-                                cutindex = maxrightindex;
                             linfo.LastLine = false;
                             linfo.Position = startposition;
                             linfo.Step = fontstep;
@@ -2377,7 +2415,6 @@ namespace Reportman.Drawing
                             currentwidth = 0;
                             linebreakpos = 0;
                             startposition = i + 1;
-                            maxrightindex = -1;
                             // Skip spaces
                             while (startposition < astring.Length - 1)
                             {
@@ -2389,11 +2426,6 @@ namespace Reportman.Drawing
                                 else
                                     break;
                             }
-                        }
-                        else
-                        {
-                            if (maxrightindex < 0)
-                                maxrightindex = i - 1;
                         }
                     }
                 }
@@ -2409,8 +2441,6 @@ namespace Reportman.Drawing
                     cutindex = lastindexwithoutspace + 1;
                     currentwidth = lastsizewithoutspace;
                 }
-                if (maxrightindex >= 0)
-                    cutindex = maxrightindex;
                 linfo.LastLine = true;
                 linfo.Position = startposition;
                 linfo.Step = fontstep;
@@ -2431,7 +2461,6 @@ namespace Reportman.Drawing
                     linfos.Add(linfo);
                     infocount++;
                 }
-                maxrightindex = -1;
             }
             int totalheight = 0;
             if (infocount > 0)

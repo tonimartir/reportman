@@ -51,11 +51,30 @@ describe('variables', () => {
     expect(evaluate(ev, 'total := 5').toString(ev.context)).toBe('5');
     expect(evaluate(ev, 'M.TOTAL + 1').toString(ev.context)).toBe('6');
     expect(evaluate(ev, 'm.total :=2').toString(ev.context)).toBe('2');
-    // C# parity: the value assigned is the one of the rest of the statement list (the separator
-    // after := evaluates "TOTAL + 1" before the assignment), so TOTAL becomes 2 + 1.
-    expect(evaluate(ev, 'TOTAL := 5; TOTAL + 1').toString(ev.context)).toBe('3');
-    expect(evaluate(ev, 'TOTAL').toString(ev.context)).toBe('3');
-    expect(evaluate(ev, '1; TOTAL := TOTAL*10').toString(ev.context)).toBe('30');
+    // The value assigned is its own one, not the one of the rest of the statement list
+    expect(evaluate(ev, 'TOTAL := 5; TOTAL + 1').toString(ev.context)).toBe('6');
+    expect(evaluate(ev, 'TOTAL').toString(ev.context)).toBe('5');
+    expect(evaluate(ev, '1; TOTAL := TOTAL*10').toString(ev.context)).toBe('50');
+  });
+
+  // The cases of tests/EvalSumTest of the C# engine: [expression, its value, a, b], a 10 and b 20 before
+  it.each([
+    ['a:=1;b:=2', '2', '1', '2'],
+    ['a:=1;b:=2;a+b', '3', '1', '2'],
+    ['a:=b:=3', '3', '3', '3'],
+    ['a:=(1;2)', '2', '2', '20'],
+    ['a:=1;', '1', '1', '20'],
+    ['a:=5;a+1', '6', '5', '20'],
+    ['a:=a+1;a:=a*2;b:=a', '22', '22', '22'],
+    ['(a:=1;b:=2);b:=b+a', '3', '1', '3'],
+    ['1;a:=2', '2', '2', '20'],
+  ])('assigns to each variable its own value: %s', (text, result, a, b) => {
+    const ev = make();
+    ev.newVariable('a', Variant.fromInteger(10));
+    ev.newVariable('b', Variant.fromInteger(20));
+    expect(evaluate(ev, text).toString(ev.context)).toBe(result);
+    expect(evaluate(ev, 'a').toString(ev.context)).toBe(a);
+    expect(evaluate(ev, 'b').toString(ev.context)).toBe(b);
   });
 
   it('keeps the value of the assignment as the result', () => {
@@ -229,11 +248,16 @@ describe('evaluation', () => {
     expect(evaluate(make(), '').toString(make().context)).toBe('True');
   });
 
-  it('checks the syntax by evaluating (C# parity: Evaluate resets FChecking)', () => {
+  it('checks the syntax without evaluating', () => {
     const ev = make();
     expect(() => ev.checkSyntax('1+2')).not.toThrow();
     expect(() => ev.checkSyntax('FOO')).toThrow('Unknown identifier: FOO');
-    expect(() => ev.checkSyntax("LEFT(5,1)")).toThrow('Object reference not set to an instance of an object.');
+    expect(() => ev.checkSyntax('(1+2')).toThrow();
+    // Neither the functions are called nor the variables assigned
+    expect(() => ev.checkSyntax('LEFT(5,1)')).not.toThrow();
+    ev.newVariable('a', Variant.fromInteger(10));
+    ev.checkSyntax('a:=1;a:=a+1');
+    expect(evaluate(ev, 'a').toString(ev.context)).toBe('10');
   });
 
   it('shares the variables with EVALTEXT and CHECKEXPRESSION', () => {

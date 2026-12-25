@@ -1,14 +1,14 @@
 @&l6D&lFP&d@(s0B(s0S&k0S
 
 
-(sH          (s3BMARE NOSTRUM FINE FOODS&d@(s0B(s0S                                                                         Printed on      23/11/2026
+(sH          (s3BMARE NOSTRUM FINE FOODS&d@(s0B(s0S                                                                         Printed on      25/12/2026
 (sH   (s3BCustomers by country&d@(s0B(s0S
 &k0S
 &k4S      (s1SEvery customer, grouped by country, with the contact person and the phone number&d@(s0B(s0S
 &k0S
 (sH  (s3BArgentina&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k0S
 &k4S      C0060    Corner Restaurant                Paolo Fernandez         Rosario          +54 934 520 983    21/09/2016
       C0062    Little Italy Wine Bar            Sofia Moreau            Cordoba          +54 675 984 917    15/12/2017
@@ -20,7 +20,7 @@
 
 (sH  (s3BBelgium&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k4S      C0039    Le Petit Restaurant              Pieter Castro           Antwerp          +32 850 498 441    20/02/2022
       C0042    Little Italy Restaurant          Ines de Vries           Brussels         +32 627 783 821    20/03/2023
 &k0S
@@ -31,7 +31,7 @@
 &k0S
 (sH  (s3BFrance&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k4S      C0009    Casa Verde Gourmet Shop          Pieter Silva            Toulouse         +33 521 499 927    31/08/2017
 &k0S
 &k4S      C0010    Cedar Grocers                    Elena Garcia            Marseille        +33 152 953 455    01/04/2023
@@ -46,7 +46,7 @@
 &k0S
 (sH  (s3BGermany&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k0S
 &k4S      C0018    Atlas Grocers                    Lukas Garcia            Hamburg          +49 761 438 517    10/02/2022
       C0015    Aurora Bistro                    Pieter Janssens         Cologne          +49 645 524 988    18/11/2016
@@ -71,14 +71,14 @@
 
 
 
-(sH          (s3BMARE NOSTRUM FINE FOODS&d@(s0B(s0S                                                                         Printed on      23/11/2026
+(sH          (s3BMARE NOSTRUM FINE FOODS&d@(s0B(s0S                                                                         Printed on      25/12/2026
 (sH   (s3BCustomers by country&d@(s0B(s0S
 &k0S
 &k4S      (s1SEvery customer, grouped by country, with the contact person and the phone number&d@(s0B(s0S
 &k0S
 (sH  (s3BItaly&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k0S
 &k4S      C0026    Atlas Restaurant                 James Peeters           Rome             +39 159 853 832    23/11/2020
       C0023    Bella Vista Kitchen              James Wilson            Rome             +39 340 123 417    18/05/2017
@@ -94,7 +94,7 @@
 
 (sH  (s3BMexico&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k4S      C0059    Golden Fork Cafe                 Miguel Silva            Mexico City      +52 359 956 873    24/03/2021
       C0056    Green Valley Wine Bar            Oliver de Vries         Monterrey        +52 527 828 634    21/08/2023
 &k0S
@@ -105,7 +105,7 @@
 &k0S
 (sH  (s3BNetherlands&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k4S      C0037    Bella Vista Food Hall            Marie Janssens          Utrecht          +31 659 848 371    19/07/2017
 &k0S
 &k4S      C0035    El Rincon Trattoria              David Conti             Amsterdam        +31 907 789 694    02/07/2019
@@ -117,7 +117,7 @@
 &k0S
 
 (sH  (s3BPortugal&d@(s0B(s0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k0S
 &k4S      C0031    Aurora Foods                     Ines Weber              Braga            +351 654 590 527   16/12/2018
       C0030    Lighthouse Gourmet Shop          Lukas Silva             Coimbra          +351 777 834 654   01/09/2023
@@ -141,14 +141,14 @@
 
 
 
-(sH          (s3BMARE NOSTRUM FINE FOODS&d@(s0B(s0S                                                                         Printed on      23/11/2026
+(sH          (s3BMARE NOSTRUM FINE FOODS&d@(s0B(s0S                                                                         Printed on      25/12/2026
 (sH   (s3BCustomers by country&d@(s0B(s0S
 &k0S
 &k4S      (s1SEvery customer, grouped by country, with the contact person and the phone number&d@(s0B(s0S
 &k0S
 (sH  (s3BSpain&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k0S
 &k4S      C0006    Casa Verde Delicatessen          Anna Ruiz               Bilbao           +34 353 223 735    01/07/2016
       C0007    Corner Cafe                      Carmen Costa            Zaragoza         +34 697 688 887    08/07/2021
@@ -164,7 +164,7 @@
 
 (sH  (s3BSwitzerland&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k4S      C0049    Bella Vista Foods                Mateo Bianchi           Geneva           +41 369 248 658    11/01/2023
       C0050    Green Valley Trattoria           Ines Bianchi            Zurich           +41 569 748 510    24/06/2020
 &k0S
@@ -175,7 +175,7 @@
 &k0S
 (sH  (s3BUnited Kingdom&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k4S      C0043    Casa Verde Trattoria             Valentina Brown         Edinburgh        +44 724 354 229    11/03/2017
 &k0S
 &k4S      C0046    Cedar Wine Bar                   Valentina Johnson       Edinburgh        +44 432 542 618    19/04/2022
@@ -186,7 +186,7 @@
 &k0S
 (sH  (s3BUnited States&d@(s0B(s0S
 &k0S
-(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer si&d@(s0B(s0S
+(sH       (s3BCode&d@(s0B(s0S       (s3BCompany&d@(s0B(s0S                             (s3BContact&d@(s0B(s0S                     (s3BCity&d@(s0B(s0S                (s3BPhone&d@(s0B(s0S              (s3BCustomer since&d@(s0B(s0S
 &k0S
 &k4S      C0053    Le Petit Fine Foods              James Silva             Boston           +1 726 524 952     03/05/2021
       C0054    Little Italy Delicatessen        Marie Weber             Chicago          +1 972 375 434     13/03/2016

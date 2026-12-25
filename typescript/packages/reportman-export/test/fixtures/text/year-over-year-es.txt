@@ -1,7 +1,7 @@
 
 
 
-      MARE NOSTRUM FINE FOODS                             Printed o223/11/2
+      MARE NOSTRUM FINE FOODS                             Printed o25/12/2026
       Year over year
 
     Parallel unions of a dataset for each year, side by sideYears 2024 and 2025
@@ -63,7 +63,7 @@
 
 
 
-    Report Manager sample report ú data: samples.db                      Page 1
+    Report Manager sample report ú data: samples.db (SQLite)             Page 1
 
 
 
@@ -71,7 +71,7 @@
 
 
 
-      MARE NOSTRUM FINE FOODS                             Printed o223/11/2
+      MARE NOSTRUM FINE FOODS                             Printed o25/12/2026
       Year over year
 
     Parallel unions of a dataset for each year, side by sideYears 2024 and 2025
@@ -80,18 +80,18 @@
     The ten best sold products
 
 
-      # Product 2024         Sales (E     Product 2025              Sales (EU
-      1 Hojiblanca Olive Oil   12.339,20  Hojiblanca Olive Oil Tin     8.691,20
+      # Product 2024         Sales (EUR)  Product 2025              Sales (EUR)
+      1 Hojiblanca Olive Oil Ti12.339,20  Hojiblanca Olive Oil Tin     8.691,20
 
-      2 Parmigiano Reggiano 2   8.808,60  Manchego Cured Cheese        6.697,02
-      3 Manchego Cured Cheese   6.416,70  Parmigiano Reggiano 24 M     5.697,50
-      4 Iberian Acorn-fed Ham   5.648,80  Single Origin Coffee Bea     5.375,16
+      2 Parmigiano Reggiano 24 M8.808,60  Manchego Cured Cheese        6.697,02
+      3 Manchego Cured Cheese   6.416,70  Parmigiano Reggiano 24 Months5.697,50
+      4 Iberian Acorn-fed Ham, s5.648,80  Single Origin Coffee Beans   5.375,16
 
-      5 Single Origin Coffee    5.144,58  Idiazabal Smoked Cheese      5.368,04
+      5 Single Origin Coffee Bea5.144,58  Idiazabal Smoked Cheese      5.368,04
       6 Chianti Classico        4.632,56  Tetilla Cheese               4.580,16
-      7 Bonito del Norte in O   3.862,60  Chianti Classico             4.291,28
+      7 Bonito del Norte in Oliv3.862,60  Chianti Classico             4.291,28
 
-      8 Idiazabal Smoked Chee   3.596,56  Picual Extra Virgin Oliv     4.109,30
+      8 Idiazabal Smoked Cheese 3.596,56  Picual Extra Virgin Olive Oil4.109,30
       9 Tetilla Cheese          3.407,04  Pecorino Romano              3.965,44
      10 Albarino Rias Baixas    3.339,84  Cava Brut Nature             3.905,64
 

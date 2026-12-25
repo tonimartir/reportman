@@ -2,40 +2,40 @@
 
     Global header                                                 1
 
-     Gourmet Foods           Lighthouse Gourmet Sh   Golden Fork Cafe
+     Gourmet Foods           Lighthouse Gourmet Shop Golden Fork Cafe
      Spain                   Portugal                Mexico
      Golden Fork Bistro      Aurora Foods            Corner Restaurant
      Spain                   Portugal                Argentina
      Lighthouse Kitchen      Sunny Coast Cafe        Red Door Cafe
      Spain                   Portugal                Argentina
-     Silver Spoon Fine Foo   Little Italy Cafe       Little Italy Wine Bar
+     Silver Spoon Fine Foods Little Italy Cafe       Little Italy Wine Bar
      Spain                   Portugal                Argentina
      Royal Oak Foods         Olive Tree Kitchen      Riverside Cafe
      Spain                   Netherlands             Argentina
-     Casa Verde Delicatess   El Rincon Trattoria     Arbequina Extra 
+     Casa Verde Delicatessen El Rincon Trattoria     Arbequina Extra Virgin Olive O
      Spain                   Netherlands             $9.80
      Corner Cafe             La Despensa Cafe
-     Spain                   Netherlands             Picual Extra Vir
+     Spain                   Netherlands             Picual Extra Virgin Olive Oil
      Red Door Bistro         Bella Vista Food Hall   $14.50
      France                  Netherlands
-                                                     Hojiblanca Olive
-     France                  Netherlands             $32.00
+                                                     Hojiblanca Olive Oil Tin
+     Franceerde Gourmet Shop Netherlandsrket         $32.00
 
-     France                  Belgium                 Sherry Vinegar R
+     FranceGrocers           Belgiumt Restaurant     Sherry Vinegar Reserva
                                                      $6.40
-     Harvest Moon Food Hall  Saint Martin Delicate
-     France                  Belgium                 Balsamic Vinegar
+     Harvest Moon Food Hall  Saint Martin Delicatessen
+     France                  Belgium                 Balsamic Vinegar of Modena
      Market Square Wine Bar  Riverside Grocers       $7.90
      France                  Belgium
-     Seaside Grocers         Little Italy Restaura   $8.20
+     Seaside Grocers         Little Italy Restaurant $8.20 Infused Olive Oil
      France                  Belgium
      Silver Spoon Kitchen    Casa Verde Trattoria
-     France                  United Kingdom          $21.90
+     France                  United Kingdom          $21.90go Cured Cheese
      Aurora Bistro           Market Square Market
-     Germany                 United Kingdom          Idiazabal Smoked
+     Germany                 United Kingdom          Idiazabal Smoked Cheese
      Saint Martin Bistro     Old Mill Restaurant     $13.40
      Germany                 United Kingdom
-     La Despensa Trattoria   Cedar Wine Bar          Parmigiano Reggi
+     La Despensa Trattoria   Cedar Wine Bar          Parmigiano Reggiano 24 Months
      Germany                 United Kingdom          $26.50
      Atlas Grocers           Harvest Moon Emporium
      Germany                 Switzerland             Goat Cheese Log
@@ -44,25 +44,25 @@
      Village Foods           Bella Vista Foods       Pecorino Romano
      Germany                 Switzerland             $12.80
 
-     Germany                 Switzerland             Tetilla Cheese
+     Germanyoods             Switzerlandy Trattoria  Tetilla Cheese
                                                      $15.60
-     Italy                   United States
-                                                     Iberian Acorn-fe
+     Italy Tree Trattoria    United Statesoria
+                                                     Iberian Acorn-fed Ham, sliced
      Bella Vista Kitchen     Olive Tree Grocers      $11.50
      Italy                   United States
      Gourmet Restaurant      Le Petit Fine Foods     Chorizo from Leon
      Italy                   United States           $4.70
-     Harvest Moon Gourmet    Little Italy Delicate
-     Italy                   United States           Salchichon Iberi
+     Harvest Moon Gourmet ShoLittle Italy Delicatessen
+     Italy                   United States           Salchichon Iberico
      Atlas Restaurant        Olive Tree Foods        $5.30
      Italy                   United States
-     Saint Martin Fine Foo   Green Valley Wine Bar   Prosciutto di Pa
+     Saint Martin Fine Foods Green Valley Wine Bar   Prosciutto di Parma, sliced
      Italy                   Mexico                  $6.90
      North Star Restaurant   Le Petit Bistro
      Italy                   Mexico                  Lomo Embuchado
      Royal Oak Cafe          Harvest Moon Wine Bar   $9.60
      Portugal                Mexico
-                                                     $8.90
+                                                     $8.90o del Norte in Olive Oil
                                                      Global footer
 
 
@@ -73,62 +73,62 @@
     Global header                                                 2
 
 
-    Galician Mussels
+    Galician Mussels in Escabeche
     $4.20
 
-    Cantabrian Ancho
+    Cantabrian Anchovies
     $6.80
 
     Piquillo Peppers
     $3.60
 
-    $4.10
+    $4.10Cherry Jam
 
 
-    $3.90
+    $3.90e Paste
 
-    White Asparagus 
+    White Asparagus from Navarra
     $5.70
 
     Bomba Paella Rice
     $4.80
 
-    Spaghetti di Gra
+    Spaghetti di Gragnano
     $2.90
 
-    Orecchiette Pugl
+    Orecchiette Pugliesi
     $3.10
 
     Pardina Lentils
     $3.40
 
-    Fuentesauco Chic
+    Fuentesauco Chickpeas
     $3.70
 
-    Carnaroli Risott
+    Carnaroli Risotto Rice
     $4.30
 
-    Single Origin Co
+    Single Origin Coffee Beans
     $18.90
 
-    Espresso Blend, 
+    Espresso Blend, ground
     $5.40
 
     Green Tea Sencha
     $7.20
 
-    $6.10
+    $6.10os Orange
 
 
-    $3.30
+    $3.30mile from Aragon
 
-    Jijona Soft Noug
+    Jijona Soft Nougat
     $7.50
 
-    Alicante Hard No
+    Alicante Hard Nougat
     $7.50
 
-    Dark Chocolate 7
+    Dark Chocolate 70%
     $3.20
 
     Almond Biscuits
@@ -143,7 +143,7 @@
     Global header                                                 3
 
 
-    Cantuccini with 
+    Cantuccini with Almonds
     $4.90
 
 

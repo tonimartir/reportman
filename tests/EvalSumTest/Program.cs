@@ -142,6 +142,40 @@ namespace EvalSumTest
             CheckRaises("TRUE+'a'", () => eval.EvaluateText("TRUE+'a'"));
         }
 
+        // := takes only its own value and not the rest of the list (25-12-2026), as
+        // TRpCustomEvaluator.variables in Delphi: a:=1;b:=2 left 2 in a.
+        static void TestAssignments()
+        {
+            (string text, double result, double a, double b)[] cases =
+            {
+                ("a:=1;b:=2", 2, 1, 2),
+                ("a:=1;b:=2;a+b", 3, 1, 2),
+                ("a:=b:=3", 3, 3, 3),
+                ("a:=(1;2)", 2, 2, 20),
+                ("a:=1;", 1, 1, 20),
+                ("a:=5;a+1", 6, 5, 20),
+                ("a:=a+1;a:=a*2;b:=a", 22, 22, 22),
+                ("(a:=1;b:=2);b:=b+a", 3, 1, 3),
+                ("1;a:=2", 2, 2, 20),
+            };
+            foreach (var c in cases)
+            {
+                var eval = new Evaluator();
+                eval.NewVariable("a", 10);
+                eval.NewVariable("b", 20);
+                CheckNumber(c.text, eval.EvaluateText(c.text), c.result);
+                CheckNumber("  a after " + c.text, eval.EvaluateText("a"), c.a);
+                CheckNumber("  b after " + c.text, eval.EvaluateText("b"), c.b);
+            }
+            // The syntax check does not touch the variables
+            var check = new Evaluator();
+            check.NewVariable("a", 10);
+            check.NewVariable("b", 20);
+            check.CheckSyntax("a:=1;b:=2;a:=b:=3");
+            CheckNumber("a after the syntax check", check.EvaluateText("a"), 10);
+            CheckNumber("b after the syntax check", check.EvaluateText("b"), 20);
+        }
+
         static int Main()
         {
             Console.OutputEncoding = Encoding.UTF8;
@@ -152,6 +186,7 @@ namespace EvalSumTest
                 TestSum();
                 TestDelphiParity();
                 TestExpressions();
+                TestAssignments();
             }
             catch (Exception e)
             {

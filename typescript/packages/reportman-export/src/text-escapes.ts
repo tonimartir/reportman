@@ -29,7 +29,7 @@ function fillTm88(e: DriverEscapes, cut: boolean, init: Uint8Array, codepage: nu
   const c = e.codes;
   c.set(Op.InitPrinter, init);
   c.set(Op.LineSpace6, b(27, '2'));
-  c.set(Op.Linespacen_60, b(27, 3));
+  c.set(Op.Linespacen_60, b(27, '3'));
   c.set(Op.LineFeed, b(10));
   c.set(Op.CR, b(13));
   e.masterselect = true;
@@ -115,8 +115,8 @@ export function fillEscapes(driver: string): DriverEscapes {
       c.set(Op.EndPrint, b(27, 64));
       break;
     case 'EPSON-ESCP':
-      // Init printer - line spacing to 1/6 - draft mode - bidirectional print
-      c.set(Op.InitPrinter, b(27, 64, 27, 'x', '1', 27, 'U', 0));
+      // Init printer - line spacing to 1/6 - draft mode (ESC x 0) - bidirectional print
+      c.set(Op.InitPrinter, b(27, 64, 27, 'x', 0, 27, 'U', 0));
       c.set(Op.LineSpace6, b(27, '2'));
       c.set(Op.LineSpace7_72, b(27, '1'));
       c.set(Op.LineSpace8, b(27, '0'));
@@ -202,7 +202,6 @@ export function fillEscapes(driver: string): DriverEscapes {
     case 'EPSONTM88II':
       c.set(Op.InitPrinter, b(27, 64));
       c.set(Op.LineSpace6, b(27, '2'));
-      // C# parity: '3' here, the byte 3 in the CUT variant
       c.set(Op.Linespacen_60, b(27, '3'));
       c.set(Op.LineFeed, b(10));
       c.set(Op.CR, b(13));
@@ -215,7 +214,7 @@ export function fillEscapes(driver: string): DriverEscapes {
     case 'EPSONTM88IICUT':
       c.set(Op.InitPrinter, b(27, 64));
       c.set(Op.LineSpace6, b(27, '2'));
-      c.set(Op.Linespacen_60, b(27, 3));
+      c.set(Op.Linespacen_60, b(27, '3'));
       c.set(Op.LineFeed, b(10));
       c.set(Op.CR, b(13));
       e.masterselect = true;
