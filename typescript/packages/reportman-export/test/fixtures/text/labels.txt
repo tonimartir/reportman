@@ -17,7 +17,7 @@
 
 
 
-  Riverside Grocers           Saint Martin Delicatessen  Casa Verde Gourmet Shop
+  Riverside Grocers           Saint Martin Delicatess    Casa Verde Gourmet Shop
 
   Attn. Ana Keller            Attn. Leon Smith           Attn. Pieter Silva
   109 Station Road            42 Oak Avenue              151 Park Avenue
@@ -70,7 +70,7 @@
 
 
 
-  Gourmet Restaurant          Harvest Moon Gourmet Shop  North Star Restaurant
+  Gourmet Restaurant          Harvest Moon Gourmet Sh    North Star Restaurant
 
   Attn. Alba Pereira          Attn. Sofia Brown          Attn. Pierre Bianchi
   81 Castle Hill              153 Mill Lane              42 High Street
@@ -166,7 +166,7 @@
 
 
 
-  Old Mill Restaurant         Le Petit Fine Foods        Little Italy Delicatessen
+  Old Mill Restaurant         Le Petit Fine Foods        Little Italy Delicatess
   Attn. Noah Fischer          Attn. James Silva          Attn. Marie Weber
   92 Garden Row               86 High Street             163 Harbour Road
   60760 London                85458 Boston               87596 Chicago

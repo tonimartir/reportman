@@ -2,7 +2,7 @@
 
 
     Left                 Right                              Centre
-    Bottom     VCentre    First line     One                rotated
+    Bottom     VCentre    First line     One                rotate
 
 
     The quick brown fox   The quick brown fox                               The qui
@@ -11,7 +11,7 @@
     again: until the                                           wraps; twice.
     line wraps; twice.
 
-    The quick brown                     TAveryveryvroNo wrap, too long for its box
+    The quick brown                     TAveryveryvroNo wrap, t
     fox jumps over                      ferylongworver
     the lazy dog,          the lazy dog, dthatdoesn
     again and again:    again and again: otfitinthe
@@ -32,7 +32,7 @@
     Style 1       Style 2       Style 4       Style 8       Style 3
     tfel ot thgiR         AAAABBBBAAAAAAAAAAAA                    Cut at the page e
     Año, ñandú, café, Ægir, Œuvre, 100 €, ā, ł, 中文, 😀, x́
-    Size 8 and size 12 on one line then 12
+    Size 8 and size 12 on one l    then 12
     Known red        RGB red         Red bold
 
 

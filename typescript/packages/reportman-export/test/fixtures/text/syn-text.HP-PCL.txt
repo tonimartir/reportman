@@ -11,7 +11,7 @@
 &k0S
 
 
-&k4S      The quick brown fox jumps    The quick brown fox jumps  Averyveryverylo   No wrap, too long for its box
+&k4S      The quick brown fox jumps    The quick brown fox jumps  Averyveryverylo   No wrap, too lo
       over the lazy dog, again            over the lazy dog, angwordthatdoesn
       and again: until the line    and again: until the line  otfitinthebox
       wraps; twice.                            wraps; twice.

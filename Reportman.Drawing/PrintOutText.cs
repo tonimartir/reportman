@@ -101,6 +101,7 @@ namespace Reportman.Drawing
         byte master12;
         byte mastercond;
         byte masterwide;
+        const byte masterbold = 8, masteritalic = 64, masterunderline = 128;
         int linefeeds;
         System.IO.MemoryStream FResultStream;
         /// <summary>
@@ -878,7 +879,7 @@ namespace Reportman.Drawing
                 npostext.red = red;
                 // The underline and the red alone are a style too, when the printer has a code for them
                 npostext.regular = (!npostext.bold) && (!npostext.strokeout) && (!npostext.italic) &&
-                    !(npostext.underline && GetEscape(PrinterRawOperation.Underline).Length > 0) &&
+                    !(npostext.underline && (masterselect || GetEscape(PrinterRawOperation.Underline).Length > 0)) &&
                     !(npostext.red && GetEscape(PrinterRawOperation.RedFont).Length > 0);
                 npostext.Position = columnnumber;
                 doinsert = true;
@@ -1720,7 +1721,7 @@ namespace Reportman.Drawing
                     if (texts[next].nSize == 0 && texts[next].Position == column && (column == value.Length || owner[column] < 0))
                     {
                         Reach(column);
-                        WriteStyled(nline, texts[next], "", plain);
+                        WriteStyled(nline, Line.FontStep, texts[next], "", plain);
                     }
                 if (column >= value.Length)
                     break;
@@ -1737,15 +1738,32 @@ namespace Reportman.Drawing
                 if (plain)
                     group = column == texts[current].Position ? group.Trim() : group.TrimEnd();
                 Reach(column);
-                WriteStyled(nline, texts[current], group, plain);
+                WriteStyled(nline, Line.FontStep, texts[current], group, plain);
                 linepos += group.Length;
                 column = end;
             }
         }
         /// <summary>Writes a text between its style codes and the one that goes back to normal.</summary>
-        private void WriteStyled(System.IO.MemoryStream nline, PosText npos, string text, bool plain)
+        private void WriteStyled(System.IO.MemoryStream nline, PrintStepType step, PosText npos, string text, bool plain)
         {
             void Write(byte[] bytes) => nline.Write(bytes, 0, bytes.Length);
+            // The printers of ESC ! n carry the style in n, with the step
+            byte master = 0;
+            if (masterselect && !plain)
+            {
+                if (npos.bold)
+                    master |= masterbold;
+                if (npos.italic && !limitedmaster)
+                    master |= masteritalic;
+                if (npos.underline)
+                    master |= masterunderline;
+            }
+            if (master != 0)
+            {
+                byte[] code = (byte[])GetFontStepEscape(step).Clone();
+                code[code.Length - 1] |= master;
+                Write(code);
+            }
             if (!npos.regular)
             {
                 if (npos.underline)
@@ -1760,6 +1778,8 @@ namespace Reportman.Drawing
                     Write(GetEscape(PrinterRawOperation.Italic));
             }
             Write(EncodeText(text));
+            if (master != 0)
+                Write(GetFontStepEscape(step));
             if (!npos.regular && !plain)
             {
                 Write(GetEscape(PrinterRawOperation.Normal));
@@ -1955,6 +1975,20 @@ namespace Reportman.Drawing
             }
         }
         /// <summary>
+        /// A line spacing code with its value: the inches of a line, in units of 1/units of an inch.
+        /// </summary>
+        private byte[] LineSpacingCode(PrinterRawOperation operation, int units)
+        {
+            byte[] code = GetEscape(operation);
+            if (code.Length == 0)
+                return code;
+            decimal spacing = Math.Round(1.0m / ((decimal)FLinesPerInch / (decimal)100) * units);
+            byte[] result = new byte[code.Length + 1];
+            Array.Copy(code, result, code.Length);
+            result[code.Length] = (byte)Math.Min(spacing, 255);
+            return result;
+        }
+        /// <summary>
         /// Emits the line-spacing escape sequence that matches the current lines-per-inch setting,
         /// computing the fractional spacing value when the driver requires it.
         /// </summary>
@@ -1969,56 +2003,23 @@ namespace Reportman.Drawing
                 case 800:
                     s = GetEscape(PrinterRawOperation.LineSpace8);
                     break;
-                default:
+                case 972:
                     s = GetEscape(PrinterRawOperation.LineSpace7_72);
-                    if ((FLinesPerInch != 972) || (s.Length == 0))
-                    {
-                        s = GetEscape(PrinterRawOperation.LineSpacen_216);
-                        if (s.Length > 0)
-                        {
-                            byte nlines = (byte)Math.Round(1.0m / ((decimal)FLinesPerInch / (decimal)100) * (decimal)216);
-                            byte[] newByte = new byte[s.Length + 1];
-                            Array.Copy(s, newByte, s.Length);
-                            newByte[newByte.Length - 1] = (byte)nlines;
-                            s = newByte;
-                        }
-                        else
-                        {
-                            s = GetEscape(PrinterRawOperation.LineSpacen_180);
-                            if (s.Length > 0)
-                            {
-                                byte nlines2 = (byte)Math.Round(1.0m / ((decimal)FLinesPerInch / (decimal)100) * (decimal)180);
-                                byte[] newByte = new byte[s.Length + 1];
-                                Array.Copy(s, newByte, s.Length);
-                                newByte[newByte.Length - 1] = nlines2;
-                                s = newByte;
-                            }
-                            else
-                            {
-                                s = GetEscape(PrinterRawOperation.Linespacen_60);
-                                if (s.Length > 0)
-                                {
-                                    // ESC 3 n counts in the vertical motion unit of the printer. In the TM-T88 it is
-                                    // 1/360 of an inch: "GS P x y [Default] x = 180, y = 360" and "ESC 3 n: n x vertical
-                                    // motion unit" (Epson, TM-T88III series Specification, Standard Rev. B). Neither
-                                    // the 180 there was here nor the 60 of the Delphi driver: 9 lines per inch are
-                                    // ESC 3 40, and with 60 they would be ESC 3 7, lines one over the other.
-                                    // The TM-U210 keeps the 180 it always had.
-                                    int units = IsTm88Driver(FPrinterDriver) ? 360 : 180;
-                                    decimal spacing = Math.Round(1.0m / ((decimal)FLinesPerInch / (decimal)100) * units);
-                                    // In 1/360 the byte is short below 1.41 lines per inch
-                                    byte nlines3 = IsTm88Driver(FPrinterDriver) ? (byte)Math.Min(spacing, 255) : (byte)spacing;
-                                    byte[] newByte = new byte[s.Length + 1];
-                                    Array.Copy(s, newByte, s.Length);
-                                    newByte[newByte.Length - 1] = nlines3;
-                                    s = newByte;
-                                }
-                            }
-
-                        }
-
-                    }
                     break;
+            }
+            // Without a code of its own (the receipt printers at 8 lines per inch), the one that takes the spacing
+            if (s.Length == 0)
+                s = LineSpacingCode(PrinterRawOperation.LineSpacen_216, 216);
+            if (s.Length == 0)
+                s = LineSpacingCode(PrinterRawOperation.LineSpacen_180, 180);
+            if (s.Length == 0)
+            {
+                // ESC 3 n of the receipt printers counts in the vertical motion unit of each one, neither the 180
+                // there was here nor the 60 of the name. TM-T88: 1/360 of an inch ("GS P x y [Default] x = 180,
+                // y = 360", Epson, TM-T88III series Specification, Standard Rev. B). TM-U210: 1/144 ("The vertical
+                // motion unit is 1/144 inch. The default value is n = 24", Epson, ESC/POS Application
+                // Programming Guide 10.01, ESC 3).
+                s = LineSpacingCode(PrinterRawOperation.Linespacen_60, IsTm88Driver(FPrinterDriver) ? 360 : 144);
             }
             if (s.Length > 0)
             {
@@ -2258,6 +2259,31 @@ namespace Reportman.Drawing
             return (lineheight * already + lineheight) <= rectheight;
         }
         /// <summary>
+        /// Whether a line without word wrap is cut where its box ends. A long description over the amount
+        /// beside it reads as another amount ("Parmigiano Reggiano 24159.00"), so it is cut; but a figure
+        /// (digits and no letters: a quantity, an amount, a date) is written whole, because cut it is another
+        /// one: 120 in two columns would be 12. The same rule in Delphi (rptextdriver.pas) and TypeScript.
+        /// </summary>
+        /// <param name="text">The text of the line.</param>
+        /// <param name="start">Where the line starts.</param>
+        /// <param name="end">Where it ends, without its last spaces.</param>
+        /// <param name="boxindex">The first character that does not fit, or -1.</param>
+        private static bool EndsAtBox(string text, int start, int end, int boxindex)
+        {
+            if (boxindex < 0 || end <= boxindex)
+                return false;
+            bool digits = false;
+            for (int i = start; i < end; i++)
+            {
+                char c = text[i];
+                if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= 0x00C0 && c < 0x2000) || (c >= 0x2C00 && c < 0xD800))
+                    return true;
+                if (c >= '0' && c <= '9')
+                    digits = true;
+            }
+            return !digits;
+        }
+        /// <summary>
         /// Computes the extent of a text block and fills the internal line-info list used for layout,
         /// applying word wrapping, single-line collapsing and clipping to the rectangle height.
         /// </summary>
@@ -2273,6 +2299,10 @@ namespace Reportman.Drawing
             // Calculate leading and line spacing
             int linespacing = (int)Math.Round((double)Twips.TWIPS_PER_INCH / ((double)FLinesPerInch / 100.0));
             int leading = 0;
+            // The first character that does not fit, without word wrap, and the width before it
+            int boxindex = -1;
+            double boxwidth = 0;
+
             fontstep = NearestFontStep(fontstep);
 
             StringBuilder currentline = new StringBuilder();
@@ -2313,13 +2343,19 @@ namespace Reportman.Drawing
                         cutindex = lastindexwithoutspace + 1;
                         currentwidth = lastsizewithoutspace;
                     }
+                    double linewidth = currentwidth;
+                    if (EndsAtBox(astring, startposition, cutindex, boxindex))
+                    {
+                        cutindex = boxindex;
+                        linewidth = boxwidth;
+                    }
                     linfo.LastLine = true;
                     linfo.Position = startposition;
                     linfo.Step = fontstep;
                     linfo.Size = cutindex - startposition;
                     if (linfo.Size < 0)
                         linfo.Size = 0;
-                    linfo.Width = (int)Math.Round(currentwidth);
+                    linfo.Width = (int)Math.Round(linewidth);
                     if (currentwidth > maxwidth)
                         maxwidth = currentwidth;
                     linfo.TopPos = currenttoppos - leading;
@@ -2335,15 +2371,19 @@ namespace Reportman.Drawing
                     }
                     currentwidth = 0;
                     startposition = i + 1;
+                    boxindex = -1;
                 }
                 else
                 {
                     newsize = CalcCharWidth(astring[i], fontstep);
-                    // If the character fits inside the line. Without word wrap a line is never cut, as in
-                    // Delphi: it is written whole, over what it has beside (it lost even the last character
-                    // that fitted: "120" in two columns printed "1").
+                    // If the character fits inside the line, or the line does not wrap
                     if ((currentwidth + newsize <= recwidth) || (!wordbreak))
                     {
+                        if ((currentwidth + newsize > recwidth) && (boxindex < 0))
+                        {
+                            boxindex = i;
+                            boxwidth = currentwidth;
+                        }
                         if (astring[i] == ' ')
                         {
                             if (!wasspace)
@@ -2441,13 +2481,19 @@ namespace Reportman.Drawing
                     cutindex = lastindexwithoutspace + 1;
                     currentwidth = lastsizewithoutspace;
                 }
+                double linewidth = currentwidth;
+                if (EndsAtBox(astring, startposition, cutindex, boxindex))
+                {
+                    cutindex = boxindex;
+                    linewidth = boxwidth;
+                }
                 linfo.LastLine = true;
                 linfo.Position = startposition;
                 linfo.Step = fontstep;
                 linfo.Size = cutindex - startposition;
                 if (linfo.Size < 0)
                     linfo.Size = 0;
-                linfo.Width = (int)Math.Round(currentwidth);
+                linfo.Width = (int)Math.Round(linewidth);
                 if (currentwidth > maxwidth)
                     maxwidth = currentwidth;
                 linfo.TopPos = currenttoppos - leading;

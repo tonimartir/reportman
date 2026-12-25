@@ -2,40 +2,40 @@
 
     Global header                                                 1
 
-     Gourmet Foods           Lighthouse Gourmet Shop Golden Fork Cafe
+     Gourmet Foods           Lighthouse Gourmet Sho  Golden Fork Cafe
      Spain                   Portugal                Mexico
      Golden Fork Bistro      Aurora Foods            Corner Restaurant
      Spain                   Portugal                Argentina
      Lighthouse Kitchen      Sunny Coast Cafe        Red Door Cafe
      Spain                   Portugal                Argentina
-     Silver Spoon Fine Foods Little Italy Cafe       Little Italy Wine Bar
+     Silver Spoon Fine Food  Little Italy Cafe       Little Italy Wine Bar
      Spain                   Portugal                Argentina
      Royal Oak Foods         Olive Tree Kitchen      Riverside Cafe
      Spain                   Netherlands             Argentina
-     Casa Verde Delicatessen El Rincon Trattoria     Arbequina Extra Virgin Olive O
+     Casa Verde Delicatesse  El Rincon Trattoria     Arbequina Extra V
      Spain                   Netherlands             $9.80
      Corner Cafe             La Despensa Cafe
-     Spain                   Netherlands             Picual Extra Virgin Olive Oil
+     Spain                   Netherlands             Picual Extra Virg
      Red Door Bistro         Bella Vista Food Hall   $14.50
      France                  Netherlands
-                                                     Hojiblanca Olive Oil Tin
-     Franceerde Gourmet Shop Netherlandsrket         $32.00
+                                                     Hojiblanca Olive 
+     Franceerde Gourmet Sho  Netherlandsrket         $32.00
 
-     FranceGrocers           Belgiumt Restaurant     Sherry Vinegar Reserva
+     FranceGrocers           Belgiumt Restaurant     Sherry Vinegar Re
                                                      $6.40
-     Harvest Moon Food Hall  Saint Martin Delicatessen
-     France                  Belgium                 Balsamic Vinegar of Modena
+     Harvest Moon Food Hall  Saint Martin Delicates
+     France                  Belgium                 Balsamic Vinegar 
      Market Square Wine Bar  Riverside Grocers       $7.90
      France                  Belgium
-     Seaside Grocers         Little Italy Restaurant $8.20 Infused Olive Oil
+     Seaside Grocers         Little Italy Restauran  $8.20 Infused Oli
      France                  Belgium
      Silver Spoon Kitchen    Casa Verde Trattoria
-     France                  United Kingdom          $21.90go Cured Cheese
+     France                  United Kingdom          $21.90go Cured Ch
      Aurora Bistro           Market Square Market
-     Germany                 United Kingdom          Idiazabal Smoked Cheese
+     Germany                 United Kingdom          Idiazabal Smoked 
      Saint Martin Bistro     Old Mill Restaurant     $13.40
      Germany                 United Kingdom
-     La Despensa Trattoria   Cedar Wine Bar          Parmigiano Reggiano 24 Months
+     La Despensa Trattoria   Cedar Wine Bar          Parmigiano Reggia
      Germany                 United Kingdom          $26.50
      Atlas Grocers           Harvest Moon Emporium
      Germany                 Switzerland             Goat Cheese Log
@@ -47,22 +47,22 @@
      Germanyoods             Switzerlandy Trattoria  Tetilla Cheese
                                                      $15.60
      Italy Tree Trattoria    United Statesoria
-                                                     Iberian Acorn-fed Ham, sliced
+                                                     Iberian Acorn-fed
      Bella Vista Kitchen     Olive Tree Grocers      $11.50
      Italy                   United States
      Gourmet Restaurant      Le Petit Fine Foods     Chorizo from Leon
      Italy                   United States           $4.70
-     Harvest Moon Gourmet ShoLittle Italy Delicatessen
-     Italy                   United States           Salchichon Iberico
+     Harvest Moon Gourmet S  Little Italy Delicates
+     Italy                   United States           Salchichon Iberic
      Atlas Restaurant        Olive Tree Foods        $5.30
      Italy                   United States
-     Saint Martin Fine Foods Green Valley Wine Bar   Prosciutto di Parma, sliced
+     Saint Martin Fine Food  Green Valley Wine Bar   Prosciutto di Par
      Italy                   Mexico                  $6.90
      North Star Restaurant   Le Petit Bistro
      Italy                   Mexico                  Lomo Embuchado
      Royal Oak Cafe          Harvest Moon Wine Bar   $9.60
      Portugal                Mexico
-                                                     $8.90o del Norte in Olive Oil
+                                                     $8.90o del Norte 
                                                      Global footer
 
 
@@ -73,10 +73,10 @@
     Global header                                                 2
 
 
-    Galician Mussels in Escabeche
+    Galician Mussels 
     $4.20
 
-    Cantabrian Anchovies
+    Cantabrian Anchov
     $6.80
 
     Piquillo Peppers
@@ -87,31 +87,31 @@
 
     $3.90e Paste
 
-    White Asparagus from Navarra
+    White Asparagus f
     $5.70
 
     Bomba Paella Rice
     $4.80
 
-    Spaghetti di Gragnano
+    Spaghetti di Grag
     $2.90
 
-    Orecchiette Pugliesi
+    Orecchiette Pugli
     $3.10
 
     Pardina Lentils
     $3.40
 
-    Fuentesauco Chickpeas
+    Fuentesauco Chick
     $3.70
 
-    Carnaroli Risotto Rice
+    Carnaroli Risotto
     $4.30
 
-    Single Origin Coffee Beans
+    Single Origin Cof
     $18.90
 
-    Espresso Blend, ground
+    Espresso Blend, g
     $5.40
 
     Green Tea Sencha
@@ -120,15 +120,15 @@
     $6.10os Orange
 
 
-    $3.30mile from Aragon
+    $3.30mile from Ar
 
-    Jijona Soft Nougat
+    Jijona Soft Nouga
     $7.50
 
-    Alicante Hard Nougat
+    Alicante Hard Nou
     $7.50
 
-    Dark Chocolate 70%
+    Dark Chocolate 70
     $3.20
 
     Almond Biscuits
@@ -143,7 +143,7 @@
     Global header                                                 3
 
 
-    Cantuccini with Almonds
+    Cantuccini with A
     $4.90
 
 

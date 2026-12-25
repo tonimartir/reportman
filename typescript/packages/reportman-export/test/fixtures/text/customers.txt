@@ -4,66 +4,66 @@
       MARE NOSTRUM FINE FOODS                             Printed o25/12/2026
       Customers by country
 
-    Every customer, grouped by country, with the contact person and the phone numbe
+    Every customer, grouped by country, with the contact person and the phone 
 
     Argentina
 
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
 
     C0060 Corner Restaurant     Paolo Fernandez Rosario     +54 934 521/09/2016
-    C0062 Little Italy Wine Bar Sofia Moreau    Cordoba     +54 675 915/12/2017
+    C0062 Little Italy Wine Ba  Sofia Moreau    Cordoba     +54 675 915/12/2017
     C0061 Red Door Cafe         Claire Ruiz     Rosario     +54 192 909/11/2021
 
-    C0063 Riverside Cafe        Marco Brown     Buenos Aires+54 314 526/11/2021
-                                              Customers in this country       4
+    C0063 Riverside Cafe        Marco Brown     Buenos Aire +54 314 526/11/2021
+                                                      Customers in this       4
 
 
     Belgium
 
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
     C0039 Le Petit Restaurant   Pieter Castro   Antwerp     +32 850 420/02/2022
-    C0042 Little Italy RestauranInes de Vries   Brussels    +32 627 720/03/2023
+    C0042 Little Italy Restaur  Ines de Vries   Brussels    +32 627 720/03/2023
 
     C0041 Riverside Grocers     Ana Keller      Brussels    +32 274 830/04/2016
-    C0040 Saint Martin DelicatesLeon Smith      Brussels    +32 402 603/01/2020
+    C0040 Saint Martin Delicat  Leon Smith      Brussels    +32 402 603/01/2020
 
-                                              Customers in this country       4
+                                                      Customers in this       4
 
     France
 
-    Code  Company               Contact         City        PhoneCustomer since
-    C0009 Casa Verde Gourmet ShoPieter Silva    Toulouse    +33 521 431/08/2017
+    Code  Company               Contact         City        Phone       Custome
+    C0009 Casa Verde Gourmet S  Pieter Silva    Toulouse    +33 521 431/08/2017
 
     C0010 Cedar Grocers         Elena Garcia    Marseille   +33 152 901/04/2023
-    C0011 Harvest Moon Food HallLuis Martin     Paris       +33 799 428/08/2019
-    C0012 Market Square Wine BarAlba de Vries   Bordeaux    +33 311 509/10/2019
+    C0011 Harvest Moon Food Ha  Luis Martin     Paris       +33 799 428/08/2019
+    C0012 Market Square Wine B  Alba de Vries   Bordeaux    +33 311 509/10/2019
 
     C0008 Red Door Bistro       Mia Weber       Marseille   +33 712 929/08/2021
     C0013 Seaside Grocers       Hans Taylor     Paris       +33 277 109/02/2022
     C0014 Silver Spoon Kitchen  Emma Keller     Toulouse    +33 232 714/06/2018
 
-                                              Customers in this country       7
+                                                      Customers in this       7
 
     Germany
 
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
 
     C0018 Atlas Grocers         Lukas Garcia    Hamburg     +49 761 410/02/2022
     C0015 Aurora Bistro         Pieter Janssens Cologne     +49 645 518/11/2016
-    C0019 Blue Harbor Trattoria Pieter Pereira  Frankfurt   +49 910 625/03/2017
+    C0019 Blue Harbor Trattori  Pieter Pereira  Frankfurt   +49 910 625/03/2017
 
     C0021 Cedar Foods           Marco Romero    Berlin      +49 161 829/01/2018
-    C0017 La Despensa Trattoria Noah Keller     Berlin      +49 915 626/01/2019
+    C0017 La Despensa Trattori  Noah Keller     Berlin      +49 915 626/01/2019
     C0016 Saint Martin Bistro   Carmen Janssens Cologne     +49 898 924/03/2019
 
     C0020 Village Foods         Hugo Brown      Berlin      +49 374 727/06/2017
-                                              Customers in this country       7
+                                                      Customers in this       7
 
 
 
 
 
-    Report Manager sample report ú data: samples.db (SQLite)             Page 1
+    Report Manager sample report ú data: samples.db                      Page 1
 
 
 
@@ -74,66 +74,66 @@
       MARE NOSTRUM FINE FOODS                             Printed o25/12/2026
       Customers by country
 
-    Every customer, grouped by country, with the contact person and the phone numbe
+    Every customer, grouped by country, with the contact person and the phone 
 
     Italy
 
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
 
     C0026 Atlas Restaurant      James Peeters   Rome        +39 159 823/11/2020
     C0023 Bella Vista Kitchen   James Wilson    Rome        +39 340 118/05/2017
     C0024 Gourmet Restaurant    Alba Pereira    Rome        +39 721 724/11/2022
 
-    C0025 Harvest Moon Gourmet SSofia Brown     Turin       +39 792 912/09/2023
-    C0028 North Star Restaurant Pierre Bianchi  Turin       +39 221 110/11/2021
+    C0025 Harvest Moon Gourmet  Sofia Brown     Turin       +39 792 912/09/2023
+    C0028 North Star Restauran  Pierre Bianchi  Turin       +39 221 110/11/2021
     C0022 Olive Tree Trattoria  Olivia Muller   Rome        +39 265 314/09/2016
 
-    C0027 Saint Martin Fine FoodMateo Lopez     Turin       +39 426 629/01/2022
-                                              Customers in this country       7
+    C0027 Saint Martin Fine Fo  Mateo Lopez     Turin       +39 426 629/01/2022
+                                                      Customers in this       7
 
 
     Mexico
 
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
     C0059 Golden Fork Cafe      Miguel Silva    Mexico City +52 359 924/03/2021
-    C0056 Green Valley Wine Bar Oliver de Vries Monterrey   +52 527 821/08/2023
+    C0056 Green Valley Wine Ba  Oliver de Vries Monterrey   +52 527 821/08/2023
 
-    C0058 Harvest Moon Wine Bar Mateo Moreau    Guadalajara +52 591 301/09/2019
+    C0058 Harvest Moon Wine Ba  Mateo Moreau    Guadalajara +52 591 301/09/2019
     C0057 Le Petit Bistro       Marco Martin    Mexico City +52 289 603/10/2021
 
-                                              Customers in this country       4
+                                                      Customers in this       4
 
     Netherlands
 
-    Code  Company               Contact         City        PhoneCustomer since
-    C0037 Bella Vista Food Hall Marie Janssens  Utrecht     +31 659 819/07/2017
+    Code  Company               Contact         City        Phone       Custome
+    C0037 Bella Vista Food Hal  Marie Janssens  Utrecht     +31 659 819/07/2017
 
     C0035 El Rincon Trattoria   David Conti     Amsterdam   +31 907 702/07/2019
     C0036 La Despensa Cafe      Chiara Costa    Utrecht     +31 462 913/11/2021
     C0034 Olive Tree Kitchen    Ines Taylor     Amsterdam   +31 675 908/11/2019
 
     C0038 Red Door Market       Luis Ruiz       Rotterdam   +31 696 401/07/2016
-                                              Customers in this country       5
+                                                      Customers in this       5
 
 
     Portugal
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
 
     C0031 Aurora Foods          Ines Weber      Braga       +351 654 16/12/2018
-    C0030 Lighthouse Gourmet ShoLukas Silva     Coimbra     +351 777 01/09/2023
+    C0030 Lighthouse Gourmet S  Lukas Silva     Coimbra     +351 777 01/09/2023
 
     C0033 Little Italy Cafe     Noah Ricci      Porto       +351 742 26/08/2016
-    C0029 Royal Oak Cafe        Valentina MartinPorto       +351 464 24/03/2020
+    C0029 Royal Oak Cafe        Valentina Marti Porto       +351 464 24/03/2020
     C0032 Sunny Coast Cafe      Leon Schmidt    Braga       +351 765 06/10/2021
 
-                                              Customers in this country       5
+                                                      Customers in this       5
 
 
 
 
 
 
-    Report Manager sample report ú data: samples.db (SQLite)             Page 2
+    Report Manager sample report ú data: samples.db                      Page 2
 
 
 
@@ -144,13 +144,13 @@
       MARE NOSTRUM FINE FOODS                             Printed o25/12/2026
       Customers by country
 
-    Every customer, grouped by country, with the contact person and the phone numbe
+    Every customer, grouped by country, with the contact person and the phone 
 
     Spain
 
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
 
-    C0006 Casa Verde DelicatesseAnna Ruiz       Bilbao      +34 353 201/07/2016
+    C0006 Casa Verde Delicates  Anna Ruiz       Bilbao      +34 353 201/07/2016
     C0007 Corner Cafe           Carmen Costa    Zaragoza    +34 697 608/07/2021
     C0002 Golden Fork Bistro    David Ortega    Bilbao      +34 366 826/03/2021
 
@@ -158,43 +158,43 @@
     C0003 Lighthouse Kitchen    Miguel Romero   Madrid      +34 951 317/02/2021
     C0005 Royal Oak Foods       Miguel Bakker   Madrid      +34 977 514/01/2021
 
-    C0004 Silver Spoon Fine FoodClaire Johnson  Madrid      +34 535 916/05/2021
-                                              Customers in this country       7
+    C0004 Silver Spoon Fine Fo  Claire Johnson  Madrid      +34 535 916/05/2021
+                                                      Customers in this       7
 
 
     Switzerland
 
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
     C0049 Bella Vista Foods     Mateo Bianchi   Geneva      +41 369 211/01/2023
-    C0050 Green Valley TrattoriaInes Bianchi    Zurich      +41 569 724/06/2020
+    C0050 Green Valley Trattor  Ines Bianchi    Zurich      +41 569 724/06/2020
 
-    C0047 Harvest Moon Emporium Miguel Taylor   Geneva      +41 925 523/09/2023
+    C0047 Harvest Moon Emporiu  Miguel Taylor   Geneva      +41 925 523/09/2023
     C0048 Lighthouse Food Hall  Carmen Wilson   Basel       +41 258 509/05/2022
 
-                                              Customers in this country       4
+                                                      Customers in this       4
 
     United Kingdom
 
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
     C0043 Casa Verde Trattoria  Valentina Brown Edinburgh   +44 724 311/03/2017
 
-    C0046 Cedar Wine Bar        Valentina JohnsoEdinburgh   +44 432 519/04/2022
+    C0046 Cedar Wine Bar        Valentina Johns Edinburgh   +44 432 519/04/2022
     C0044 Market Square Market  Hans Peeters    Bristol     +44 763 227/04/2021
     C0045 Old Mill Restaurant   Noah Fischer    London      +44 699 409/10/2016
 
-                                              Customers in this country       4
+                                                      Customers in this       4
 
     United States
 
-    Code  Company               Contact         City        PhoneCustomer since
+    Code  Company               Contact         City        Phone       Custome
 
     C0053 Le Petit Fine Foods   James Silva     Boston      +1 726 5203/05/2021
-    C0054 Little Italy DelicatesMarie Weber     Chicago     +1 972 3713/03/2016
+    C0054 Little Italy Delicat  Marie Weber     Chicago     +1 972 3713/03/2016
     C0055 Olive Tree Foods      Javier Schmidt  Chicago     +1 651 8826/01/2017
 
-    C0052 Olive Tree Grocers    Thomas Pereira  San Francisc+1 509 8413/02/2016
+    C0052 Olive Tree Grocers    Thomas Pereira  San Francis +1 509 8413/02/2016
     C0051 Village Trattoria     Chiara Moreau   Miami       +1 794 9627/06/2023
-                                              Customers in this country       5
+                                                      Customers in this       5
 
 
      Total customers                                                       63

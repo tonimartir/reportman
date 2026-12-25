@@ -48,10 +48,25 @@ export { decodeCp437, encodeLatin1, encodeOem, encodeUtf8 } from './text-encodin
 export { ESCPOS_DPI, encodeEscPos1D, encodeEscPosPdf417, encodeEscPosQr } from './text-escpos.js';
 export { isReceiptDriver, isTm88Driver } from './text-escapes.js';
 
+/**
+ * Whether a line without word wrap is cut where its box ends (EndsAtBox). A long description over the
+ * amount beside it reads as another amount, so it is cut; a figure (digits and no letters) is written
+ * whole, because cut it is another one. The same rule in C# and Delphi.
+ */
+function endsAtBox(text: string, start: number, end: number, boxindex: number): boolean {
+  if (boxindex < 0 || end <= boxindex) return false;
+  const line = text.substring(start, end);
+  return /[A-Za-z\u00c0-\u1fff\u2c00-\ud7ff]/.test(line) || !/[0-9]/.test(line);
+}
+
 /** Default lines per inch before a document starts (DEFAULT_LINESPERINCH). */
 const DEFAULT_LINESPERINCH = 6;
 const EMPTY = new Uint8Array(0);
 const SPACE = 32;
+/** The style bits of ESC ! n. */
+const MASTER_BOLD = 8;
+const MASTER_ITALIC = 64;
+const MASTER_UNDERLINE = 128;
 /** The names of KnownColor (.NET 10), and the ones that are red among them sorted, as a color. */
 const KNOWN_COLOR_COUNT = 175;
 const KNOWN_COLORS_RED = [-29, -129, -143, -163]; // Coral, OrangeRed, Red and Tomato
@@ -522,7 +537,7 @@ export class TextDevice extends PrintOut {
         !bold &&
         !strokeout &&
         !italic &&
-        !(underline && this.getEscape(Op.Underline).length > 0) &&
+        !(underline && (this.masterselect || this.getEscape(Op.Underline).length > 0)) &&
         !(red && this.getEscape(Op.RedFont).length > 0);
       npostext = { position: columnnumber, nSize: 0, underline, italic, red, bold, strokeout, regular };
     } else npostext = { ...existing };
@@ -751,7 +766,7 @@ export class TextDevice extends PrintOut {
         const t = texts[next]!;
         if (t.nSize === 0 && t.position === column && (column === value.length || owner[column]! < 0)) {
           reach(column);
-          this.writeStyled(nline, t, '', plain);
+          this.writeStyled(nline, line.fontStep, t, '', plain);
         }
       }
       if (column >= value.length) break;
@@ -765,14 +780,23 @@ export class TextDevice extends PrintOut {
       let group = value.substring(column, end);
       if (plain) group = column === texts[current]!.position ? netTrim(group) : netTrim('x' + group).substring(1);
       reach(column);
-      this.writeStyled(nline, texts[current]!, group, plain);
+      this.writeStyled(nline, line.fontStep, texts[current]!, group, plain);
       linepos += group.length;
       column = end;
     }
   }
 
   /** Writes a text between its style codes and the one that goes back to normal (WriteStyled). */
-  private writeStyled(nline: ByteWriter, npos: PosText, text: string, plain: boolean): void {
+  private writeStyled(nline: ByteWriter, step: PrintStepType, npos: PosText, text: string, plain: boolean): void {
+    // The printers of ESC ! n carry the style in n, with the step
+    let master = 0;
+    if (this.masterselect && !plain)
+      master = (npos.bold ? MASTER_BOLD : 0) | (npos.italic && !this.limitedmaster ? MASTER_ITALIC : 0) | (npos.underline ? MASTER_UNDERLINE : 0);
+    if (master !== 0) {
+      const code = this.getFontStepEscape(step).slice();
+      code[code.length - 1]! |= master;
+      nline.write(code);
+    }
     if (!npos.regular) {
       if (npos.underline) nline.write(this.getEscape(Op.Underline));
       if (npos.bold) nline.write(this.getEscape(Op.Bold));
@@ -781,6 +805,7 @@ export class TextDevice extends PrintOut {
       if (npos.italic) nline.write(this.getEscape(Op.Italic));
     }
     nline.write(this.encode(text));
+    if (master !== 0) nline.write(this.getFontStepEscape(step));
     if (!npos.regular && !plain) {
       nline.write(this.getEscape(Op.Normal));
       if (npos.red) nline.write(this.getEscape(Op.BlackFont));
@@ -878,44 +903,31 @@ export class TextDevice extends PrintOut {
     if (this.fDrawerBefore) this.currpageStream.write(this.getEscape(Op.Pulse));
   }
 
-  /** The n/216 (or n/180, or n/360) code of the lines per inch, in the decimal arithmetic of C#. */
-  private lineSpacingCode(escape: Uint8Array, units: number, clamp = false): Uint8Array {
+  /**
+   * A line spacing code with its value: the inches of a line in units of 1/units of an inch, in the
+   * decimal arithmetic of C# (LineSpacingCode). Empty when the driver has no such code.
+   */
+  private lineSpacingCode(operation: Op, units: number): Uint8Array {
+    const escape = this.getEscape(operation);
+    if (escape.length === 0) return escape;
     const n = decRound(decMultiply(decDivide({ m: 10n, s: 1 }, decDivide(dec(this.fLinesPerInch), dec(100))), dec(units)));
     const out = new Uint8Array(escape.length + 1);
     out.set(escape);
-    out[escape.length] = clamp ? Math.min(decToInteger(n, 0, 2147483647, 'an Int32'), 255) : decToInteger(n, 0, 255, 'an unsigned byte');
+    out[escape.length] = Math.min(decToInteger(n, 0, 2147483647, 'an Int32'), 255);
     return out;
   }
 
   /** Writes the line spacing code of the lines per inch (WriteInterLine). */
   writeInterLine(): void {
-    let s: Uint8Array;
-    switch (this.fLinesPerInch) {
-      case 600:
-        s = this.getEscape(Op.LineSpace6);
-        break;
-      case 800:
-        s = this.getEscape(Op.LineSpace8);
-        break;
-      default:
-        s = this.getEscape(Op.LineSpace7_72);
-        if (this.fLinesPerInch !== 972 || s.length === 0) {
-          s = this.getEscape(Op.LineSpacen_216);
-          if (s.length > 0) s = this.lineSpacingCode(s, 216);
-          else {
-            s = this.getEscape(Op.LineSpacen_180);
-            if (s.length > 0) s = this.lineSpacingCode(s, 180);
-            else {
-              s = this.getEscape(Op.Linespacen_60);
-              // ESC 3 n counts in the vertical motion unit: 1/360 of an inch in the TM-T88 (Epson,
-              // TM-T88III series Specification); the TM-U210 keeps the 180 it always had
-              const tm88 = isTm88Driver(this.printerDriver);
-              if (s.length > 0) s = this.lineSpacingCode(s, tm88 ? 360 : 180, tm88);
-            }
-          }
-        }
-        break;
-    }
+    let s: Uint8Array = EMPTY;
+    if (this.fLinesPerInch === 600) s = this.getEscape(Op.LineSpace6);
+    else if (this.fLinesPerInch === 800) s = this.getEscape(Op.LineSpace8);
+    else if (this.fLinesPerInch === 972) s = this.getEscape(Op.LineSpace7_72);
+    // Without a code of its own (the receipt printers at 8 lines per inch), the one that takes the spacing
+    if (s.length === 0) s = this.lineSpacingCode(Op.LineSpacen_216, 216);
+    if (s.length === 0) s = this.lineSpacingCode(Op.LineSpacen_180, 180);
+    // ESC 3 n counts in the vertical motion unit: 1/360 of an inch in the TM-T88 and 1/144 in the TM-U210 (see C#)
+    if (s.length === 0) s = this.lineSpacingCode(Op.Linespacen_60, isTm88Driver(this.printerDriver) ? 360 : 144);
     this.currpageStream.write(s);
   }
 
@@ -1094,6 +1106,9 @@ export class TextDevice extends PrintOut {
   calculateTextExtent(text: string, rect: Rect, wordbreak: boolean, singleline: boolean, fontstep: PrintStepType, doclip: boolean): Rect {
     const linespacing = toInt32(roundHalfEven(TWIPS_PER_INCH / (this.fLinesPerInch / 100.0)));
     const leading = 0;
+    // The first character that does not fit, without word wrap, and the width before it
+    let boxindex = -1;
+    let boxwidth = 0;
     fontstep = this.nearestFontStep(fontstep);
     let currentwidth = 0;
     let maxwidth = 0;
@@ -1111,13 +1126,19 @@ export class TextDevice extends PrintOut {
     let astring = text;
     if (singleline) astring = astring.replace(/\r/g, ' ').replace(/\n/g, ' ');
     const addLine = (lastLine: boolean, startposition: number, cutindex: number): void => {
+      let linewidth = currentwidth;
+      if (endsAtBox(astring, startposition, cutindex, boxindex)) {
+        cutindex = boxindex;
+        linewidth = boxwidth;
+      }
+      boxindex = -1;
       const linfo = newLineInfo();
       linfo.lastLine = lastLine;
       linfo.position = startposition;
       linfo.step = fontstep;
       linfo.size = cutindex - startposition;
       if (linfo.size < 0) linfo.size = 0;
-      linfo.width = toInt32(roundHalfEven(currentwidth));
+      linfo.width = toInt32(roundHalfEven(linewidth));
       if (currentwidth > maxwidth) maxwidth = currentwidth;
       linfo.topPos = currenttoppos - leading;
       linfo.height = linespacing;
@@ -1143,7 +1164,11 @@ export class TextDevice extends PrintOut {
       } else {
         newsize = this.calcCharWidth(ch, fontstep);
         if (currentwidth + newsize <= recwidth || !wordbreak) {
-          // The character fits in the line, or nothing wraps: then the line is written whole
+          // The character fits in the line, or the line does not wrap
+          if (currentwidth + newsize > recwidth && boxindex < 0) {
+            boxindex = i;
+            boxwidth = currentwidth;
+          }
           if (ch === ' ') {
             if (!wasspace) {
               wasspace = true;
