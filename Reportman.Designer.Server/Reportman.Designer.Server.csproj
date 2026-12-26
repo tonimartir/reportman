@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Reportman.Designer.Server: the server half of the web designer, for any ASP.NET Core host.
+    Opens, saves and runs reports (the ReadReport / WriteReport / ExecuteReport protocol of the
+    browser library), evaluates expressions, describes the SQL behind each connection and builds
+    the copilot's context. It asks its host three things through interfaces: where the reports are
+    (IReportStore), what each connection alias opens (IDesignerConnections) and what the caller of
+    the request may do (IDesignerAuthorization). Reportman.Server is the reference host.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <AssemblyName>Reportman.Designer.Server</AssemblyName>
+    <RootNamespace>Reportman.Designer.Server</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The controllers, the HTTP context and the options of ASP.NET Core -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The same usings the Web SDK gives its projects, for a class library -->
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The engine, its cross-platform PDF and its JSON -->
+    <ProjectReference Include="..\Reportman.Reporting\Reportman.Reporting.csproj" />
+    <ProjectReference Include="..\Reportman.Drawing.CrossPlatform\Reportman.Drawing.CrossPlatform.csproj" />
+    <ProjectReference Include="..\Reportman.Reporting.Design.Json\Reportman.Reporting.Design.Json.csproj" />
+  </ItemGroup>
+
+</Project>
