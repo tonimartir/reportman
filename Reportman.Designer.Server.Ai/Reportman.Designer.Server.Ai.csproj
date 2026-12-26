@@ -16,7 +16,23 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Reportman.Designer.Server.Ai</AssemblyName>
     <RootNamespace>Reportman.Designer.Server.Ai</RootNamespace>
+    <!-- The members without a comment say what they do with their name -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1573;CS1591</NoWarn>
   </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Reportman.Designer.Server.Ai</PackageId>
+    <Description>The AI copilot of the Report Manager web designer in your own ASP.NET Core application: sends the calls of the designer to the Reportman AI service, with its login. Needs Reportman.Designer.Server.</Description>
+    <PackageTags>report;reporting;designer;ai;copilot;aspnetcore;reportman</PackageTags>
+    <PackageReleaseNotes>First release.</PackageReleaseNotes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Its own README in the package, not the one of the repository (Directory.Build.props) -->
+    <None Remove="..\README.md" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

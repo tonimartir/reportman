@@ -1,7 +1,7 @@
 # Reportman.Designer.Server.Ai
 
 The copilot of the Report Manager web designer in your own ASP.NET Core application, next to
-[`Reportman.Designer.Server`](../Reportman.Designer.Server). The page calls your server and your
+[`Reportman.Designer.Server`](https://github.com/tonimartir/reportman/tree/main/Reportman.Designer.Server). The page calls your server and your
 server sends the call on to Reportman AI (`https://aiapi.reportman.es`), copying the answer back as
 it arrives: the page never talks to the cloud, so it needs no origin the cloud knows, and your
 server needs no secret.
@@ -9,6 +9,10 @@ server needs no secret.
 The AI is the Reportman AI service, with its own accounts and credits. This package is only its client.
 
 ## Mounting it
+
+```
+dotnet add package Reportman.Designer.Server.Ai
+```
 
 ```csharp
 builder.Services.AddReportmanDesigner();                              // and its three answers, see its README

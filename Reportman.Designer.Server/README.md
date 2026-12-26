@@ -6,12 +6,16 @@ library speaks), evaluates expressions, describes the SQL behind each connection
 copilot's context, under `/api/designer/*`. Reports are Report Manager `.rep` files; the engine
 runs in process and writes PDF without GDI, on Windows and Linux.
 
-It is the .NET counterpart of [`@reportman/designer-server`](../typescript/packages/reportman-designer-server)
-(Node.js), and the server that `<reportman-designer>` ([`typescript/designer`](../typescript/designer)) talks to in
+It is the .NET counterpart of [`@reportman/designer-server`](https://github.com/tonimartir/reportman/tree/main/typescript/packages/reportman-designer-server)
+(Node.js), and the server that `<reportman-designer>` ([`typescript/designer`](https://github.com/tonimartir/reportman/tree/main/typescript/designer)) talks to in
 the Docker image `tonimartir/reportman-server`. The designer's copilot goes through the host with another package,
-[`Reportman.Designer.Server.Ai`](../Reportman.Designer.Server.Ai).
+[`Reportman.Designer.Server.Ai`](https://github.com/tonimartir/reportman/tree/main/Reportman.Designer.Server.Ai).
 
 ## Mounting it
+
+```
+dotnet add package Reportman.Designer.Server
+```
 
 The designer asks its host three things, and the host answers them its own way:
 
@@ -39,6 +43,34 @@ The designer's services live per request, so the three answers may too: a multi-
 the reports and the database from the request. A report only names a connection alias; an alias
 the host does not know never opens the connection the report carries (a report is a file anybody
 who designs can write), unless `IDesignerConnections.AllowReportConnections` says so.
+
+## On Linux
+
+The PDF needs `libicu` (as .NET itself), `libfontconfig1` and the fonts of your reports, for example
+`fonts-liberation`. On Windows it uses what the system has.
+
+## The page
+
+The designer is the element `<reportman-designer>` of the npm package
+[`@reportman/designer`](https://www.npmjs.com/package/@reportman/designer). Serve its `dist` folder from your own
+`wwwroot`, and Monaco, its editor, inside it:
+
+```
+npm install @reportman/designer
+mkdir -p wwwroot
+cp -r node_modules/@reportman/designer/dist wwwroot/designer
+mkdir -p wwwroot/designer/assets/monaco-editor
+cp -r node_modules/monaco-editor/min wwwroot/designer/assets/monaco-editor/min
+```
+
+With `app.UseStaticFiles()` in your `Program.cs`, the page is:
+
+```html
+<script type="module" src="/designer/main.js"></script>
+<reportman-designer report="REPORTS/sales.rep" no-ai style="height: 100vh"></reportman-designer>
+```
+
+`no-ai` leaves out the copilot. With `Reportman.Designer.Server.Ai`, put `ai-install-id` instead (its README).
 
 ## Files of the server
 

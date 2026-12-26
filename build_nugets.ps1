@@ -1,7 +1,7 @@
 param(
     [string]$Configuration = "Release",
     [string]$OutputDirectory = ".\artifacts",
-    [string]$Version = "4.0.10"
+    [string]$Version = "4.1.0"
 )
 
 # Limpiar directorio de salida

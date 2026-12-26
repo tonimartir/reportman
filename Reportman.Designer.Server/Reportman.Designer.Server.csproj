@@ -16,7 +16,23 @@
     <InvariantGlobalization>false</InvariantGlobalization>
     <AssemblyName>Reportman.Designer.Server</AssemblyName>
     <RootNamespace>Reportman.Designer.Server</RootNamespace>
+    <!-- The members without a comment say what they do with their name -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1573;CS1591</NoWarn>
   </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Reportman.Designer.Server</PackageId>
+    <Description>The server of the Report Manager web designer (the reportman-designer element) for any ASP.NET Core application: opens, saves and runs reports, evaluates expressions and describes the SQL behind each connection.</Description>
+    <PackageTags>report;reporting;designer;pdf;aspnetcore;reportman</PackageTags>
+    <PackageReleaseNotes>First release.</PackageReleaseNotes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Its own README in the package, not the one of the repository (Directory.Build.props) -->
+    <None Remove="..\README.md" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- The controllers, the HTTP context and the options of ASP.NET Core -->
@@ -35,6 +51,13 @@
     <ProjectReference Include="..\Reportman.Reporting\Reportman.Reporting.csproj" />
     <ProjectReference Include="..\Reportman.Drawing.CrossPlatform\Reportman.Drawing.CrossPlatform.csproj" />
     <ProjectReference Include="..\Reportman.Reporting.Design.Json\Reportman.Reporting.Design.Json.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The native libraries of the PDF driver on Linux (their packages bring only the Windows and macOS ones), of the
+         versions Reportman.Drawing.CrossPlatform uses: a server is often a Linux container, and without them no report prints -->
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="8.3.1.2" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="3.119.0" />
   </ItemGroup>
 
 </Project>

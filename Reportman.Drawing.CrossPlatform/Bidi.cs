@@ -12,7 +12,9 @@ namespace Reportman.Drawing
     /// unversioned symbols. icu.net cannot run on Android at all (its platform detection
     /// throws on "Android (API level N)") nor on a Mac without a versioned ICU installed
     /// ("Can't load ICU library"), and shipping ICU would add ~30 MB for a library the system
-    /// already has.
+    /// already has. On Windows icu.net needs the libraries of a package (Icu4c.Win.Min) next to the
+    /// program; without them, the ICU of Windows itself (<c>icu.dll</c>, since Windows 10 1903 and
+    /// Windows Server 2022) is used.
     /// </summary>
     internal interface IBidiPara : IDisposable
     {
@@ -34,11 +36,27 @@ namespace Reportman.Drawing
         public static IBidiPara Create()
         {
 #if !NETFRAMEWORK
-            if (IcuNative.Available)
+            if (icuNetMissing || IcuNative.Available)
                 return new BidiNative();
+            if (OperatingSystem.IsWindows())
+            {
+                try
+                {
+                    return new BidiIcuNet();
+                }
+                catch (Exception) when (IcuNative.UseWindowsIcu())
+                {
+                    // A program without the package of icu.net's libraries: from now on, the ICU of Windows
+                    icuNetMissing = true;
+                    return new BidiNative();
+                }
+            }
 #endif
             return new BidiIcuNet();
         }
+#if !NETFRAMEWORK
+        private static volatile bool icuNetMissing;
+#endif
     }
 
     /// <summary>BiDi through icu.net.</summary>
@@ -73,7 +91,8 @@ namespace Reportman.Drawing
     /// The handful of ICU4C entry points the engine uses, bound by function pointer to the
     /// library of the system with unversioned symbols: <c>libicu.so</c> on Android,
     /// <c>/usr/lib/libicucore.dylib</c> on macOS. Only probed there; elsewhere
-    /// <see cref="Available"/> is false and icu.net is used.
+    /// <see cref="Available"/> is false and icu.net is used. On Windows, <see cref="UseWindowsIcu"/>
+    /// binds them to <c>icu.dll</c> of the system, for a program where icu.net finds no library.
     /// </summary>
     internal static unsafe class IcuNative
     {
@@ -109,15 +128,23 @@ namespace Reportman.Drawing
             }
         }
 
+        private static readonly Lazy<bool> windowsIcu = new Lazy<bool>(() => OperatingSystem.IsWindows()
+            && Bind(System.IO.Path.Combine(Environment.SystemDirectory, "icu.dll")));
+
+        /// <summary>Binds the entry points to the ICU of Windows; false on a Windows without it.</summary>
+        public static bool UseWindowsIcu() { return windowsIcu.Value; }
+
         private static bool Probe()
         {
-            string library;
             if (OperatingSystem.IsAndroid())
-                library = "libicu.so";
-            else if (OperatingSystem.IsMacOS())
-                library = "/usr/lib/libicucore.dylib";
-            else
-                return false;
+                return Bind("libicu.so");
+            if (OperatingSystem.IsMacOS())
+                return Bind("/usr/lib/libicucore.dylib");
+            return false;
+        }
+
+        private static bool Bind(string library)
+        {
             try
             {
                 if (!NativeLibrary.TryLoad(library, out IntPtr lib) || lib == IntPtr.Zero)
@@ -152,7 +179,7 @@ namespace Reportman.Drawing
         }
     }
 
-    /// <summary>BiDi on the platform ICU (Android, macOS). The text is pinned for as long as ICU may look at it.</summary>
+    /// <summary>BiDi on the platform ICU (Android, macOS, Windows). The text is pinned for as long as ICU may look at it.</summary>
     internal sealed unsafe class BidiNative : IBidiPara
     {
         private IntPtr handle;
