@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Reportman.Designer.Server.Ai: the designer's AI through its host. The page calls
+    /api/ai/{cloud route} and the host sends it on to Reportman AI as its installation, copying the
+    answer back as it arrives (CloudBridge); the AI's login goes the same way (CloudLoginRelay), so
+    the page never talks to the cloud and the host needs no secret to prove itself to it. It also
+    reads the Hub schemas of Agent connections (HubSchemaService, the core's IAgentSchemaSource).
+    The host says which installation it is (IAiInstallation) and may audit every call
+    (IAiBridgeAudit). The AI itself is the Reportman AI service: this is only its client.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Reportman.Designer.Server.Ai</AssemblyName>
+    <RootNamespace>Reportman.Designer.Server.Ai</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
+    <Using Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Reportman.Designer.Server\Reportman.Designer.Server.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -250,7 +250,7 @@ public sealed class SqlSchemaService
         return SqlSchemaFiles.ToSchema(file, alias);
     }
 
-    // ---- The local schema screen (F6): the whole file of a connection (a direct one or an Agent one) ----
+    // ---- The local schema screen: the whole file of a connection (a direct one or an Agent one) ----
 
     /// <summary>The folder of a connection's file and its definition; null when it keeps none (<see cref="KeepsFile"/>).</summary>
     private (string Folder, DesignerConnection Definition)? FileOf(string alias)

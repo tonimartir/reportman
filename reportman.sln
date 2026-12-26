@@ -45,6 +45,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MdToPDF", "MdToPDF\MdToPDF.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Reportman.Designer.Server", "Reportman.Designer.Server\Reportman.Designer.Server.csproj", "{9DD1337D-D238-4F1B-A28A-E449F81C5E55}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Reportman.Designer.Server.Ai", "Reportman.Designer.Server.Ai\Reportman.Designer.Server.Ai.csproj", "{6CA05E1E-B3A5-4A94-A597-D7802072CD63}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -307,6 +309,18 @@ Global
 		{9DD1337D-D238-4F1B-A28A-E449F81C5E55}.Release|x64.Build.0 = Release|Any CPU
 		{9DD1337D-D238-4F1B-A28A-E449F81C5E55}.Release|x86.ActiveCfg = Release|Any CPU
 		{9DD1337D-D238-4F1B-A28A-E449F81C5E55}.Release|x86.Build.0 = Release|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Debug|x64.Build.0 = Debug|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Debug|x86.Build.0 = Debug|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Release|x64.ActiveCfg = Release|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Release|x64.Build.0 = Release|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Release|x86.ActiveCfg = Release|Any CPU
+		{6CA05E1E-B3A5-4A94-A597-D7802072CD63}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

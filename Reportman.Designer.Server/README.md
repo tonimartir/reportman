@@ -8,8 +8,8 @@ runs in process and writes PDF without GDI, on Windows and Linux.
 
 It is the .NET counterpart of [`@reportman/designer-server`](../typescript/packages/reportman-designer-server)
 (Node.js), and the server that `<reportman-designer>` ([`typescript/designer`](../typescript/designer)) talks to in
-the Docker image `tonimartir/reportman-server`. The designer's AI goes through the host with another package, which is
-not in this repository.
+the Docker image `tonimartir/reportman-server`. The designer's copilot goes through the host with another package,
+[`Reportman.Designer.Server.Ai`](../Reportman.Designer.Server.Ai).
 
 ## Mounting it
 
