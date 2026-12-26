@@ -307,6 +307,7 @@ namespace Reportman.Reporting
                     {
                         afile.Close();
                     }
+                    CheckImageFile(memstream, avalue.AsString);
                 }
             }
             return memstream;
@@ -1154,12 +1155,49 @@ namespace Reportman.Reporting
         /// </summary>
         public static bool AllowFileFunctions;
         /// <summary>
+        /// The datasets that read a file (MyBaseFilename) and the images given by a file name may read any
+        /// file of this computer (true by default, as a desktop program runs its own reports). A server that
+        /// runs reports of others turns it off: a dataset does not read files, and a file given as an image
+        /// is only read when it is an image.
+        /// </summary>
+        public static bool AllowReportFiles = true;
+        /// <summary>
         /// The report of the evaluator was converted from Delphi (<see cref="BaseReport.ConvertedFromDelphi"/>):
         /// FORMATSTR formats with the masks of Delphi, and the operators and functions that give
         /// another result in the Delphi engine give that one (the comparisons with Null, the text of
         /// a number in STR and in a + with a text, REPLACESTR, SUBSTR, MONTHNAME, VAL, ISNUMERIC).
         /// </summary>
         public bool DelphiMasks;
+
+        internal static void CheckDatasetFile(string alias)
+        {
+            if (!AllowReportFiles)
+                throw new NamedException("The dataset " + alias + " reads a file, and the reports cannot read files here (Evaluator.AllowReportFiles)", alias);
+        }
+
+        // The file of an image: anything else is said as a file that is not there
+        private static void CheckImageFile(MemoryStream file, string fileName)
+        {
+            if (!AllowReportFiles && !IsImage(file.ToArray()))
+                throw new NamedException("File not found:" + fileName, fileName);
+        }
+
+        // BMP, JPEG, PNG, GIF, TIFF, ICO, WEBP, WMF and EMF, by how they begin
+        private static bool IsImage(byte[] b)
+        {
+            if (b.Length < 12)
+                return false;
+            return (b[0] == 'B' && b[1] == 'M' && b[6] == 0 && b[7] == 0 && b[8] == 0 && b[9] == 0)
+                || (b[0] == 0xFF && b[1] == 0xD8 && b[2] == 0xFF)
+                || (b[0] == 0x89 && b[1] == 'P' && b[2] == 'N' && b[3] == 'G' && b[4] == 0x0D && b[5] == 0x0A)
+                || (b[0] == 'G' && b[1] == 'I' && b[2] == 'F' && b[3] == '8' && (b[4] == '7' || b[4] == '9') && b[5] == 'a')
+                || (b[0] == 'I' && b[1] == 'I' && b[2] == 42 && b[3] == 0)
+                || (b[0] == 'M' && b[1] == 'M' && b[2] == 0 && b[3] == 42)
+                || (b[0] == 0 && b[1] == 0 && b[2] == 1 && b[3] == 0 && b[5] == 0)
+                || (b[0] == 'R' && b[1] == 'I' && b[2] == 'F' && b[3] == 'F' && b[8] == 'W' && b[9] == 'E' && b[10] == 'B' && b[11] == 'P')
+                || (b[0] == 0xD7 && b[1] == 0xCD && b[2] == 0xC6 && b[3] == 0x9A)
+                || (b.Length > 44 && b[0] == 1 && b[1] == 0 && b[2] == 0 && b[3] == 0 && b[40] == ' ' && b[41] == 'E' && b[42] == 'M' && b[43] == 'F');
+        }
 
         internal static void CheckFileFunctions(string name)
         {

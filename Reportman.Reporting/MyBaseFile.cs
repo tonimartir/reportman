@@ -39,6 +39,7 @@ namespace Reportman.Reporting
         /// <param name="reportFolder">The folder of the report, where a relative file is also looked for</param>
         public static DataTable Load(string alias, string basePath, string fileName, string fieldsFile, string reportFolder)
         {
+            Evaluator.CheckDatasetFile(alias);
             if (fieldsFile.Length > 0)
             {
                 string textFile = Find(alias, basePath + fileName, reportFolder, false);
