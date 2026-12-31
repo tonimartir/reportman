@@ -23,6 +23,7 @@
 //     UpdatedPageSize; int32 object count and the records (66 bytes up to 3.0, 74 from 4.0, which
 //     adds the annotation); int32 pool size in bytes and the pool; int64 size and the page stream
 
+import { fontSizeHundredthsOf } from './fontsize.js';
 import { unzlibSync, zlibSync } from 'fflate';
 import { ByteBuffer } from './bytebuffer.js';
 import { MetaFileVersion, MetaObjectType, MetaSeparator, PrinterFontsType } from './enums.js';
@@ -37,13 +38,9 @@ import {
   MetaObjectText,
 } from './metaobject.js';
 import { MetaPage } from './metapage.js';
+import { RECORD_OFFSET_3, RECORD_OFFSET_4, RECORD_SIZE_3, RECORD_SIZE_4, RECORD_SIZE_DELPHI, recordLayout, recordMark } from './metarecords.js';
 import { codeUnitsToString } from './numeric.js';
 
-/** Record size and offset of the first field after the type byte, by record version (MetaObject). */
-const RECORD_SIZE_3 = 66;
-const RECORD_SIZE_4 = 74;
-const RECORD_OFFSET_3 = 17;
-const RECORD_OFFSET_4 = 25;
 /** Length of the paper name in the page header. */
 const FORCE_PAPER_NAME_LENGTH = 61;
 
@@ -261,7 +258,9 @@ function writeObject(w: RpmfWriter, obj: MetaObject, ver: number): void {
     w.bool(obj.rightToLeft);
     w.byte(obj.printStep);
     w.bool(obj.isHtml);
-    used = 48;
+    // The last byte of the record, which was not used: always zero in the older metafiles
+    w.byte(fontSizeHundredthsOf(obj.fontSizeHundredths));
+    used = 49;
   } else if (obj instanceof MetaObjectDraw) {
     w.int32(obj.drawStyle);
     w.int32(obj.brushStyle);
@@ -321,7 +320,8 @@ function writeObject(w: RpmfWriter, obj: MetaObject, ver: number): void {
 function writePage(w: RpmfWriter, page: MetaPage): void {
   const ver = recordVersion(page.version);
   w.int32(MetaSeparator.ObjectHeader);
-  w.int32(0);
+  // How the records are written, for any engine to read them
+  w.int32(recordMark(ver === 4 ? RECORD_SIZE_4 : RECORD_SIZE_3));
   w.int32(page.orientation);
   const d = page.pageDetail;
   w.int32(d.index);
@@ -548,6 +548,7 @@ function readObject(buf: Uint8Array, index: number, ver: number): MetaObject {
     obj.rightToLeft = buf[off + 45] !== 0;
     obj.printStep = buf[off + 46] as number;
     obj.isHtml = buf[off + 47] !== 0;
+    obj.fontSizeHundredths = fontSizeHundredthsOf(buf[off + 48]) || undefined;
   } else if (obj instanceof MetaObjectDraw) {
     obj.drawStyle = int32At(buf, off);
     obj.brushStyle = int32At(buf, off + 4);
@@ -592,12 +593,27 @@ function readObject(buf: Uint8Array, index: number, ver: number): MetaObject {
   return obj;
 }
 
+/**
+ * What is after the alignment in a text of the Delphi engine (MetaObjectText.FillWide): it writes the
+ * alignment in four bytes, with the hundredths of the font size in the third one.
+ */
+function readWideText(obj: MetaObjectText, buf: Uint8Array, index: number, size: number): void {
+  const off = index + (size === RECORD_SIZE_3 ? RECORD_OFFSET_3 : RECORD_OFFSET_4);
+  // Only the last record has the HTML flag
+  const last = size === RECORD_SIZE_DELPHI;
+  obj.fontSizeHundredths = last ? fontSizeHundredthsOf(buf[off + 44]) || undefined : undefined;
+  obj.wordWrap = buf[off + 46] !== 0;
+  obj.rightToLeft = buf[off + 47] !== 0;
+  obj.printStep = buf[off + 48] as number;
+  obj.isHtml = last && buf[off + 49] !== 0;
+}
+
 /** MetaPage.LoadFromStream. */
 function readPage(r: RpmfReader, page: MetaPage): void {
   const fail = MSG_PAGE_SEPARATOR;
   if (r.int32(fail) !== MetaSeparator.ObjectHeader) throw new Error(MSG_OBJECT_SEPARATOR);
-  // Mark begin
-  r.int32(fail);
+  // How the records are written, or zero in the metafiles of older versions
+  const mark = r.int32(fail);
   if (page.version !== MetaFileVersion.MetaVersion2_2) {
     page.orientation = r.int32(fail);
     const d = page.pageDetail;
@@ -617,13 +633,18 @@ function readPage(r: RpmfReader, page: MetaPage): void {
     r.take(3, fail);
     page.updatedPageSize = r.byte(fail) !== 0;
   }
-  const ver = recordVersion(page.version);
-  const recordSize = ver === 4 ? RECORD_SIZE_4 : RECORD_SIZE_3;
   const objcount = r.int32(fail);
   if (objcount < 0) throw new Error(MSG_OBJECT_SEPARATOR);
-  const records = r.take(objcount * recordSize, fail);
+  const layout = recordLayout(r.data, r.pos, mark, objcount, page.version);
+  if (layout === undefined) throw new Error(MSG_OBJECT_SEPARATOR);
+  const ver = layout.size === RECORD_SIZE_3 ? 3 : 4;
+  const records = r.take(objcount * layout.size, fail);
   page.objects = [];
-  for (let i = 0; i < objcount; i++) page.objects.push(readObject(r.data, records + i * recordSize, ver));
+  for (let i = 0; i < objcount; i++) {
+    const obj = readObject(r.data, records + i * layout.size, ver);
+    if (layout.wide && obj instanceof MetaObjectText) readWideText(obj, r.data, records + i * layout.size, layout.size);
+    page.objects.push(obj);
+  }
 
   // String pool
   const wsize = r.int32(fail);

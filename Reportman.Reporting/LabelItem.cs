@@ -166,7 +166,7 @@ namespace Reportman.Reporting
             metaobj.LFontNameS = LFontName.Length;
             metaobj.WFontNameP = apage.AddString(WFontName);
             metaobj.WFontNameS = WFontName.Length;
-            metaobj.FontSize = FontSize;
+            metaobj.FontSizeDecimal = FontSizeDecimal;
             metaobj.BackColor = BackColor;
             metaobj.FontRotation = FontRotation;
             metaobj.FontStyle = (short)FontStyle;
@@ -195,7 +195,7 @@ namespace Reportman.Reporting
             aresult.Text = IsHtml ? EvaluateHtmlExpressions(Text) : Text;
             aresult.LFontName = LFontName;
             aresult.WFontName = WFontName;
-            aresult.FontSize = FontSize;
+            aresult.FontSizeDecimal = FontSizeDecimal;
             aresult.FontRotation = FontRotation;
             aresult.FontStyle = (short)FontStyle;
             aresult.Type1Font = Type1Font;

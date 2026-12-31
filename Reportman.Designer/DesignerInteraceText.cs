@@ -65,7 +65,7 @@ namespace Reportman.Designer
             lhints.Add("refcommontext.html");
             lcat.Add(Translator.TranslateStr(1202));
             if (lvalues != null)
-                lvalues.Add(FPrintItemText.FontSize);
+                lvalues.Add(FPrintItemText.FontSizeDecimal);
             // Font Color
             lnames.Add(Translator.TranslateStr(564));
             ltypes.Add(Translator.TranslateStr(558));
@@ -307,7 +307,7 @@ namespace Reportman.Designer
             // Font Size
             if (pname == Translator.TranslateStr(563))
             {
-                FPrintItemText.FontSize = (short)newvalue;
+                FPrintItemText.FontSizeDecimal = (double)newvalue;
                 return;
             }
             // Font Color
@@ -415,7 +415,7 @@ namespace Reportman.Designer
                 return (int)FPrintItemText.PrintStep;
             // Font Size
             if (pname == Translator.TranslateStr(563))
-                return FPrintItemText.FontSize;
+                return FPrintItemText.FontSizeDecimal;
             // Font Color
             if (pname == Translator.TranslateStr(564))
                 return FPrintItemText.FontColor;

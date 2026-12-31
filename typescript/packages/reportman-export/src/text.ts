@@ -862,6 +862,8 @@ export class TextDevice extends PrintOut {
   /** The step of a font size, when the text selects it by size (FontSizeToStep). */
   static fontSizeToStep(fontSize: number, select: PrintStepType): PrintStepType {
     if (select !== PrintStepType.BySize) return select;
+    // The step goes by the whole points
+    fontSize = Math.trunc(fontSize);
     switch (fontSize) {
       case 8:
         return PrintStepType.cpi17;

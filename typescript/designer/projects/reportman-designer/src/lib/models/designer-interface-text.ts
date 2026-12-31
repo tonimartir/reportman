@@ -58,7 +58,9 @@ export class DesignerInterfaceText extends DesignerInterfaceSizePos {
     push("lFontName", 561, 561, this.getValueString("lFontName")); // Linux Font
     push("type1Font", 562, 569, this.getValueInteger("type1Font")); // PDF Font
     push("printStep", 1039, 569, this.getValueInteger("printStep")); // Font Step
-    push("fontSize", 563, 559, this.getValueInteger("fontSize")); // Font Size
+    // Font Size, with its decimals: the inspector has an editor of numbers for this type
+    push("fontSize", 563, 559, this.getValueNumber("fontSizeDecimal"));
+    ltypes[ltypes.length - 1] = "FONTSIZE";
     push("fontColor", 564, 558, this.getValueInteger("fontColor")); // Font Color
     push("backColor", 565, 558, this.getValueBoolean("backColor")); // Background
     push("fontStyle", 566, 566, this.getValueInteger("fontStyle")); // Font Style
@@ -131,7 +133,6 @@ export class DesignerInterfaceText extends DesignerInterfaceSizePos {
       case "lFontName":
       case "type1Font":
       case "printStep":
-      case "fontSize":
       case "fontColor":
       case "fontStyle":
       case "backColor":
@@ -142,6 +143,9 @@ export class DesignerInterfaceText extends DesignerInterfaceSizePos {
       case "isHtml":
       case "singleLine":
         this.setValue(pname, newvalue);
+        return;
+      case "fontSize":
+        this.setValue("fontSizeDecimal", Number(newvalue));
         return;
       case "fontRotation":
         // The inspector works in degrees; the report keeps tenths of a degree (GetProperty divides)
@@ -162,11 +166,12 @@ export class DesignerInterfaceText extends DesignerInterfaceSizePos {
       case "vAlignment":
       case "type1Font":
       case "printStep":
-      case "fontSize":
       case "fontColor":
       case "fontStyle":
       case "backColor":
         return this.getValueInteger(pname);
+      case "fontSize":
+        return this.getValueNumber("fontSizeDecimal");
       case "wFontName":
       case "lFontName":
         return this.getValueString(pname);

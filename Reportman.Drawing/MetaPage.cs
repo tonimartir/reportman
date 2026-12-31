@@ -311,7 +311,8 @@ namespace Reportman.Drawing
             }
             int separator = (int)MetaSeparator.ObjectHeader;
             astream.Write(StreamUtil.IntToByteArray(separator), 0, 4);
-            astream.Write(StreamUtil.IntToByteArray(0), 0, 4);
+            // How the records are written, for any engine to read them
+            astream.Write(StreamUtil.IntToByteArray(MetaRecords.MarkOf(version)), 0, 4);
             int ainteger = (int)Orientation;
             astream.Write(StreamUtil.IntToByteArray(ainteger), 0, 4);
             astream.Write(StreamUtil.IntToByteArray(PageDetail.Index), 0, 4);
@@ -353,16 +354,12 @@ namespace Reportman.Drawing
             byte[] buf = new byte[61];
             int i;
             MetaSeparator separator = MetaSeparator.ObjectHeader;
-            int version = 3;
-            if (Version >= MetaFile.MetaFileVersion.MetaVersion4_0)
-            {
-                version = 4;
-            }
             ReadBuf(astream, ref buf, 4);
             if (StreamUtil.ByteArrayToInt(buf, 4) != (int)separator)
                 throw new Exception(Translator.TranslateStr(523));
-            // Mark begin
+            // How the records are written, or zero in the metafiles of older versions
             ReadBuf(astream, ref buf, 4);
+            int mark = StreamUtil.ByteArrayToInt(buf, 4);
             if (Version != MetaFile.MetaFileVersion.MetaVersion2_2)
             {
                 ReadBuf(astream, ref buf, 4);
@@ -392,31 +389,32 @@ namespace Reportman.Drawing
                 ReadBuf(astream, ref buf, 1);
                 UpdatedPageSize = StreamUtil.ByteArrayToInt(buf, 1) != 0;
             }
-            int RECORD_SIZE = MetaObject.GetRECORD_SIZE(version);
             ReadBuf(astream, ref buf, 4);
             int objcount = StreamUtil.ByteArrayToInt(buf, 4);
             if (objcount < 0)
                 throw new Exception(Translator.TranslateStr(523));
-            buf = new byte[objcount * RECORD_SIZE];
-            ReadBuf(astream, ref buf, objcount * RECORD_SIZE);
+            var source = new ReadAheadStream(astream);
+            MetaRecords records = MetaRecords.Read(source, mark, objcount, Version);
 
             Objects.Clear();
             for (i = 0; i < objcount; i++)
             {
-                MetaObject obj = MetaObject.CreateFromBuf(buf, i * RECORD_SIZE, version);
-                obj.FillFromBuf(buf, i * RECORD_SIZE, version);
+                MetaObject obj = MetaObject.CreateFromBuf(records.Data, i * records.Size, records.Version);
+                obj.FillFromBuf(records.Data, i * records.Size, records.Version);
+                if (records.Wide && obj is MetaObjectText)
+                    ((MetaObjectText)obj).FillWide(records.Data, i * records.Size, records.Size);
                 Objects.Add(obj);
             }
 
 
             // String pool
             buf = new byte[5];
-            ReadBuf(astream, ref buf, 4);
+            source.ReadExact(buf, 0, 4);
             int wsize = StreamUtil.ByteArrayToInt(buf, 4);
             if (wsize < 0)
                 throw new Exception(Translator.TranslateStr(523));
             buf = new byte[wsize];
-            ReadBuf(astream, ref buf, wsize);
+            source.ReadExact(buf, 0, wsize);
             if (FPool.Length < wsize)
             {
                 FPool = new char[wsize];
@@ -457,14 +455,14 @@ namespace Reportman.Drawing
             // Read Stream
             // Stream
             buf = new byte[9];
-            ReadBuf(astream, ref buf, 8);
+            source.ReadExact(buf, 0, 8);
             long asize = StreamUtil.ByteArrayToLong(buf, 8);
             if (asize < 0)
                 throw new Exception(Translator.TranslateStr(523));
             if (asize > 0)
             {
                 buf = new byte[asize];
-                ReadBuf(astream, ref buf, (int)asize);
+                source.ReadExact(buf, 0, (int)asize);
                 FMemStream = new MemoryStream((int)asize);
                 FMemStream.Write(buf, 0, (int)asize);
             }

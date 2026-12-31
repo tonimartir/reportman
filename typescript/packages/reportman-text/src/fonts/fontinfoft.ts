@@ -1101,7 +1101,7 @@ export class FontInfoFt implements FontInfoProvider {
                 const fallbackFont = new PDFFont();
                 fallbackFont.unixFamilyNames = pdfFont.unixFamilyNames;
                 fallbackFont.name = pdfFont.name;
-                fallbackFont.size = roundNet(activeSize);
+                fallbackFont.size = activeSize;
                 fallbackFont.color = pdfFont.color;
                 fallbackFont.bold = tempFont.bold;
                 fallbackFont.italic = tempFont.italic;

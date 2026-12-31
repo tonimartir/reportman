@@ -43,6 +43,7 @@ const selection = [
   { from: 'run', name: 'invoices-range' }, // a sample with parameters
   { from: 'run', name: 'contacts-es' }, // another culture, accented texts
   { from: 'run', name: 'labels' }, // columns
+  { from: 'run', name: 'font-size-plain' }, // font sizes with decimals
   { from: 'chart', name: 'monthly-sales-range' }, // a chart sample
   { from: 'chart', name: 'ch-inf-bar' }, // a synthetic chart
   { from: 'barcode', name: 'bc-code128' }, // barcodes

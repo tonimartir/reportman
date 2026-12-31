@@ -299,9 +299,9 @@ namespace Reportman.Drawing
                                 System.Reflection.BindingFlags.SetProperty,
                                 null, shfont, param1);
                         }
-                        if (objt.FontSize != FontSize)
+                        if (objt.FontSizeDecimal != FontSize)
                         {
-                            param1[0] = objt.FontSize;
+                            param1[0] = objt.FontSizeDecimal;
                             shfont.GetType().InvokeMember("Size",
                                 System.Reflection.BindingFlags.SetProperty,
                                 null, shfont, param1);

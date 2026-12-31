@@ -226,9 +226,9 @@ namespace Reportman.Drawing
                         {
                             cell.Style.Font.FontName = nfontname;
                         }
-                        if (objt.FontSize != FontSize)
+                        if (objt.FontSizeDecimal != FontSize)
                         {
-                            cell.Style.Font.FontSize = objt.FontSize;
+                            cell.Style.Font.FontSize = objt.FontSizeDecimal;
                         }
                         acolor = GraphicUtils.ColorFromInteger(objt.FontColor);
                         if (acolor.ToArgb() != Color.Black.ToArgb())

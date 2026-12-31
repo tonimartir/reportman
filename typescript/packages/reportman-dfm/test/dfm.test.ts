@@ -5,6 +5,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { ansiUpperCase } from '../src/ansi-upper.js';
@@ -48,6 +49,14 @@ describe('@reportman/dfm: the XML of Delphi, byte for byte', () => {
       expect(problems.slice(0, 12).join('\n\n')).toBe('');
     });
   }
+
+  // test/fixtures/font-size.json.gz: ft-font-size.rep of @reportman/engine, saved by Delphi in each form
+  it('converts the font sizes with decimals (FontSizeHundredths)', () => {
+    const saved = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(here, 'fixtures/font-size.json.gz'))).toString()) as Record<string, string>;
+    expect(saved.xml).toContain('<FONTSIZE type="Integer" hundredths="50">7</FONTSIZE>');
+    for (const form of [Buffer.from(saved.text!, 'latin1'), Buffer.from(saved.binary!, 'base64')])
+      expect(firstDifference(saved.xml!, ascii(dfmToXml(form)))).toBe('the same');
+  });
 
   it('converts the DFM reports saved by older versions of Delphi', () => {
     const problems: string[] = [];

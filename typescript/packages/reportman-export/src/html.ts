@@ -8,6 +8,7 @@ import {
   ImageDrawStyleType,
   MetaObjectType,
   ShapeType,
+  fontSizeText,
   type MetaFile,
   type MetaObject,
   type MetaObjectDraw,
@@ -115,7 +116,7 @@ function objectToStyle(page: MetaPage, obj: MetaObject): string {
     s += 'COLOR:' + htmlColor(text.fontColor) + ';';
     if (text.transparent) s += 'BACKGROUND-COLOR:TRANSPARENT;';
     else s += 'BACKGROUND-COLOR:' + htmlColor(text.backColor) + ';';
-    s += 'FONT-SIZE:' + String(text.fontSize) + 'PT;';
+    s += 'FONT-SIZE:' + fontSizeText(text.fontSizeDecimal) + 'PT;';
     s += (text.fontStyle & 1) > 0 ? 'FONT-WEIGHT:BOLD;' : 'FONT-WEIGHT:NORMAL;';
     s += (text.fontStyle & 2) > 0 ? 'FONT-STYLE:ITALIC;' : 'FONT-STYLE:NORMAL;';
     // Delphi parity: an underlined text gets both decorations, the second one (NONE, or the

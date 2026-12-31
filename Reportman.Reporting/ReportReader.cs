@@ -41,7 +41,7 @@ namespace Reportman.Reporting
         BaseReport areport;
         string astring;
         int position;
-        string propname, proptype, propsize;
+        string propname, proptype, propsize, prophundredths;
         string propvalue;
         string compclass;
         NumberFormatInfo numberformat;
@@ -411,6 +411,14 @@ namespace Reportman.Reporting
 
             IntReadFromString();
         }
+        // The hundredths of a point of a font size, an attribute of its FONTSIZE: the older engines ignore it
+        // and read the whole points, while an element of its own is an error for them
+        internal const string HundredthsAttribute = "hundredths=\"";
+        private short GetHundredths()
+        {
+            int value;
+            return int.TryParse(prophundredths, NumberStyles.None, CultureInfo.InvariantCulture, out value) ? FontSizes.Hundredths(value) : (short)0;
+        }
         private void FindNextName()
         {
             int abegin, aend;
@@ -421,6 +429,7 @@ namespace Reportman.Reporting
             propname = "";
             proptype = "";
             propsize = "";
+            prophundredths = "";
             abegin = 0;
             aend = 0;
             while (position < astring.Length)
@@ -470,6 +479,15 @@ namespace Reportman.Reporting
                 if (endpos <= 0)
                     InvalidFormatException();
                 proptype = proptype.Substring(0, endpos);
+            }
+            typepos = props.IndexOf(HundredthsAttribute, StringComparison.Ordinal);
+            if (typepos >= 0)
+            {
+                prophundredths = props.Substring(typepos + HundredthsAttribute.Length);
+                endpos = prophundredths.IndexOf('"');
+                if (endpos < 0)
+                    InvalidFormatException();
+                prophundredths = prophundredths.Substring(0, endpos);
             }
             propvalue = "";
             StringBuilder avalue = new StringBuilder("");
@@ -973,6 +991,7 @@ namespace Reportman.Reporting
                     break;
                 case "FONTSIZE":
                     areport.FontSize = (short)GetAsInteger();
+                    areport.FontSizeHundredths = GetHundredths();
                     break;
                 case "FONTROTATION":
                     areport.FontRotation = (short)GetAsInteger();
@@ -1662,6 +1681,7 @@ namespace Reportman.Reporting
                         break;
                     case "FONTSIZE":
                         compt.FontSize = (short)GetAsInteger();
+                        compt.FontSizeHundredths = GetHundredths();
                         assigned = true;
                         break;
                     case "FONTROTATION":
@@ -2297,6 +2317,15 @@ namespace Reportman.Reporting
             string astring = "<" + propname + " type=\"Integer\">" + propvalue.ToString() + "</" + propname + ">";
             StreamUtil.SWriteLine(astream, astring);
         }
+        // The whole points as always, and the hundredths of a point only when there are any
+        private static void WriteFontSize(short size, short hundredths, Stream astream)
+        {
+            if (hundredths == 0)
+                WritePropertyI("FONTSIZE", size, astream);
+            else
+                StreamUtil.SWriteLine(astream, "<FONTSIZE type=\"Integer\" " + ReportReader.HundredthsAttribute +
+                    hundredths.ToString(CultureInfo.InvariantCulture) + "\">" + size.ToString(CultureInfo.InvariantCulture) + "</FONTSIZE>");
+        }
         private static void WritePropertyBool(string propname, bool propvalue, Stream astream)
         {
             string astring = "<" + propname + " type=\"Boolean\">" + RpBoolToStr(propvalue) + "</" + propname + ">";
@@ -2385,7 +2414,7 @@ namespace Reportman.Reporting
             WritePropertyBool("REPORTACTIONDRAWERAFTER", areport.ActionAfter, astream);
             WritePropertyBool("PREVIEWABOUT", areport.PreviewAbout, astream);
             WritePropertyI("TYPE1FONT", (int)areport.Type1Font, astream);
-            WritePropertyI("FONTSIZE", areport.FontSize, astream);
+            WriteFontSize(areport.FontSize, areport.FontSizeHundredths, astream);
             WritePropertyI("FONTROTATION", areport.FontRotation, astream);
             WritePropertyI("FONTSTYLE", areport.FontStyle, astream);
             WritePropertyI("FONTCOLOR", areport.FontColor, astream);
@@ -2508,7 +2537,7 @@ namespace Reportman.Reporting
                     bidi = 1;
                 WritePropertyI("BIDIMODE", bidi, astream);
                 WritePropertyI("TYPE1FONT", (int)compt.Type1Font, astream);
-                WritePropertyI("FONTSIZE", compt.FontSize, astream);
+                WriteFontSize(compt.FontSize, compt.FontSizeHundredths, astream);
                 WritePropertyI("FONTROTATION", compt.FontRotation, astream);
                 WritePropertyI("FONTSTYLE", compt.FontStyle, astream);
                 WritePropertyI("FONTCOLOR", compt.FontColor, astream);

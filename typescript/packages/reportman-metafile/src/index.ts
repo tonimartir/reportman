@@ -22,6 +22,7 @@ export { MetaPage, MetaPages, PageSizeDetail } from './metapage.js';
 export { MetaFile, EmbeddedFile } from './metafile.js';
 export { writeRpmf, readRpmf } from './rpmf.js';
 export type { TotalPage, IntegerFormatter, TextExtentDevice } from './metafile.js';
+export { fontSizeHundredthsOf, fontSizeText, joinFontSize, splitFontSize } from './fontsize.js';
 export { newTextObjectStruct, textObjectFromMetaObjectText, newLineInfo, lineAlignment } from './textobject.js';
 export type { TextObjectStruct, LineInfo } from './textobject.js';
 export { PrintOut } from './printout.js';

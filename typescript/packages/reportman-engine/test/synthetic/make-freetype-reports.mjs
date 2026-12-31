@@ -32,6 +32,9 @@ function enc(value) {
 function prop(name, value) {
   if (typeof value === 'boolean') return `<${name} type="Boolean">${value ? 'True' : 'False'}</${name}>`;
   if (typeof value === 'number') {
+    // The hundredths of a point of a font size are an attribute of its whole points
+    if (name === 'FONTSIZE' && !Number.isInteger(value))
+      return `<FONTSIZE type="Integer" hundredths="${Math.round((value % 1) * 100)}">${Math.trunc(value)}</FONTSIZE>`;
     if (Number.isInteger(value)) return `<${name} type="Integer">${value}</${name}>`;
     return `<${name} type="Double">${value}</${name}>`;
   }
@@ -361,6 +364,30 @@ const LOREM =
       ], { PRINTONLYIFDATAAVAILABLE: false }),
     ],
   });
+}
+
+// Font sizes with decimals: the ones of the items, and the ones of the HTML texts, alone and with other
+// sizes in the same line, underlined, with a background, rotated, wrapped and in several pages.
+{
+  const c = [];
+  const html = { ISHTML: true, WIDTH: 5000, HEIGHT: 300 };
+  [7.5, 8.25, 9.75, 10.01, 13.5, 0.5].forEach((FONTSIZE, i) => {
+    c.push(label('Size ' + FONTSIZE + ' AVAWAY', { POSX: 0, POSY: i * 320, WIDTH: 3400, FONTSIZE }));
+    c.push(label('Html <b>' + FONTSIZE + '</b>', { ...html, POSX: 3600, POSY: i * 320, WIDTH: 3400, FONTSIZE }));
+    c.push(expr("'Expression ' + '" + FONTSIZE + "'", { POSX: 7200, POSY: i * 320, WIDTH: 3400, FONTSIZE, FONTSTYLE: 4 }));
+  });
+  const size = (value, text) => `<span style="font-size:${value}">${text}</span>`;
+  c.push(label('a ' + size('7.5pt', 'seven and a half') + ' b ' + size('10.5px', 'ten and a half') + ' c', { ...html, POSY: 2000 }));
+  c.push(label(size('small', 'small') + ' ' + size('x-small', 'x-small') + ' ' + size('xx-small', 'xx-small') + ' ' + size('large', 'large') + ' ' + size('9.96pt', '9.96'), { ...html, POSX: 5400, POSY: 2000 }));
+  c.push(label('<u>under ' + size('7.5pt', 'line') + '</u> <s>strike ' + size('15.5pt', 'out') + '</s>', { ...html, POSY: 2400, FONTSIZE: 11.5 }));
+  c.push(label('back <span style="background-color:#ffff00;font-size:12.5pt">ground</span>', { ...html, POSX: 5400, POSY: 2400 }));
+  c.push(label('rotated ' + size('7.5pt', 'thirty'), { ...html, POSY: 4000, WIDTH: 2500, FONTROTATION: 300, FONTSIZE: 9.5 }));
+  c.push(label('rotated text', { POSX: 3000, POSY: 4000, WIDTH: 2500, FONTROTATION: 300, FONTSIZE: 9.5, FONTSTYLE: 4 }));
+  c.push(label(LOREM, { POSX: 5400, POSY: 3000, WIDTH: 3400, HEIGHT: 1400, WORDWRAP: true, ALIGNMENT: 3, FONTSIZE: 7.75 }));
+  c.push(label(size('8.5pt', LOREM), { ...html, POSY: 4600, WIDTH: 3400, HEIGHT: 1600, WORDWRAP: true, ALIGNMENT: 4 }));
+  sheet('ft-font-size.rep', c, { height: 6500 });
+  // Without HTML, for the standard fonts of the PDF (run-cases.json)
+  sheet('font-size-plain.rep', c.filter((item) => !item.includes('<ISHTML type="Boolean">True')), { height: 6500 });
 }
 
 // The colors behind the texts of an HTML text (background-color): aligned, wrapped, rotated, right to

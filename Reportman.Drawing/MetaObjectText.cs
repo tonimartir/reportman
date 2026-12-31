@@ -21,8 +21,10 @@ namespace Reportman.Drawing
         public int WFontNameP;
         /// <summary>Linux Font Name length</summary>
         public int WFontNameS;
-        /// <summary>Font size in points</summary>
+        /// <summary>Whole points of the font size</summary>
         public short FontSize;
+        /// <summary>Hundredths of a point of the font size, from 0 to 99</summary>
+        public short FontSizeHundredths;
         /// <summary>Font rotation in degrees</summary>
         public short FontRotation;
         /// <summary>Integer representing the font style</summary>
@@ -47,6 +49,20 @@ namespace Reportman.Drawing
         public PrintStepType PrintStep;
         /// <summary>True if text represents HTML</summary>
         public bool IsHtml;
+        /// <summary>Font size in points, with its decimals: <see cref="FontSize"/> and
+        /// <see cref="FontSizeHundredths"/></summary>
+        [System.Runtime.Serialization.IgnoreDataMember]
+        public double FontSizeDecimal
+        {
+            get { return FontSizes.Join(FontSize, FontSizeHundredths); }
+            set { FontSizes.Split(value, out FontSize, out FontSizeHundredths); }
+        }
+        /// <summary>The hundredths are written as JSON only when there are any</summary>
+        /// <returns>True when the size has decimals</returns>
+        public bool ShouldSerializeFontSizeHundredths()
+        {
+            return FontSizeHundredths != 0;
+        }
         /// <summary>
         /// Fill the values of a MetaObjectText, loading it from a binary buffer
         /// </summary>
@@ -76,6 +92,25 @@ namespace Reportman.Drawing
             RightToLeft = buf[index + RECORD_OFFSET + 45] != 0;
             PrintStep = (PrintStepType)buf[index + RECORD_OFFSET + 46];
             IsHtml = buf[index + RECORD_OFFSET + 47] != 0;
+            // The last byte of the record, which was not used: always zero in the older metafiles
+            FontSizeHundredths = FontSizes.Hundredths(buf[index + RECORD_OFFSET + 48]);
+        }
+        /// <summary>
+        /// Fills again what is after the alignment, from a record of the Delphi engine: it writes the
+        /// alignment in four bytes, with the hundredths of the font size in the third one
+        /// </summary>
+        /// <param name="buf">Buffer containing information in binary format</param>
+        /// <param name="index">Index to begin read in the buffer</param>
+        /// <param name="size">Size of the record: only the last one has the HTML flag</param>
+        internal void FillWide(byte[] buf, int index, int size)
+        {
+            int fields = index + (size == RECORD_SIZE_3 ? RECORD_OFFSET_3 : RECORD_OFFSET_4);
+            bool last = size == MetaRecords.RECORD_SIZE_DELPHI;
+            FontSizeHundredths = last ? FontSizes.Hundredths(buf[fields + 44]) : (short)0;
+            WordWrap = buf[fields + 46] != 0;
+            RightToLeft = buf[fields + 47] != 0;
+            PrintStep = (PrintStepType)buf[fields + 48];
+            IsHtml = last && buf[fields + 49] != 0;
         }
         /// <summary>
         /// Save the information of the object into a stream
@@ -106,7 +141,8 @@ namespace Reportman.Drawing
             astream.Write(StreamUtil.BoolToByteArray(RightToLeft), 0, 1);
             astream.Write(StreamUtil.ByteToByteArray((byte)PrintStep), 0, 1);
             astream.Write(StreamUtil.BoolToByteArray(IsHtml), 0, 1);
-            astream.Write(emptybuf, 0, RECORD_SIZE - 48 - RECORD_OFFSET);
+            astream.Write(StreamUtil.ByteToByteArray((byte)FontSizeHundredths), 0, 1);
+            astream.Write(emptybuf, 0, RECORD_SIZE - 49 - RECORD_OFFSET);
         }
     }
 }

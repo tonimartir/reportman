@@ -1,3 +1,4 @@
+import { fontSizeHundredthsOf, HUNDREDTHS_ATTRIBUTE } from "../models/font-size.js";
 import { zlibSync } from "fflate";
 import { Report } from "../models/report.js";
 import { Section } from "../models/section.js";
@@ -216,6 +217,12 @@ class XmlLines {
   I(name: string, value: unknown): void {
     this.line("<" + name + ' type="Integer">' + intText(value, name) + "</" + name + ">");
   }
+  /** The whole points as always, and the hundredths of a point only when there are any. */
+  fontSize(size: number, hundredths?: number): void {
+    const h = fontSizeHundredthsOf(hundredths);
+    if (h === 0) this.I("FONTSIZE", size);
+    else this.line('<FONTSIZE type="Integer" ' + HUNDREDTHS_ATTRIBUTE + h + '">' + intText(size, "FONTSIZE") + "</FONTSIZE>");
+  }
   B(name: string, value: unknown): void {
     this.line("<" + name + ' type="Boolean">' + (value ? "True" : "False") + "</" + name + ">");
   }
@@ -329,7 +336,7 @@ function writeReportProps(w: XmlLines, rp: Report): void {
   w.B("REPORTACTIONDRAWERAFTER", rp.actionAfter);
   w.B("PREVIEWABOUT", rp.previewAbout);
   w.I("TYPE1FONT", rp.type1Font);
-  w.I("FONTSIZE", rp.fontSize);
+  w.fontSize(rp.fontSize, rp.fontSizeHundredths);
   w.I("FONTROTATION", rp.fontRotation);
   w.I("FONTSTYLE", rp.fontStyle);
   w.I("FONTCOLOR", rp.fontColor);
@@ -756,7 +763,7 @@ function writeComponent(w: XmlLines, comp: PrintPosItem, report: Report | undefi
     // As the Delphi xml writer: Partial when right to left (also BidiFull, kept by BIDIMODES).
     w.I("BIDIMODE", rightToLeft ? 1 : 0);
     w.I("TYPE1FONT", compt.type1Font);
-    w.I("FONTSIZE", compt.fontSize);
+    w.fontSize(compt.fontSize, compt.fontSizeHundredths);
     w.I("FONTROTATION", compt.fontRotation);
     w.I("FONTSTYLE", compt.fontStyle);
     w.I("FONTCOLOR", compt.fontColor);

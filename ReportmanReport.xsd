@@ -241,6 +241,8 @@
       </xs:simpleType>
     </xs:attribute>
     <xs:attribute name="size" type="xs:integer" use="optional"/>
+    <!-- FONTSIZE only: the hundredths of a point of the size (1 to 99), when it has decimals -->
+    <xs:attribute name="hundredths" type="xs:integer" use="optional"/>
   </xs:complexType>
 
   <!-- ============================================================ -->

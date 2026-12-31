@@ -593,7 +593,7 @@ export class PreviewCanvas extends TextCanvas {
           font.bold = newBold;
           font.italic = newItalic;
           font.style = (newBold ? 1 : 0) + (newItalic ? 2 : 0) + (font.underline ? 4 : 0) + (font.strikeOut ? 8 : 0);
-          font.size = Math.trunc(newFontSize);
+          font.size = newFontSize;
           this.updateFonts();
           adata = this.getTTFontData();
           actualFontFamily = newFontFamily;
@@ -661,7 +661,7 @@ export class PreviewCanvas extends TextCanvas {
         font.bold = originalBold;
         font.italic = originalItalic;
         font.style = (originalBold ? 1 : 0) + (originalItalic ? 2 : 0) + (font.underline ? 4 : 0) + (font.strikeOut ? 8 : 0);
-        font.size = Math.trunc(originalFontSize);
+        font.size = originalFontSize;
         this.updateFonts();
       }
     }

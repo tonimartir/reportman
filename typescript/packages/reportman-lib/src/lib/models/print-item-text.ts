@@ -1,3 +1,4 @@
+import { joinFontSize, splitFontSize } from "./font-size.js";
 import {
   PDFFontType,
   FontStyle,
@@ -25,7 +26,10 @@ export class PrintItemText extends PrintPosItem {
   public wFontName = "Arial";
   public lFontName = "Helvetica";
   public type1Font = PDFFontType.Helvetica;
+  /** Whole points of the font size; the whole size, to read it or to set it, is fontSizeDecimal. */
   public fontSize = 10;
+  /** Hundredths of a point of the font size, 1 to 99: undefined, and not written, without decimals. */
+  public fontSizeHundredths?: number;
   public fontRotation = 0;
   public fontStyle = FontStyle.None;
   public fontColor = 0x000000;
@@ -53,6 +57,16 @@ export class PrintItemText extends PrintPosItem {
    * language n. Declared after rightToLeft, as the engine orders it last in its JSON.
    */
   public bidiModes: string[] = [];
+
+  /** The font size in points with its decimals, two at most. */
+  public get fontSizeDecimal(): number {
+    return joinFontSize(this.fontSize, this.fontSizeHundredths);
+  }
+  public set fontSizeDecimal(value: number) {
+    const parts = splitFontSize(value);
+    this.fontSize = parts.size;
+    this.fontSizeHundredths = parts.hundredths || undefined;
+  }
 
   /** The index of a report language in bidiModes, as the engine computes it: language + 1, 0 out of range. */
   public static bidiLanguageIndex(language: number): number {

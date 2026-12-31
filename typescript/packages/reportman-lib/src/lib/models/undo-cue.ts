@@ -417,7 +417,9 @@ export class UndoCue {
       }
       // The engine (the cloud's design library, Delphi, C#) names properties as it declares them
       // (FontStyle); this model uses camelCase (fontStyle). The operation applies to the real one.
-      const propName = resolvePropertyName(item, prop.propertyName!);
+      let propName = resolvePropertyName(item, prop.propertyName!);
+      // The size of a font is recorded as fontSize, with its decimals if it has any
+      if (propName === "fontSize" && "fontSizeDecimal" in item && typeof value === "number") propName = "fontSizeDecimal";
       (item as any)[propName] = value;
     }
   }

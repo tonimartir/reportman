@@ -250,7 +250,7 @@ namespace Reportman.Reporting
             aobj.FontColor = FontColor;
             aobj.FontRotation = FontRotation;
             aobj.Type1Font = Type1Font;
-            aobj.FontSize = FontSize;
+            aobj.FontSizeDecimal = FontSizeDecimal;
             aobj.FontStyle = (short)FontStyle;
             // The page counts are written into their text later: each one in a place of its own (shared,
             // the last one written was the text of all the counts of the page)
@@ -934,7 +934,7 @@ namespace Reportman.Reporting
             aresult.Text = GetText();
             aresult.LFontName = LFontName;
             aresult.WFontName = WFontName;
-            aresult.FontSize = FontSize;
+            aresult.FontSizeDecimal = FontSizeDecimal;
             aresult.FontRotation = FontRotation;
             aresult.FontStyle = (short)FontStyle;
             aresult.Type1Font = Type1Font;

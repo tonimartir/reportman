@@ -1,4 +1,4 @@
-import { AlignmentFlags, ByteBuffer, PDFConformanceType, PDFFontType, convertToInt32, intDiv, lineAlignment, roundHalfEven, toInt32 } from '@reportman/metafile';
+import { AlignmentFlags, ByteBuffer, PDFConformanceType, PDFFontType, convertToInt32, fontSizeText, intDiv, lineAlignment, roundHalfEven, toInt32 } from '@reportman/metafile';
 import type { LineInfo, Rectangle } from '@reportman/metafile';
 import { getBitmapInfo, getJpegInfo } from './bitmaputil.js';
 import { decodeImageForPdf } from './imagecodec.js';
@@ -453,7 +453,7 @@ export class PDFCanvas extends TextCanvas {
         font.bold = newBold;
         font.italic = newItalic;
         font.style = (newBold ? 1 : 0) + (newItalic ? 2 : 0) + (font.underline ? 4 : 0) + (font.strikeOut ? 8 : 0);
-        font.size = Math.trunc(newFontSize);
+        font.size = newFontSize;
         this.updateFonts();
         adata = this.getTTFontData();
         actualFontFamily = newFontFamily;
@@ -469,7 +469,7 @@ export class PDFCanvas extends TextCanvas {
           ? faceData.objectName
           : type1FontToPdfFontName(font.name, font.italic, font.bold, font.getFontFamilyKey(), font.style, this.file.pdfConformance);
       if (recursoDelGlifo !== recursoEmitido || font.size !== tamanoEmitido) {
-        result += '/F' + recursoDelGlifo + ' ' + String(font.size) + ' Tf' + eol;
+        result += '/F' + recursoDelGlifo + ' ' + fontSizeText(font.size) + ' Tf' + eol;
         recursoEmitido = recursoDelGlifo;
         tamanoEmitido = font.size;
       }
@@ -496,7 +496,7 @@ export class PDFCanvas extends TextCanvas {
       font.bold = originalBold;
       font.italic = originalItalic;
       font.style = (originalBold ? 1 : 0) + (originalItalic ? 2 : 0) + (font.underline ? 4 : 0) + (font.strikeOut ? 8 : 0);
-      font.size = Math.trunc(originalFontSize);
+      font.size = originalFontSize;
       this.updateFonts();
       adata = this.getTTFontData();
     }
@@ -545,7 +545,7 @@ export class PDFCanvas extends TextCanvas {
         '/F' +
           type1FontToPdfFontName(fnt.name, fnt.italic, fnt.bold, fnt.getFontFamilyKey(), fnt.style, this.pdfConformance) +
           ' ' +
-          String(fnt.size) +
+          fontSizeText(fnt.size) +
           ' Tf',
       );
       if (shapedOutput)

@@ -87,7 +87,7 @@ const REPORT: ClassDef = {
   PrinterSelect: E('TRpPrinterSelect'), SubReports: C, DataInfo: C, DatabaseInfo: C, Params: C, Language: I, Copies: I,
   CollateCopies: B, TwoPass: B, PrinterFonts: E('TRpPrinterFontsOption'), PrintOnlyIfDataAvailable: B,
   StreamFormat: E('TRpStreamFormat'), ReportAction: { kind: 'set', enum: 'TRpReportAction' }, PreviewAbout: B,
-  Type1Font: E('TRpType1Font'), FontSize: I, FontRotation: I, FontStyle: I, FontColor: I, BackColor: I, Transparent: B,
+  Type1Font: E('TRpType1Font'), FontSize: I, FontSizeHundredths: I, FontRotation: I, FontStyle: I, FontColor: I, BackColor: I, Transparent: B,
   CutText: B, Alignment: I, VAlignment: I, WordWrap: B, SingleLine: B, 'BidiModes.Strings': L, MultiPage: B,
   PrintStep: E('TRpSelectFontStep'), PaperSource: I, Duplex: I, ForcePaperName: S, LinesPerInch: I,
   PDFConformance: E('TPDFConformanceType'), PDFCompressed: B, DocAuthor: S, DocTitle: S, DocSubject: S, DocProducer: S,
@@ -98,7 +98,7 @@ const REPORT: ClassDef = {
 const COMMON: ClassDef = { Width: I, Height: I, PrintCondition: S, DoBeforePrint: S, DoAfterPrint: S };
 const POS: ClassDef = { ...COMMON, PosX: I, PosY: I, Align: E('TRpPosAlign'), AnnotationExpression: S };
 const TEXT: ClassDef = {
-  ...POS, Type1Font: E('TRpType1Font'), FontSize: I, FontRotation: I, FontStyle: I, FontColor: I, BackColor: I, Transparent: B,
+  ...POS, Type1Font: E('TRpType1Font'), FontSize: I, FontSizeHundredths: I, FontRotation: I, FontStyle: I, FontColor: I, BackColor: I, Transparent: B,
   CutText: B, Alignment: I, VAlignment: I, WordWrap: B, WordBreak: B, InterLine: I, SingleLine: B, 'BidiModes.Strings': L,
   MultiPage: B, PrintStep: E('TRpSelectFontStep'), IsHtml: B, WFontName: S, LFontName: S,
 };
@@ -698,7 +698,7 @@ function writeReportProps(out: XmlOut, p: Props, language: number): void {
   out.bool('REPORTACTIONDRAWERAFTER', actions.includes('rpDrawerAfter'));
   out.bool('PREVIEWABOUT', p.bool('PreviewAbout', true));
   out.int('TYPE1FONT', p.ord('Type1Font', 0));
-  out.int('FONTSIZE', p.int('FontSize', 10));
+  out.fontSize(p.int('FontSize', 10), p.int('FontSizeHundredths', 0));
   out.int('FONTROTATION', p.int('FontRotation', 0));
   out.int('FONTSTYLE', p.int('FontStyle', 0));
   out.int('FONTCOLOR', p.int('FontColor', 0));
@@ -918,7 +918,7 @@ function writeComponent(out: XmlOut, c: Component, bidiIndex: number, identifier
     const rightToLeft = mode === 'BidiPartial' || mode === 'BidiFull';
     out.int('BIDIMODE', rightToLeft ? 1 : 0);
     out.int('TYPE1FONT', p.ord('Type1Font', 0));
-    out.int('FONTSIZE', p.int('FontSize', 10));
+    out.fontSize(p.int('FontSize', 10), p.int('FontSizeHundredths', 0));
     out.int('FONTROTATION', p.int('FontRotation', 0));
     out.int('FONTSTYLE', p.int('FontStyle', 0));
     out.int('FONTCOLOR', p.int('FontColor', 0));

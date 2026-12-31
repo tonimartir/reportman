@@ -199,6 +199,10 @@ namespace Reportman.Designer
                     {
                         nrow["TYPEENUM"] = System.Convert.ToInt32(ObjectInspectorCellType.MultilineText);
                     }
+                    if ((obj is DesignerInterfaceText) && (pnames[i] == Translator.TranslateStr(563)))
+                    {
+                        nrow["TYPEENUM"] = System.Convert.ToInt32(ObjectInspectorCellType.FontSize);
+                    }
 
                     if (pvalues != null)
                     {

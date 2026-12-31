@@ -340,7 +340,7 @@ export class CanvasPreview {
         font.name = obj.type1Font;
         if (meta.printerFonts === PrinterFontsType.Recalculate && meta.pdfConformance !== PDFConformanceType.PDF_A_3 && font.name !== PDFFontType.Embedded)
           font.name = PDFFontType.Linked;
-        font.size = obj.fontSize;
+        font.size = obj.fontSizeDecimal;
         font.color = obj.fontColor;
         font.bold = (obj.fontStyle & 1) > 0;
         font.italic = (obj.fontStyle & 2) > 0;

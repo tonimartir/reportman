@@ -131,6 +131,12 @@ export class XmlOut {
     this.parts.push(`<${name} type="Integer">${value.toString()}</${name}>${CRLF}`);
   }
 
+  /** WriteFontSize: the hundredths of a point are an attribute, only when there are any. */
+  fontSize(size: number, hundredths: number): void {
+    if (hundredths > 0 && hundredths < 100) this.parts.push(`<FONTSIZE type="Integer" hundredths="${hundredths}">${size}</FONTSIZE>${CRLF}`);
+    else this.int('FONTSIZE', size);
+  }
+
   /** WritePropertyD. */
   double(name: string, value: number): void {
     this.parts.push(`<${name} type="Double">${delphiFloatToStr(value)}</${name}>${CRLF}`);

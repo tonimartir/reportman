@@ -1051,7 +1051,7 @@ namespace Reportman.Designer
         }
         private void DrawTextObject(Graphics gr, Rectangle nrec, PrintItemText textitem, string ntext)
         {
-            using (Font font = new Font(textitem.WFontName, (float)textitem.FontSize * (float)FDrawScale, Reportman.Drawing.Windows.GraphicUtils.FontStyleFromInteger(textitem.FontStyle)))
+            using (Font font = new Font(textitem.WFontName, (float)textitem.FontSizeDecimal * (float)FDrawScale, Reportman.Drawing.Windows.GraphicUtils.FontStyleFromInteger(textitem.FontStyle)))
             {
                 Color BackColor = GraphicUtils.ColorFromInteger(textitem.BackColor);
                 Color FontColor = GraphicUtils.ColorFromInteger(textitem.FontColor);
@@ -1122,7 +1122,7 @@ namespace Reportman.Designer
         static PrintOutWinForms printdriver = new PrintOutWinForms();
         private void DrawChartObject(Graphics gr, Rectangle nrec, ChartItem textitem, string ntext, ChartDrawHelper designchart)
         {
-            using (Font font = new Font(textitem.WFontName, (float)textitem.FontSize * (float)FDrawScale,
+            using (Font font = new Font(textitem.WFontName, (float)textitem.FontSizeDecimal * (float)FDrawScale,
                 Reportman.Drawing.Windows.GraphicUtils.FontStyleFromInteger(textitem.FontStyle)))
             {
                 Color BackColor = GraphicUtils.ColorFromInteger(textitem.BackColor);
@@ -2564,7 +2564,7 @@ namespace Reportman.Designer
                 fontname = FReport.LFontName;
             else
                 fontname = FReport.WFontName;
-            mcurrentfont.Text = DesignerText.Tr(1957) + ": " + fontname + " " + FReport.FontSize.ToString();
+            mcurrentfont.Text = DesignerText.Tr(1957) + ": " + fontname + " " + FReport.FontSizeDecimal.ToString("0.##");
             mcurrentfont.Font = new Font(fontname, mcurrentfont.Font.Size, Reportman.Drawing.Windows.GraphicUtils.FontStyleFromInteger(FReport.FontStyle));
             mcurrentfont.ForeColor = GraphicUtils.ColorFromInteger(FReport.FontColor);
             mcurrentfont.Enabled = false;
@@ -2736,7 +2736,7 @@ namespace Reportman.Designer
                 PrintItemText textitem = (PrintItemText)newitem;
                 textitem.WFontName = FReport.WFontName;
                 textitem.LFontName = FReport.LFontName;
-                textitem.FontSize = FReport.FontSize;
+                textitem.FontSizeDecimal = FReport.FontSizeDecimal;
                 textitem.FontColor = FReport.FontColor;
                 textitem.FontStyle = FReport.FontStyle;
             }
@@ -2793,7 +2793,7 @@ namespace Reportman.Designer
                         fontfamily = FReport.LFontName;
                     else
                         fontfamily = FReport.WFontName;
-                    Size nsize = Reportman.Drawing.Windows.GraphicUtils.GetAvgFontSizeTwips(fontfamily, FReport.FontSize, Reportman.Drawing.Windows.GraphicUtils.FontStyleFromInteger(FReport.FontStyle));
+                    Size nsize = Reportman.Drawing.Windows.GraphicUtils.GetAvgFontSizeTwips(fontfamily, (float)FReport.FontSizeDecimal, Reportman.Drawing.Windows.GraphicUtils.FontStyleFromInteger(FReport.FontStyle));
                     if (fieldsize > 0)
                     {
                         widthpos = fieldsize * nsize.Width;
@@ -2824,7 +2824,7 @@ namespace Reportman.Designer
                 fontname = FReport.LFontName;
             else
                 fontname = FReport.WFontName;
-            Font nfont = new Font(fontname, (float)FReport.FontSize, Reportman.Drawing.Windows.GraphicUtils.FontStyleFromInteger(FReport.FontStyle));
+            Font nfont = new Font(fontname, (float)FReport.FontSizeDecimal, Reportman.Drawing.Windows.GraphicUtils.FontStyleFromInteger(FReport.FontStyle));
             nfontdialog.Font = nfont;
             nfontdialog.Color = GraphicUtils.ColorFromInteger(FReport.FontColor);
             nfontdialog.ShowColor = true;
@@ -2834,7 +2834,7 @@ namespace Reportman.Designer
                     FReport.LFontName = nfontdialog.Font.FontFamily.Name;
                 else
                     FReport.WFontName = nfontdialog.Font.FontFamily.Name;
-                FReport.FontSize = System.Convert.ToInt16(Math.Round(nfontdialog.Font.Size));
+                FReport.FontSizeDecimal = Reportman.Drawing.Windows.GraphicUtils.FontSizeFromDialog(FReport.FontSizeDecimal, nfontdialog.Font.Size);
                 FReport.FontColor = Reportman.Drawing.GraphicUtils.IntegerFromColor(nfontdialog.Color);
                 FReport.FontStyle = Reportman.Drawing.Windows.GraphicUtils.IntegerFromFontStyle(nfontdialog.Font.Style);
             }

@@ -14,6 +14,7 @@ export interface TextObjectStruct {
   lFontName: string;
   /** Font family name on Windows. */
   wFontName: string;
+  /** Font size in points, with its decimals (FontSizeDecimal). */
   fontSize: number;
   /** Rotation in tenths of a degree. */
   fontRotation: number;
@@ -68,7 +69,7 @@ export function textObjectFromMetaObjectText(page: MetaPage, obj: MetaObjectText
     fontStyle: obj.fontStyle,
     printStep: obj.printStep,
     cutText: obj.cutText,
-    fontSize: obj.fontSize,
+    fontSize: obj.fontSizeDecimal,
     alignment: obj.alignment,
     isHtml: obj.isHtml,
   };

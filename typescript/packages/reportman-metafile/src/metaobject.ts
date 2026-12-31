@@ -2,6 +2,7 @@
 // classes with the same public fields. The binary record layout (RECORD_SIZE, FillFromBuf,
 // SaveToStream) belongs to the .rpmf format, in rpmf.ts.
 
+import { joinFontSize, splitFontSize } from './fontsize.js';
 import {
   ImageDrawStyleType,
   MetaBarcodeEcc,
@@ -77,8 +78,10 @@ export class MetaObjectText extends MetaObject {
   lFontNameS = 0;
   wFontNameP = 0;
   wFontNameS = 0;
-  /** Font size in points. */
+  /** Whole points of the font size; the whole size, to read it or to set it, is fontSizeDecimal. */
   fontSize = 0;
+  /** Hundredths of a point of the font size, 1 to 99: undefined without decimals. */
+  fontSizeHundredths?: number;
   /** Font rotation in tenths of a degree. */
   fontRotation = 0;
   /** Font style flags: 1 bold, 2 italic, 4 underline, 8 strikeout. */
@@ -95,6 +98,16 @@ export class MetaObjectText extends MetaObject {
   printStep: PrintStepType = PrintStepType.BySize;
   isHtml = false;
   // C# parity: a new MetaObjectText keeps MetaType = Text (0, the default of the enum).
+
+  /** The font size in points with its decimals, two at most. */
+  get fontSizeDecimal(): number {
+    return joinFontSize(this.fontSize, this.fontSizeHundredths);
+  }
+  set fontSizeDecimal(value: number) {
+    const parts = splitFontSize(value);
+    this.fontSize = parts.size;
+    this.fontSizeHundredths = parts.hundredths || undefined;
+  }
 }
 
 /** A shape: rectangle, ellipse, lines... */

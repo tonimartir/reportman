@@ -262,6 +262,16 @@ namespace Reportman.Designer
             log.Check(LastGroup(rep.UndoCue).Count == 2, "font size and style must share one group");
             rep.UndoCue.Undo(rep);
             log.Check(label.FontSize == 10 && label.FontStyle == 0, "one undo must restore size and style");
+            // A size with decimals: one property in the undo cue, with its value
+            inspector.SelfTestSetProperty(iface, Translator.TranslateStr(563), 7.5m);
+            log.Check(label.FontSizeDecimal == 7.5, "decimals of the font size not applied: " + label.FontSizeDecimal.ToString());
+            List<ChangeObjectOperation> sizeChange = LastGroup(rep.UndoCue);
+            log.Check(sizeChange.Count == 1 && sizeChange[0].Properties.Count == 1 && sizeChange[0].Properties[0].PropertyName == "FontSize" &&
+                sizeChange[0].Properties[0].PropertyType == PropertyType.Number, "the font size must be a single number in the undo cue");
+            rep.UndoCue.Undo(rep);
+            log.Check(label.FontSizeDecimal == 10, "undo must restore the size without decimals: " + label.FontSizeDecimal.ToString());
+            rep.UndoCue.Redo(rep);
+            log.Check(label.FontSizeDecimal == 7.5, "redo must set the decimals again: " + label.FontSizeDecimal.ToString());
         }
 
         private static void TestDeleteKeepsOrder(SelfTestLog log)

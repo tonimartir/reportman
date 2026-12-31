@@ -12,8 +12,10 @@
         public string LFontName;
         /// <summary>Family name of the font when the text is drawn in Microsoft Windows</summary>
         public string WFontName;
-        /// <summary>Font size</summary>
+        /// <summary>Whole points of the font size</summary>
         public short FontSize;
+        /// <summary>Hundredths of a point of the font size, from 0 to 99</summary>
+        public short FontSizeHundredths;
         /// <summary>Font rotation</summary>
         public short FontRotation;
         /// <summary>Font style as a short</summary>
@@ -34,6 +36,13 @@
         public PrintStepType PrintStep;
         /// <summary>Indicates if the text represents HTML markup content</summary>
         public bool IsHtml;
+        /// <summary>Font size in points, with its decimals: <see cref="FontSize"/> and
+        /// <see cref="FontSizeHundredths"/></summary>
+        public double FontSizeDecimal
+        {
+            get { return FontSizes.Join(FontSize, FontSizeHundredths); }
+            set { FontSizes.Split(value, out FontSize, out FontSizeHundredths); }
+        }
         /// <summary>
         /// Returns a TextObjectStruct from a MetaObject
         /// </summary>
@@ -53,7 +62,7 @@
             aresult.FontStyle = aobj.FontStyle;
             aresult.PrintStep = aobj.PrintStep;
             aresult.CutText = aobj.CutText;
-            aresult.FontSize = aobj.FontSize;
+            aresult.FontSizeDecimal = aobj.FontSizeDecimal;
             aresult.Alignment = aobj.Alignment;
             aresult.IsHtml = aobj.IsHtml;
             return aresult;

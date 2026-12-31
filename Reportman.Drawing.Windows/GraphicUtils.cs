@@ -602,6 +602,22 @@ namespace Reportman.Drawing.Windows
             return alist;
         }
         /// <summary>
+        /// The size chosen in a font dialog, in points. The dialog gives it from the height of the font in
+        /// pixels, so 8 points can come back as 8.25: only a half point is taken as a decimal, and the
+        /// size it was opened with is kept when it comes back with the same height.
+        /// </summary>
+        /// <param name="oldsize">Size the dialog was opened with.</param>
+        /// <param name="newsize">Size of the font of the dialog.</param>
+        /// <returns>The size in points.</returns>
+        public static double FontSizeFromDialog(double oldsize, float newsize)
+        {
+            const double HALF_PIXEL = 72.0 / 96 / 2;
+            if (Math.Abs(newsize - oldsize) <= HALF_PIXEL)
+                return oldsize;
+            double size = Math.Round((double)newsize, 2);
+            return Math.Abs(size - Math.Floor(size) - 0.5) < 0.001 ? size : Math.Round(size);
+        }
+        /// <summary>
         /// Returns the average character width and line height, in twips, for the given font family, size and style.
         /// </summary>
         /// <param name="FontFamily">Font family name.</param>

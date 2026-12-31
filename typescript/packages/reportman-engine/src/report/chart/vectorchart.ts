@@ -359,7 +359,7 @@ function readStyle(chart: unknown, series: Series): Style {
   const c = chart as { wFontName?: unknown; fontSize?: unknown; fontColor?: unknown; type1Font?: unknown };
   if (typeof c.wFontName === 'string' && c.wFontName.length > 0) style.fontName = c.wFontName;
   if (typeof c.fontSize === 'number') {
-    const size = c.fontSize;
+    const size = Math.trunc(c.fontSize);
     if (size > 0) style.fontSize = size;
   }
   if (typeof c.fontColor === 'number') style.fontColor = c.fontColor;

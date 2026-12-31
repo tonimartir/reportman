@@ -45,7 +45,9 @@ namespace Reportman.Designer
         /// <summary>Multiline text editor with dialog.</summary>
         MultilineText,
         /// <summary>The unions of a dataset of the MyBase connection, with a dialog.</summary>
-        Unions
+        Unions,
+        /// <summary>A font size, in points with two decimals at most.</summary>
+        FontSize
     };
 
     /// <summary>
@@ -283,6 +285,7 @@ namespace Reportman.Designer
                 switch (ntype)
                 {
                     case ObjectInspectorCellType.Decimal:
+                    case ObjectInspectorCellType.FontSize:
                         NumericPicker.DataType = TextBoxDataType.Numeric;
                         break;
                     case ObjectInspectorCellType.Integer:
@@ -300,6 +303,9 @@ namespace Reportman.Designer
                     {
                         case ObjectInspectorCellType.Decimal:
                             NumericPicker.Text = ((decimal)nvalue).ToString("##0.0000");
+                            break;
+                        case ObjectInspectorCellType.FontSize:
+                            NumericPicker.Text = ((decimal)nvalue).ToString("0.##");
                             break;
                         case ObjectInspectorCellType.Integer:
                             NumericPicker.Text = nvalue.ToString();
@@ -338,11 +344,13 @@ namespace Reportman.Designer
             return MultilineTextEditorDialog.ShowDialog(ref text, GetMainDesigner(), title);
         }
 
+        // The size the font dialog was opened with (CreateOriginalFont)
+        private double originalFontSize;
         private Font CreateOriginalFont()
         {
             string fontname = "";
             int fstyle = 0;
-            int fontsize = 10;
+            double fontsize = 10;
             for (int i = 0; i < DataGridView.Rows.Count; i++)       // ToDo - There is Unhandled Exception here. DataGridView becomes null so sometimes it gives error in opening font dialog.
             {
                 string pname = GetColumnValue("NAME", i).ToString();
@@ -369,11 +377,12 @@ namespace Reportman.Designer
                     fstyle = nvar;
                 }
             }
+            originalFontSize = fontsize;
             FontStyle nfstyle = Reportman.Drawing.Windows.GraphicUtils.FontStyleFromInteger(fstyle);
-            Font nfont = new Font(fontname, fontsize, nfstyle);
+            Font nfont = new Font(fontname, (float)fontsize, nfstyle);
             return nfont;
         }
-        private void SetNewFont(string fontname, int fontsize, int fstyle)
+        private void SetNewFont(string fontname, double fontsize, int fstyle)
         {
             // Font name, size and style set by the dialog are a single undo step
             ObjectInspector inspector = DataGridView as ObjectInspector;
@@ -489,7 +498,7 @@ namespace Reportman.Designer
                 if (ndialog.ShowDialog() == DialogResult.OK)
                 {
                     fontname = ndialog.Font.Name;
-                    SetNewFont(fontname, (int)Math.Round(ndialog.Font.Size), Reportman.Drawing.Windows.GraphicUtils.IntegerFromFontStyle(ndialog.Font.Style));
+                    SetNewFont(fontname, Reportman.Drawing.Windows.GraphicUtils.FontSizeFromDialog(originalFontSize, ndialog.Font.Size), Reportman.Drawing.Windows.GraphicUtils.IntegerFromFontStyle(ndialog.Font.Style));
                     aresult = true;
                 }
             }
@@ -507,7 +516,7 @@ namespace Reportman.Designer
                     //SetNewFont(ndialog.Font.FontFamily.ToString(), (int)Math.Round(ndialog.Font.Size), Reportman.Drawing.Windows.GraphicUtils.IntegerFromFontStyle(ndialog.Font.Style));
                     // Above line seems to have a bug. It sets value like [Font Family: Arial] in FontName property, which is undefined when again opened from FontName property
                     // and Microsoft Sans Serif default font gets selected
-                    SetNewFont(ndialog.Font.Name, (int)Math.Round(ndialog.Font.Size), Reportman.Drawing.Windows.GraphicUtils.IntegerFromFontStyle(ndialog.Font.Style));
+                    SetNewFont(ndialog.Font.Name, Reportman.Drawing.Windows.GraphicUtils.FontSizeFromDialog(originalFontSize, ndialog.Font.Size), Reportman.Drawing.Windows.GraphicUtils.IntegerFromFontStyle(ndialog.Font.Style));
                 }
             }
         }
@@ -580,6 +589,7 @@ namespace Reportman.Designer
                     switch (celltype)
                     {
                         case ObjectInspectorCellType.Decimal:
+                        case ObjectInspectorCellType.FontSize:
                         case ObjectInspectorCellType.Integer:
                             ntype = typeof(NumericUpDownPickerControl);
                             break;
@@ -704,6 +714,9 @@ namespace Reportman.Designer
                     case ObjectInspectorCellType.Decimal:
                         Decimal dvalue = nvalue;
                         formattedValue = dvalue.ToString("##,##0.000");
+                        break;
+                    case ObjectInspectorCellType.FontSize:
+                        formattedValue = ((decimal)nvalue).ToString("0.##");
                         break;
                     case ObjectInspectorCellType.Integer:
                         Decimal ivalue = nvalue;
@@ -872,6 +885,18 @@ namespace Reportman.Designer
                         aresult = DBNull.Value;
                     else
                         aresult = System.Convert.ToDecimal(formattedValue);
+                    break;
+                case ObjectInspectorCellType.FontSize:
+                    if (formattedValue.ToString().Length == 0)
+                        aresult = DBNull.Value;
+                    else
+                    {
+                        // A point and a comma are both the decimal separator: 7.5 is not 75 where the
+                        // point groups the thousands
+                        string separator = System.Globalization.CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
+                        string sizetext = formattedValue.ToString().Replace(".", separator).Replace(",", separator);
+                        aresult = Math.Round(System.Convert.ToDecimal(sizetext), 2, MidpointRounding.AwayFromZero);
+                    }
                     break;
                 case ObjectInspectorCellType.Boolean:
                     if (formattedValue.ToString().Length == 0)

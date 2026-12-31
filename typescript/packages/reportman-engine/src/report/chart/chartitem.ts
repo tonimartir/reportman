@@ -314,7 +314,7 @@ export class ChartItem extends PrintItemText {
       aserie.chartStyle = this.chartStyle;
       firstserie.value = true;
       aserie.caption = seriecaption;
-      s.fontSize = this.fontSize;
+      s.fontSize = Math.trunc(this.fontSize);
       s.resolution = this.resolution;
       s.showLegend = this.showLegend;
       s.multiBar = this.multiBar;

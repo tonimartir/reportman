@@ -585,8 +585,32 @@ namespace Reportman.Reporting
         public string WFontName { get; set; }
         /// <summary>Font family name for Linux operating system</summary>
         public string LFontName { get; set; }
-        /// <summary>Font size in standard points unit, that is 72 points=1 inchess</summary>
-		public short FontSize { get; set; }
+        private short FFontSize;
+        private short FFontSizeHundredths;
+        /// <summary>Whole points of the font size (72 points=1 inchess). Setting it leaves the size without
+        /// decimals, see <see cref="FontSizeDecimal"/></summary>
+		public short FontSize
+        {
+            get { return FFontSize; }
+            set { FFontSize = value; FFontSizeHundredths = 0; }
+        }
+        /// <summary>Hundredths of a point of the font size, from 0 to 99. Saved only when there are any, after
+        /// <see cref="FontSize"/></summary>
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+        [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
+        public short FontSizeHundredths
+        {
+            get { return FFontSizeHundredths; }
+            set { FFontSizeHundredths = FontSizes.Hundredths(value); }
+        }
+        /// <summary>Font size in points with its decimals, two at most</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        [Newtonsoft.Json.JsonIgnore]
+        public double FontSizeDecimal
+        {
+            get { return FontSizes.Join(FFontSize, FFontSizeHundredths); }
+            set { FontSizes.Split(value, out FFontSize, out FFontSizeHundredths); }
+        }
         /// <summary>Rotation angle in degrees for the text. Rotation in reverse clock wise, internally stored as 
         /// an integer in degrees*10 scale.</summary>
         public short FontRotation { get; set; }
@@ -1092,8 +1116,12 @@ namespace Reportman.Reporting
             foreach (var prop in contract.Properties)
             {
                 if (prop.Ignored || !prop.Readable) continue;
-                writer.WritePropertyName(prop.PropertyName);
                 var propValue = prop.ValueProvider.GetValue(item);
+                // The ones that are written only when they say something, as the decimals of a font size
+                if (prop.DefaultValueHandling == DefaultValueHandling.Ignore &&
+                    (propValue == null || (prop.PropertyType.IsValueType && propValue.Equals(Activator.CreateInstance(prop.PropertyType)))))
+                    continue;
+                writer.WritePropertyName(prop.PropertyName);
                 serializer.Serialize(writer, propValue);
             }
 

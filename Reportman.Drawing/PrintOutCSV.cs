@@ -337,7 +337,7 @@ namespace Reportman.Drawing
                     {
                         TextFormat ntextformat = new TextFormat();
                         ntextformat.FontColor = otext.FontColor;
-                        ntextformat.FontSize = otext.FontSize;
+                        ntextformat.FontSize = (float)otext.FontSizeDecimal;
                         ntextformat.FamilyName = page.GetWFontNameText(otext);
 
                         if ((otext.Alignment & MetaFile.AlignmentFlags_AlignHCenter) > 0)

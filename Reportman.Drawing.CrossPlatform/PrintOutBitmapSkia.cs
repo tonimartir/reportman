@@ -160,7 +160,7 @@ namespace Reportman.Drawing.CrossPlatform
                        SKFontStyleWidth.Normal,
                        italic ? SKFontStyleSlant.Italic : SKFontStyleSlant.Upright)
                    ?? SKTypeface.Default)
-            using (SKFont font = new SKFont(face, obj.FontSize * Dpi / 72f))
+            using (SKFont font = new SKFont(face, (float)obj.FontSizeDecimal * Dpi / 72f))
             using (SKPaint paint = new SKPaint { Color = Color(obj.FontColor), IsAntialias = true })
             {
                 float left = Px(obj.Left), top = Px(obj.Top), width = Px(obj.Width), height = Px(obj.Height);
@@ -342,7 +342,7 @@ namespace Reportman.Drawing.CrossPlatform
         public override Point TextExtent(TextObjectStruct aobj, Point extent)
         {
             using (SKTypeface face = SKTypeface.FromFamilyName(FontInfoFt.PlatformFamily(aobj.WFontName)) ?? SKTypeface.Default)
-            using (SKFont font = new SKFont(face, aobj.FontSize * Dpi / 72f))
+            using (SKFont font = new SKFont(face, (float)aobj.FontSizeDecimal * Dpi / 72f))
             {
                 float w = font.MeasureText(aobj.Text ?? "");
                 SKFontMetrics m;

@@ -650,10 +650,38 @@ namespace Reportman.Reporting
         /// Default PDF (Type1) font used for new text items while designing the report.
         /// </summary>
         public PDFFontType Type1Font { get; set; }
+        private short FFontSize;
+        private short FFontSizeHundredths;
         /// <summary>
-        /// Default font size in points for new text items while designing the report.
+        /// Whole points of the default font size for new text items while designing the report. Setting it
+        /// leaves the size without decimals, see <see cref="FontSizeDecimal"/>.
         /// </summary>
-        public short FontSize { get; set; }
+        public short FontSize
+        {
+            get { return FFontSize; }
+            set { FFontSize = value; FFontSizeHundredths = 0; }
+        }
+        /// <summary>
+        /// Hundredths of a point of the default font size, from 0 to 99. Saved only when there are any,
+        /// after <see cref="FontSize"/>.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+        [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
+        public short FontSizeHundredths
+        {
+            get { return FFontSizeHundredths; }
+            set { FFontSizeHundredths = FontSizes.Hundredths(value); }
+        }
+        /// <summary>
+        /// Default font size in points for new text items, with its decimals, two at most.
+        /// </summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        [Newtonsoft.Json.JsonIgnore]
+        public double FontSizeDecimal
+        {
+            get { return FontSizes.Join(FFontSize, FFontSizeHundredths); }
+            set { FontSizes.Split(value, out FFontSize, out FFontSizeHundredths); }
+        }
         /// <summary>
         /// Default font rotation in tenths of a degree for new text items.
         /// </summary>
@@ -3976,7 +4004,10 @@ end;
             op.AddProperty("cutText", PropertyType.Boolean, null, item.CutText);
             op.AddProperty("fontColor", PropertyType.Integer, null, item.FontColor);
             op.AddProperty("fontRotation", PropertyType.Integer, null, item.FontRotation);
-            op.AddProperty("fontSize", PropertyType.Integer, null, item.FontSize);
+            if (item.FontSizeHundredths == 0)
+                op.AddProperty("fontSize", PropertyType.Integer, null, item.FontSize);
+            else
+                op.AddProperty("fontSize", PropertyType.Number, null, item.FontSizeDecimal);
             op.AddProperty("fontStyle", PropertyType.Integer, null, item.FontStyle);
             op.AddProperty("interLine", PropertyType.Integer, null, item.InterLine);
             op.AddProperty("lFontName", PropertyType.String, null, item.LFontName);

@@ -2405,6 +2405,11 @@ namespace Reportman.Designer
             internal System.Reflection.FieldInfo Field;
 
             /// <summary>
+            /// The font size: recorded as FontSize, an integer as always or a number if it has decimals.
+            /// </summary>
+            internal bool IsFontSize;
+
+            /// <summary>
             /// Reads the member of an item. Lists of strings are copied, so later edits of the
             /// item do not change the value read. Returns false if it can not be read.
             /// </summary>
@@ -2422,6 +2427,12 @@ namespace Reportman.Designer
                 Strings strings = value as Strings;
                 if (strings != null)
                     value = strings.Clone();
+                if (IsFontSize)
+                {
+                    double size = (double)value;
+                    if (size == Math.Floor(size))
+                        value = (short)size;
+                }
                 return true;
             }
         }
@@ -2434,6 +2445,13 @@ namespace Reportman.Designer
                 if (!pi.CanRead || !pi.CanWrite) continue;
                 if (pi.GetIndexParameters().Length > 0) continue;
                 if (!IsSerializableType(pi.PropertyType)) continue;
+                // The whole size with its decimals, not each one of its parts
+                if ((pi.Name == "FontSize" || pi.Name == "FontSizeHundredths") && type.GetProperty("FontSizeDecimal") != null) continue;
+                if (pi.Name == "FontSizeDecimal")
+                {
+                    members.Add(new UndoMember() { Name = "FontSize", MemberType = pi.PropertyType, Property = pi, IsFontSize = true });
+                    continue;
+                }
                 members.Add(new UndoMember() { Name = pi.Name, MemberType = pi.PropertyType, Property = pi });
             }
             foreach (var fi in type.GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance))
@@ -2524,7 +2542,8 @@ namespace Reportman.Designer
                     op.ComponentName = item.Name;
                     op.ComponentClass = item.ClassName;
                 }
-                op.AddProperty(member.Name, GetPropertyTypeForType(member.MemberType), oldValue, newValue);
+                System.Type membertype = member.IsFontSize && oldValue is short && newValue is short ? typeof(short) : member.MemberType;
+                op.AddProperty(member.Name, GetPropertyTypeForType(membertype), oldValue, newValue);
             }
             if (op != null)
             {

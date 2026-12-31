@@ -175,7 +175,7 @@ export class DesignUtils {
     }
     if (textItem) {
       resultado.fontFamily = textItem.wFontName;
-      resultado.fontSize = DesignUtils.FontSizeToFabricFontSize(textItem.fontSize ?? 10);
+      resultado.fontSize = DesignUtils.FontSizeToFabricFontSize(textItem.fontSizeDecimal ?? textItem.fontSize ?? 10);
       resultado.transparent = textItem.transparent;
       const intfontstyle = textItem.fontStyle;
       resultado.bold = (intfontstyle & 1) > 0;
@@ -328,6 +328,10 @@ export class DesignUtils {
     }
     return aresult;
   }
+  /** The type of a font size in the undo history: an integer as always, or a number if it has decimals. */
+  public static fontSizeType(...sizes: number[]): PropertyType {
+    return sizes.every((size) => Number.isInteger(size)) ? PropertyType.Integer : PropertyType.Number;
+  }
   public static initText(report: Report, itemText: PrintItemText, op: ChangeObjectOperation) {
     itemText.wFontName = report.wFontName;
     op.addProperty("wFontName", PropertyType.String, undefined, itemText.wFontName);
@@ -337,8 +341,8 @@ export class DesignUtils {
     op.addProperty("fontColor", PropertyType.Integer, undefined, itemText.fontColor);
     itemText.backColor = report.backColor;
     op.addProperty("backColor", PropertyType.Integer, undefined, itemText.backColor);
-    itemText.fontSize = report.fontSize;
-    op.addProperty("fontSize", PropertyType.Integer, undefined, itemText.fontSize);
+    itemText.fontSizeDecimal = report.fontSizeDecimal;
+    op.addProperty("fontSize", DesignUtils.fontSizeType(itemText.fontSizeDecimal), undefined, itemText.fontSizeDecimal);
     itemText.fontRotation = report.fontRotation ?? 0;
     op.addProperty("fontRotation", PropertyType.Integer, undefined, itemText.fontRotation);
     itemText.fontStyle = report.fontStyle ?? 0;

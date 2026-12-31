@@ -306,7 +306,7 @@ namespace Reportman.Reporting.Design
             //   FontStyle, FontColor, BackColor, Transparent, CutText, WordWrap,
             //   SingleLine, MultiPage, IsHtml, RightToLeft
             AlwaysStr(sb, i, "FontName", t.WFontName);
-            Int(sb, i, "FontSize", t.FontSize, 10);
+            Dbl(sb, i, "FontSize", t.FontSizeDecimal, 10);
             // The value is in tenths of a degree, counterclockwise (900 is 90 degrees), as the XML stores it
             Int(sb, i, "FontRotation", t.FontRotation, 0);
             Int(sb, i, "FontStyle", t.FontStyle, 0);

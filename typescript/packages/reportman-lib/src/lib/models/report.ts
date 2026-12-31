@@ -1,3 +1,4 @@
+import { joinFontSize, splitFontSize } from "./font-size.js";
 import { DataInfo } from "./data-info.js";
 import { DatabaseInfo } from "./database-info.js";
 import { ExpressionItem } from "./expression-item.js";
@@ -76,7 +77,10 @@ export class Report extends ReportItem {
   public type1Font = PDFFontType.Helvetica;
   public pdfConformance = PDFConformanceType.PDF_1_4;
   public pdfCompressed = false;
+  /** Whole points of the font size; the whole size, to read it or to set it, is fontSizeDecimal. */
   public fontSize = 10;
+  /** Hundredths of a point of the font size, 1 to 99: undefined, and not written, without decimals. */
+  public fontSizeHundredths?: number;
   public fontRotation = 0;
   public fontStyle = FontStyle.None;
   public fontColor = 0x000000;
@@ -320,6 +324,16 @@ export class Report extends ReportItem {
     op.addProperty("printCondition", PropertyType.String, undefined, item.printCondition);
     op.addProperty("width", PropertyType.Integer, undefined, item.width);
   }
+  /** The font size in points with its decimals, two at most. */
+  public get fontSizeDecimal(): number {
+    return joinFontSize(this.fontSize, this.fontSizeHundredths);
+  }
+  public set fontSizeDecimal(value: number) {
+    const parts = splitFontSize(value);
+    this.fontSize = parts.size;
+    this.fontSizeHundredths = parts.hundredths || undefined;
+  }
+
   private addPrintItemTextProperties(item: PrintItemText, op: ChangeObjectOperation) {
     op.addProperty("alignment", PropertyType.Integer, undefined, item.alignment);
     op.addProperty("vAlignment", PropertyType.Integer, undefined, item.vAlignment);
@@ -330,7 +344,12 @@ export class Report extends ReportItem {
     op.addProperty("cutText", PropertyType.Boolean, undefined, item.cutText);
     op.addProperty("fontColor", PropertyType.Integer, undefined, item.fontColor);
     op.addProperty("fontRotation", PropertyType.Integer, undefined, item.fontRotation);
-    op.addProperty("fontSize", PropertyType.Integer, undefined, item.fontSize);
+    op.addProperty(
+      "fontSize",
+      Number.isInteger(item.fontSizeDecimal) ? PropertyType.Integer : PropertyType.Number,
+      undefined,
+      item.fontSizeDecimal
+    );
     op.addProperty("fontStyle", PropertyType.Integer, undefined, item.fontStyle);
     op.addProperty("interLine", PropertyType.Integer, undefined, item.interLine);
     op.addProperty("lFontName", PropertyType.String, undefined, item.lFontName);

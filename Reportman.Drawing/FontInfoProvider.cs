@@ -187,9 +187,9 @@ namespace Reportman.Drawing
         /// </summary>
         public string LFontName;
         /// <summary>
-        /// Font size in points.
+        /// Font size in points, with decimals.
         /// </summary>
-        public int Size;
+        public double Size;
         /// <summary>
         /// Text color as a packed RGB value.
         /// </summary>

@@ -15,6 +15,7 @@ import {
   decodeHtmlExpression,
   encodeHtmlValue,
   HtmlTextParser,
+  joinFontSize,
   roundHalfEven,
   MetaFile,
   MetaFileVersion,
@@ -238,6 +239,7 @@ enum BidiModeType {
 export class PrintItemText extends PrintPosItem {
   wFontName: string;
   lFontName: string;
+  /** In points, with its decimals. */
   fontSize: number;
   fontRotation: number;
   fontStyle: number;
@@ -259,7 +261,7 @@ export class PrintItemText extends PrintPosItem {
     super(report, model);
     this.wFontName = model.wFontName;
     this.lFontName = model.lFontName;
-    this.fontSize = model.fontSize;
+    this.fontSize = joinFontSize(model.fontSize, model.fontSizeHundredths);
     this.fontRotation = model.fontRotation;
     this.fontStyle = model.fontStyle;
     this.fontColor = model.fontColor;
@@ -430,7 +432,7 @@ export class LabelItem extends PrintItemText {
     metaobj.lFontNameS = this.lFontName.length;
     metaobj.wFontNameP = apage.addString(this.wFontName);
     metaobj.wFontNameS = this.wFontName.length;
-    metaobj.fontSize = this.fontSize;
+    metaobj.fontSizeDecimal = this.fontSize;
     metaobj.backColor = this.backColor;
     metaobj.fontRotation = this.fontRotation;
     metaobj.fontStyle = (this.fontStyle << 16) >> 16;
@@ -664,7 +666,7 @@ export class ExpressionItem extends PrintItemText {
     aobj.fontColor = this.fontColor;
     aobj.fontRotation = this.fontRotation;
     aobj.type1Font = this.type1Font;
-    aobj.fontSize = this.fontSize;
+    aobj.fontSizeDecimal = this.fontSize;
     aobj.fontStyle = (this.fontStyle << 16) >> 16;
     // The page counts are written into their text later: each one in a place of its own (shared,
     // the last one written was the text of all the counts of the page)

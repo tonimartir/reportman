@@ -302,7 +302,7 @@ namespace Reportman.Drawing
                         (MetaFile.PDFConformance != PDFConformanceType.PDF_A_3) &&
                         (FPDFFile.Canvas.Font.Name != PDFFontType.Embedded))
                         FPDFFile.Canvas.Font.Name = PDFFontType.Linked;
-                    FPDFFile.Canvas.Font.Size = objt.FontSize;
+                    FPDFFile.Canvas.Font.Size = objt.FontSizeDecimal;
                     FPDFFile.Canvas.Font.Color = objt.FontColor;
                     FPDFFile.Canvas.Font.Bold = (objt.FontStyle & 1) > 0;
                     FPDFFile.Canvas.Font.Italic = (objt.FontStyle & 2) > 0;
@@ -628,7 +628,7 @@ namespace Reportman.Drawing
             FPDFFile.Canvas.Font.WFontName = aobj.WFontName;
             FPDFFile.Canvas.Font.LFontName = aobj.LFontName;
 
-            FPDFFile.Canvas.Font.Size = aobj.FontSize;
+            FPDFFile.Canvas.Font.Size = aobj.FontSizeDecimal;
             FPDFFile.Canvas.Font.Bold = (aobj.FontStyle & 1) > 0;
             FPDFFile.Canvas.Font.Italic = (aobj.FontStyle & 2) > 0;
             rect = new Rectangle(0, 0, extent.X, 0);
@@ -661,7 +661,7 @@ namespace Reportman.Drawing
             FPDFFile.Canvas.Font.WFontName = aobj.WFontName;
             FPDFFile.Canvas.Font.LFontName = aobj.LFontName;
 
-            FPDFFile.Canvas.Font.Size = aobj.FontSize;
+            FPDFFile.Canvas.Font.Size = aobj.FontSizeDecimal;
             FPDFFile.Canvas.Font.Bold = (aobj.FontStyle & 1) > 0;
             FPDFFile.Canvas.Font.Italic = (aobj.FontStyle & 2) > 0;
             rect = new Rectangle(0, 0, extent.X, 0);
@@ -694,7 +694,7 @@ namespace Reportman.Drawing
             FPDFFile.Canvas.Font.WFontName = aobj.WFontName;
             FPDFFile.Canvas.Font.LFontName = aobj.LFontName;
 
-            FPDFFile.Canvas.Font.Size = aobj.FontSize;
+            FPDFFile.Canvas.Font.Size = aobj.FontSizeDecimal;
             FPDFFile.Canvas.Font.Bold = (aobj.FontStyle & 1) > 0;
             FPDFFile.Canvas.Font.Italic = (aobj.FontStyle & 2) > 0;
             rect = new Rectangle(0, 0, extent.X, 0);

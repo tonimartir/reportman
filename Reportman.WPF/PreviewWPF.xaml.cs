@@ -135,7 +135,7 @@ namespace Reportman.WPF
         {
             const float MIN_FONT_SIZE = 2.3F;
             int intfontstyle = obj.FontStyle;
-            double fontsize = obj.FontSize;
+            double fontsize = obj.FontSizeDecimal;
             fontsize = fontsize * Scale;
             if (fontsize < MIN_FONT_SIZE)
                 fontsize = MIN_FONT_SIZE;

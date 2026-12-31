@@ -1,3 +1,4 @@
+import { fontSizeHundredthsOf, HUNDREDTHS_ATTRIBUTE } from "../models/font-size.js";
 import { unzlibSync } from "fflate";
 import { Report } from "../models/report.js";
 import { ReportItem } from "../models/report-item.js";
@@ -228,6 +229,7 @@ class ReportXmlReader {
   private position = 0;
   private propname = "";
   private proptype = "";
+  private prophundredths = "";
   private propsize = "";
   private propvalue = "";
   private compclass = "";
@@ -309,6 +311,7 @@ class ReportXmlReader {
     this.propname = "";
     this.proptype = "";
     this.propsize = "";
+    this.prophundredths = "";
     while (this.position < s.length) {
       const c = s.charCodeAt(this.position);
       if (c === 60) {
@@ -350,6 +353,13 @@ class ReportXmlReader {
       proptype = proptype.substring(0, endpos);
       this.proptype = proptype;
     }
+    typepos = props.indexOf(HUNDREDTHS_ATTRIBUTE);
+    if (typepos >= 0) {
+      const hundredths = props.substring(typepos + HUNDREDTHS_ATTRIBUTE.length);
+      const endpos = hundredths.indexOf('"');
+      if (endpos < 0) invalidFormatException();
+      this.prophundredths = hundredths.substring(0, endpos);
+    }
     let end = this.position;
     while (end < s.length && s.charCodeAt(end) !== 60) end++;
     this.propvalue = s.substring(this.position, end);
@@ -359,6 +369,11 @@ class ReportXmlReader {
   }
 
   // ---- Values ----
+
+  /** The hundredths of a point of a font size, an attribute of its FONTSIZE. */
+  private getHundredths(): number | undefined {
+    return /^[0-9]+$/.test(this.prophundredths) ? fontSizeHundredthsOf(Number(this.prophundredths)) || undefined : undefined;
+  }
 
   /**
    * The value as text: only IsAlpha characters, #code# for any other; line breaks are dropped. A
@@ -781,6 +796,7 @@ class ReportXmlReader {
         break;
       case "FONTSIZE":
         rp.fontSize = csToInt16(this.getAsInteger());
+        rp.fontSizeHundredths = this.getHundredths();
         break;
       case "FONTROTATION":
         rp.fontRotation = csToInt16(this.getAsInteger());
@@ -1392,6 +1408,7 @@ class ReportXmlReader {
           break;
         case "FONTSIZE":
           compt.fontSize = csToInt16(this.getAsInteger());
+          compt.fontSizeHundredths = this.getHundredths();
           assigned = true;
           break;
         case "FONTROTATION":

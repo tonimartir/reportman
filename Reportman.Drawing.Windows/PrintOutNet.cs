@@ -260,7 +260,7 @@ namespace Reportman.Drawing
         {
             const float MIN_FONT_SIZE = 2.3F;
             int intfontstyle = obj.FontStyle;
-            float fontsize = obj.FontSize;
+            float fontsize = (float)obj.FontSizeDecimal;
             fontsize = fontsize * Scale;
             if (fontsize < MIN_FONT_SIZE)
                 fontsize = MIN_FONT_SIZE;
@@ -308,7 +308,7 @@ namespace Reportman.Drawing
                 astyle = astyle | FontStyle.Underline;
             if ((intfontstyle & 8) > 0)
                 astyle = astyle | FontStyle.Strikeout;
-            Font newfont = new Font(objt.WFontName, objt.FontSize, astyle);
+            Font newfont = new Font(objt.WFontName, (float)objt.FontSizeDecimal, astyle);
             return newfont;
         }
         /// <summary>

@@ -265,7 +265,7 @@ export class PdfDevice extends PrintOut {
           font.name !== PDFFontType.Embedded
         )
           font.name = PDFFontType.Linked;
-        font.size = obj.fontSize;
+        font.size = obj.fontSizeDecimal;
         font.color = obj.fontColor;
         font.bold = (obj.fontStyle & 1) > 0;
         font.italic = (obj.fontStyle & 2) > 0;

@@ -11,6 +11,7 @@
 
 import {
   MetaObjectType,
+  fontSizeText,
   type MetaFile,
   type MetaObject,
   type MetaObjectImage,
@@ -432,7 +433,7 @@ function objectToSvgText(
         '" font-family="' +
         page.getLFontNameText(text) +
         '" font-size="' +
-        String(text.fontSize) +
+        fontSizeText(text.fontSizeDecimal) +
         '"' +
         '>' +
         page.getText(text) +

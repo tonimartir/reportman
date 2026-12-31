@@ -22,6 +22,7 @@ export * from "./lib/models/param.js";
 export * from "./lib/models/print-item.js";
 export * from "./lib/models/variant.js";
 export * from "./lib/models/print-item-text.js";
+export * from "./lib/models/font-size.js";
 export * from "./lib/models/print-pos-item.js";
 export * from "./lib/models/shape-item.js";
 export * from "./lib/models/undo-cue.js";

@@ -114,6 +114,7 @@ export class ObjectInspectorComponent implements OnInit, IObjectInspector, OnDes
       map.set(this.translator.TranslateStr(568), PropertyTypeDesign.Boolean);
       map.set(this.translator.TranslateStr(559), PropertyTypeDesign.Integer);
       map.set("TWIPS", PropertyTypeDesign.Twips);
+      map.set("FONTSIZE", PropertyTypeDesign.Number);
       map.set(this.translator.TranslateStr(569), PropertyTypeDesign.Enum);
       map.set(this.translator.TranslateStr(961), PropertyTypeDesign.StringEnum);
       map.set(this.translator.TranslateStr(200), PropertyTypeDesign.String);
@@ -488,6 +489,11 @@ export class ObjectInspectorComponent implements OnInit, IObjectInspector, OnDes
         oldValue = [...((item as DataInfo).dataUnions ?? [])];
         propInter.SetProperty(propValue.name, propValue.value);
         newValue = [...(item as DataInfo).dataUnions];
+      } else if (propValue.name == "fontSize") {
+        // Its whole points and its hundredths are a single value here and in the undo history
+        oldValue = propInter.GetProperty(propValue.name);
+        propInter.SetProperty(propValue.name, propValue.value);
+        newValue = propInter.GetProperty(propValue.name);
       } else {
         valueName = propValue.name;
         oldValue = (item as any)[propValue.name];
@@ -507,7 +513,9 @@ export class ObjectInspectorComponent implements OnInit, IObjectInspector, OnDes
       const propTyp =
         valueName === "allStrings"
           ? PropertyType.StringArray
-          : PropertyValue.PropertyTypeDesignToPropertType(propValue.type);
+          : valueName === "fontSize"
+            ? DesignUtils.fontSizeType(oldValue, newValue)
+            : PropertyValue.PropertyTypeDesignToPropertType(propValue.type);
       op.addProperty(valueName, propTyp, oldValue, newValue);
       if (propValue.name == "paramType" && propTypeValue) {
         const propTypNew = PropertyValue.PropertyTypeDesignToPropertType(propTypeValue.type);

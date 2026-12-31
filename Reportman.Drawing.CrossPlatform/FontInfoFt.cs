@@ -2472,7 +2472,7 @@ namespace Reportman.Drawing
                                     {
                                         var fallbackFont = new PDFFont();
                                         fallbackFont.Name = pdfFont.Name;
-                                        fallbackFont.Size = (short)Math.Round(activeSize);
+                                        fallbackFont.Size = activeSize;
                                         fallbackFont.Color = pdfFont.Color;
                                         fallbackFont.Bold = TempFont.Bold;
                                         fallbackFont.Italic = TempFont.Italic;

@@ -919,6 +919,13 @@ namespace Reportman.Reporting
         // declared by the most derived type (a property hidden with "new" is not ambiguous)
         private static PropertyInfo FindUndoProperty(Type type, string name)
         {
+            // The size of a font is recorded as "fontSize", with its decimals if it has any
+            if (string.Equals(name, "FontSize", StringComparison.OrdinalIgnoreCase))
+            {
+                PropertyInfo decimals = type.GetProperty("FontSizeDecimal", BindingFlags.Public | BindingFlags.Instance);
+                if (decimals != null)
+                    return decimals;
+            }
             PropertyInfo found = null;
             foreach (var candidate in type.GetProperties(BindingFlags.Public | BindingFlags.Instance))
             {

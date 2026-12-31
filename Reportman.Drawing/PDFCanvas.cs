@@ -427,7 +427,7 @@ namespace Reportman.Drawing
 #endif
             return aresult.Replace(decseparator, ".");
         }
-        string UnitsToTextText(int Value, int FSize)
+        string UnitsToTextText(int Value, double FSize)
         {
             double nvalue;
             if (translatedy)
@@ -1011,7 +1011,7 @@ namespace Reportman.Drawing
                 SWriteLine(File.STempStream, "BT");
                 SWriteLine(File.STempStream, "/F" +
                  Type1FontTopdfFontName(FFont.Name, FFont.Italic, FFont.Bold, FFont.GetFontFamilyKey(), FFont.Style, PDFConformance) + " " +
-                    FFont.Size.ToString() + " Tf");
+                    FontSizes.ToText(FFont.Size) + " Tf");
                 if (shapedOutput)
                 {
                     SWriteLine(File.STempStream, "/Span << /ActualText " +
@@ -1065,8 +1065,8 @@ namespace Reportman.Drawing
                 bool inStrikeOut = false;
                 double ulStartX = 0;
                 double soStartX = 0;
-                float ulFontSize = FFont.Size;
-                float soFontSize = FFont.Size;
+                double ulFontSize = FFont.Size;
+                double soFontSize = FFont.Size;
                 int ulColor = FFont.Color;
                 int soColor = FFont.Color;
                 // Per-glyph text is rendered via Tm at UnitsToTextY(Y), but the element-level
@@ -1080,7 +1080,7 @@ namespace Reportman.Drawing
                     bool isLast = (i == lInfo.Glyphs.Count);
                     bool gUnderline = false;
                     bool gStrikeOut = false;
-                    float gFontSize = FFont.Size;
+                    double gFontSize = FFont.Size;
                     int gColor = FFont.Color;
 
                     if (!isLast)
@@ -1777,7 +1777,7 @@ namespace Reportman.Drawing
             bool RightToLeft,
             double posX,
             double posY,
-            int FontSize,
+            double FontSize,
             LineInfo lInfo)
         {
             string eol = EOL();
@@ -1790,15 +1790,15 @@ namespace Reportman.Drawing
             bool originalBold = Font.Bold;
             bool actualItalic = Font.Italic;
             bool originalItalic = Font.Italic;
-            float actualFontSize = FontSize;
-            float originalFontSize = FontSize;
+            double actualFontSize = FontSize;
+            double originalFontSize = FontSize;
             int actualColor = Font.Color;
             int originalColor = Font.Color;
             // EL RECURSO QUE HAY PUESTO EN EL FLUJO AHORA MISMO. Arranca con el que TextOut acaba de
             // escribir antes de llamar aquí, para no repetir su `Tf` en el primer glifo.
             string recursoEmitido = Type1FontTopdfFontName(Font.Name, Font.Italic, Font.Bold,
                 Font.GetFontFamilyKey(), Font.Style, File.PDFConformance);
-            int tamanoEmitido = Font.Size;
+            double tamanoEmitido = Font.Size;
             // De qué texto sale cada glifo cuando no es un solo carácter, para el CMap de ToUnicode.
             bool[] callarGlifo;
             string[] textoDelGlifo = TextoDeCadaGlifo(lInfo, out callarGlifo);
@@ -1816,7 +1816,7 @@ namespace Reportman.Drawing
                 int newStyle = g.GetFontStyle(originalBold, originalItalic);
                 bool newBold = (newStyle & 1) > 0;
                 bool newItalic = (newStyle & 2) > 0;
-                float newFontSize = g.HasFontSize ? g.FontSize : originalFontSize;
+                double newFontSize = g.HasFontSize ? g.FontSize : originalFontSize;
 
                 if (actualFontFamily != newFontFamily || actualBold != newBold || actualItalic != newItalic || actualFontSize != newFontSize)
                 {
@@ -1825,7 +1825,7 @@ namespace Reportman.Drawing
                     Font.Bold = newBold;
                     Font.Italic = newItalic;
                     Font.Style = (newBold ? 1 : 0) + (newItalic ? 2 : 0) + (Font.Underline ? 4 : 0) + (Font.StrikeOut ? 8 : 0);
-                    Font.Size = (int)newFontSize;
+                    Font.Size = newFontSize;
                     
                     UpdateFonts();
                     adata = GetTTFontData();
@@ -1854,12 +1854,13 @@ namespace Reportman.Drawing
                 string recursoDelGlifo = datosDeLaCara != null
                     ? datosDeLaCara.ObjectName
                     : Type1FontTopdfFontName(Font.Name, Font.Italic, Font.Bold, Font.GetFontFamilyKey(), Font.Style, File.PDFConformance);
-                if (recursoDelGlifo != recursoEmitido || Font.Size != tamanoEmitido)
+                // The size with its decimals: cut to whole points, the letters were smaller than the
+                // advances they were laid out with
+                if (recursoDelGlifo != recursoEmitido || newFontSize != tamanoEmitido)
                 {
-                    result += "/F" + recursoDelGlifo + " " +
-                        Font.Size.ToString(System.Globalization.CultureInfo.InvariantCulture) + " Tf" + eol;
+                    result += "/F" + recursoDelGlifo + " " + FontSizes.ToText(newFontSize) + " Tf" + eol;
                     recursoEmitido = recursoDelGlifo;
-                    tamanoEmitido = Font.Size;
+                    tamanoEmitido = newFontSize;
                 }
 
                 // Color change via rg operator (valid inside BT/ET)
@@ -1923,7 +1924,7 @@ namespace Reportman.Drawing
                 Font.Bold = originalBold;
                 Font.Italic = originalItalic;
                 Font.Style = (originalBold ? 1 : 0) + (originalItalic ? 2 : 0) + (Font.Underline ? 4 : 0) + (Font.StrikeOut ? 8 : 0);
-                Font.Size = (int)originalFontSize;
+                Font.Size = originalFontSize;
                 UpdateFonts();
                 adata = GetTTFontData();
             }
@@ -2224,7 +2225,7 @@ namespace Reportman.Drawing
             }
             intvalue = (byte)charcode;
             if (isdefault || (intvalue < 32))
-                return defaultwidth * FFont.Size / 1000;
+                return Math.Truncate(defaultwidth * FFont.Size / 1000);
             double aresult = aarray[intvalue - 32];
             aresult = aresult * FFont.Size / 1000;
             return aresult;
