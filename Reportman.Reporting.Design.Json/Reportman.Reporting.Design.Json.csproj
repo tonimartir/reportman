@@ -32,7 +32,10 @@
     <ProjectReference Include="..\Reportman.Reporting.Design\Reportman.Reporting.Design.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="11.0.1" />
+    <!-- 11.x has no build for .NET 8 and 9: they would take the netstandard2.0 one, and the JSON code generated inside ASP.NET Core, Azure.Core or MSAL
+         does not find its methods there (MissingMethodException). An ASP.NET Core 8 application did not even start in Development. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'" />
+    <PackageReference Include="System.Text.Json" Version="11.0.1" Condition="'$(TargetFramework)' != 'net8.0' And '$(TargetFramework)' != 'net9.0'" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 </Project>
