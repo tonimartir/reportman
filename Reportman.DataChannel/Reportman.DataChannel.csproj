@@ -33,7 +33,7 @@
     <!-- HttpClient / StringContent live in System.Net.Http, which SDK-style
          .NET Framework projects don't reference automatically. -->
     <Reference Include="System.Net.Http" />
-    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
   </ItemGroup>
 
 </Project>
