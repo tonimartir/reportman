@@ -194,6 +194,9 @@ namespace Reportman.Drawing
                 if (pdfFont.Italic)
                 {
                     fontData.PostcriptName = fontData.PostcriptName + ",BoldItalic";
+                    // Part of the key of the font program (ReadFontData): without it, the bold and the
+                    // bold italic of a family shared the program of the first one of them asked for
+                    fontData.IsItalic = true;
                 }
                 else
                 {
