@@ -1,6 +1,7 @@
 using System.Data;
 using System.Data.Common;
 using Reportman.Drawing;
+using Reportman.Reporting;
 
 namespace Reportman.Designer.Server;
 
@@ -10,16 +11,22 @@ namespace Reportman.Designer.Server;
 /// and most providers (Npgsql among them) take one open reader at a time: with readers the second
 /// query fails with «a command is already in progress». The engine's own connections avoid it by
 /// connection; a connection given by the host is one, so its results are buffered.
+/// The stop of the report (RunCancellation) is looked at in every row: the engine cancels the command, but
+/// a provider may ignore it, or miss it between two rows, and the query would be read to its end.
 /// </summary>
-internal sealed class HostConnectionExecutor(DbConnection connection) : IDbCommandExecuter
+internal sealed class HostConnectionExecutor(Report report, DbConnection connection) : IDbCommandExecuter
 {
     public IDbCommand CreateCommand() => connection.CreateCommand();
 
     public DataTable Open(IDbCommand command)
     {
+        var stop = report.RunCancellation;
         var table = new DataTable();
         using var reader = command.ExecuteReader();
-        table.Load(reader);
+        DataRowChangeEventHandler lookAtStop = (_, _) => stop.ThrowIfCancellationRequested();
+        table.RowChanging += lookAtStop;
+        try { table.Load(reader); }
+        finally { table.RowChanging -= lookAtStop; }
         return table;
     }
 }

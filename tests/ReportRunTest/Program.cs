@@ -3,6 +3,7 @@ using System.Data.Common;
 using System.Diagnostics;
 using FirebirdSql.Data.FirebirdClient;
 using Microsoft.Data.Sqlite;
+using Reportman.Designer.Server;
 using Reportman.Drawing;
 using Reportman.Drawing.CrossPlatform;
 using Reportman.Reporting;
@@ -187,10 +188,13 @@ bool OneByOne(List<int> numbers, int last)
 }
 
 // ---- The cancellation ----
-void Stop(string name, Func<DbConnection> open, string sql, Func<Report, CancellationTokenSource, Action> prepare, bool twoPass = false, Func<int> running = null)
+void Stop(string name, Func<DbConnection> open, string sql, Func<Report, CancellationTokenSource, Action> prepare, bool twoPass = false, Func<int> running = null,
+    bool host = false)
 {
     using var connection = open();
     var report = Build(connection, sql, twoPass);
+    if (host)
+        new ReportDocumentService(new HostConnections(connection), new HostOpenedConnections()).BindConnections(report);
     using var source = new CancellationTokenSource();
     report.RunCancellation = source.Token;
     var watch = Stopwatch.StartNew();
@@ -256,6 +260,19 @@ Stop("SQLite, waiting for another row", Memory, Numbers + "SELECT X ID FROM C WH
 Stop("SQLite, opening", Memory, "SELECT * FROM ARTIC", At(ReportRunStage.Opening));
 Stop("SQLite, at a record", Memory, "SELECT * FROM ARTIC ORDER BY ID", AtRecord(300));
 Stop("SQLite, drawing", Memory, "SELECT * FROM ARTIC ORDER BY ID", At(ReportRunStage.Rendering), twoPass: true);
+// A query that gives its rows slowly: each one takes 20 milliseconds, all of them 20 seconds
+DbConnection Slow()
+{
+    var connection = Memory();
+    connection.CreateFunction("SLOW", (long id) => { Thread.Sleep(20); return id; });
+    return connection;
+}
+const string SlowRows = "SELECT SLOW(ID) ID FROM ARTIC";
+Stop("Slow rows", Slow, SlowRows, After(500));
+Stop("Slow rows, the provider can not cancel", () => new DeafConnection(Slow()), SlowRows, After(500));
+Stop("Slow rows, a connection of the host", Slow, SlowRows, After(500), host: true);
+Stop("Slow rows, a connection of the host whose provider can not cancel", () => new DeafConnection(Slow()), SlowRows, After(500), host: true);
+Stop("A connection of the host without its first row yet", Memory, Numbers + "SELECT COUNT(*) ID FROM C", After(500), host: true);
 Stop("SQLite, ending the document", Memory, "SELECT * FROM ARTIC ORDER BY ID", At(ReportRunStage.Finishing));
 {
     // The query is opened by an expression: the error that wraps the stop with the name of the item is not said
@@ -322,6 +339,9 @@ if (args.Length > 0)
     Stop("Firebird, a sort", Open, "SELECT A.ID FROM ARTIC A CROSS JOIN (SELECT FIRST 60 ID X FROM ARTIC) B ORDER BY A.NOMBRE DESC, B.X", After(1000), running: Running);
     Stop("Firebird, a slow procedure, between rows", Open, "SELECT ID FROM RUNTEST_SLOW(100000)", After(1000), running: Running);
     Stop("Firebird, a very slow procedure, in its first row", Open, "SELECT ID FROM RUNTEST_SLOW(2000000000)", After(1000), running: Running);
+    Stop("Firebird, a sum, a connection of the host", Open, "SELECT COUNT(*) ID FROM ARTIC A, ARTIC B", After(1000), running: Running, host: true);
+    Stop("Firebird, a slow procedure, a connection of the host", Open, "SELECT ID FROM RUNTEST_SLOW(100000)", After(1000), running: Running, host: true);
+    Stop("Firebird, rows that come fast, a connection of the host", Open, "SELECT A.ID FROM ARTIC A, ARTIC B", After(1000), running: Running, host: true);
     Stop("Firebird, at a record", Open, "SELECT * FROM ARTIC ORDER BY ID", AtRecord(3000), running: Running);
     Stop("Firebird, opening", Open, "SELECT * FROM ARTIC", At(ReportRunStage.Opening), running: Running);
 }
@@ -342,4 +362,51 @@ sealed class Notices : IProgress<ReportRunProgress>
         OnNotice?.Invoke(value);
         if (Fail) throw new InvalidOperationException("The listener failed");
     }
+}
+
+// The connections of a program that uses Reportman.Designer.Server and opens them itself
+sealed class HostConnections(DbConnection connection) : IDesignerConnections
+{
+    public string EngineConfigFile => null;
+    public bool AllowReportConnections => false;
+    public DesignerConnection Find(string alias) =>
+        new() { Alias = alias, Kind = DesignerConnectionKind.Direct, ConnectionString = "test", Open = () => connection };
+}
+
+// The connection of a provider whose Cancel does nothing
+sealed class DeafConnection(DbConnection inner) : DbConnection
+{
+    public override string ConnectionString { get => inner.ConnectionString; set => inner.ConnectionString = value; }
+    public override string Database => inner.Database;
+    public override string DataSource => inner.DataSource;
+    public override string ServerVersion => inner.ServerVersion;
+    public override ConnectionState State => inner.State;
+    public override void ChangeDatabase(string databaseName) => inner.ChangeDatabase(databaseName);
+    public override void Open() => inner.Open();
+    public override void Close() => inner.Close();
+    protected override DbTransaction BeginDbTransaction(IsolationLevel isolationLevel) => inner.BeginTransaction(isolationLevel);
+    protected override DbCommand CreateDbCommand() => new DeafCommand(this, inner.CreateCommand());
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) inner.Dispose();
+        base.Dispose(disposing);
+    }
+}
+
+sealed class DeafCommand(DeafConnection connection, DbCommand inner) : DbCommand
+{
+    public override string CommandText { get => inner.CommandText; set => inner.CommandText = value; }
+    public override int CommandTimeout { get => inner.CommandTimeout; set => inner.CommandTimeout = value; }
+    public override CommandType CommandType { get => inner.CommandType; set => inner.CommandType = value; }
+    public override UpdateRowSource UpdatedRowSource { get => inner.UpdatedRowSource; set => inner.UpdatedRowSource = value; }
+    public override bool DesignTimeVisible { get => false; set { } }
+    protected override DbConnection DbConnection { get => connection; set { } }
+    protected override DbTransaction DbTransaction { get => inner.Transaction; set => inner.Transaction = value; }
+    protected override DbParameterCollection DbParameterCollection => inner.Parameters;
+    public override void Cancel() { }
+    public override void Prepare() => inner.Prepare();
+    public override int ExecuteNonQuery() => inner.ExecuteNonQuery();
+    public override object ExecuteScalar() => inner.ExecuteScalar();
+    protected override DbParameter CreateDbParameter() => inner.CreateParameter();
+    protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior) => inner.ExecuteReader(behavior);
 }

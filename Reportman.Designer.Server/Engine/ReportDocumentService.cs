@@ -95,7 +95,7 @@ public sealed class ReportDocumentService
                     // The host opens it (prepared its way): the engine runs its queries on it and
                     // connects nothing itself, so nothing the report carries can change where it goes.
                     if (connection.Open != null)
-                        db.SqlExecuter = new HostConnectionExecutor((_hostOpened ?? throw new InvalidOperationException(
+                        db.SqlExecuter = new HostConnectionExecutor(report, (_hostOpened ?? throw new InvalidOperationException(
                             "A connection the host opens needs the designer's services (AddReportmanDesigner).")).Open(connection));
                     break;
                 case DesignerConnectionKind.Agent:

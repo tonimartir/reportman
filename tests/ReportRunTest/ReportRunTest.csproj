@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Reportman.Drawing.CrossPlatform\Reportman.Drawing.CrossPlatform.csproj" />
+    <ProjectReference Include="..\..\Reportman.Designer.Server\Reportman.Designer.Server.csproj" />
     <ProjectReference Include="..\..\Reportman.Drawing\Reportman.Drawing.csproj" />
     <ProjectReference Include="..\..\Reportman.Reporting\Reportman.Reporting.csproj" />
   </ItemGroup>
